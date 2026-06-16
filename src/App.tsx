@@ -12,9 +12,7 @@ import Services from './components/Services'
 import FeaturedWork from './components/FeaturedWork'
 import Testimonials from './components/Testimonials'
 import Results from './components/Results'
-import WhyTrustUs from './components/WhyTrustUs'
 import Process from './components/Process'
-import BehindTheScenes from './components/BehindTheScenes'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
 import BackgroundAnimation from './components/BackgroundAnimation'
@@ -240,9 +238,7 @@ export default function App() {
       <FeaturedWork />
       <Testimonials />
       <Results />
-      <WhyTrustUs />
       <Process />
-      <BehindTheScenes />
       <FinalCTA />
       <Footer />
       <ConsultationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

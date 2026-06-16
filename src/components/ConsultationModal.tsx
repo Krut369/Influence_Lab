@@ -209,7 +209,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
 
             <button 
               type="submit" 
-              className="btn btn-primary form-submit-btn" 
+              className="btn btn-cta form-submit-btn" 
               disabled={isSubmitting || selectedCategories.length === 0}
             >
               {isSubmitting ? 'Sending Request...' : 'Submit Request'}

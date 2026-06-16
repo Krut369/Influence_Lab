@@ -67,8 +67,8 @@ function CircularProgress({ active, percentage }: { active: boolean; percentage:
     <svg className="circular-progress-svg" viewBox="0 0 140 140" width="140" height="140">
       <defs>
         <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D97706" />
-          <stop offset="100%" stopColor="#F59E0B" />
+          <stop offset="0%" stopColor="#5E358F" />
+          <stop offset="100%" stopColor="#F5A11B" />
         </linearGradient>
         <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="4" result="blur" />
@@ -80,7 +80,7 @@ function CircularProgress({ active, percentage }: { active: boolean; percentage:
         cx="70"
         cy="70"
         r="60"
-        stroke="rgba(217, 119, 6, 0.08)"
+        stroke="rgba(94, 53, 143, 0.08)"
         strokeWidth="6"
         fill="transparent"
       />

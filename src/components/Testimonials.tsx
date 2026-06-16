@@ -7,7 +7,7 @@ const testimonials = [
     role: 'CMO, TechVista',
     initials: 'SC',
     stars: 5,
-    color: '#D97706',
+    color: '#5E358F',
   },
   {
     quote: "Their live broadcasting capabilities are world-class. They covered our global event across 3 continents seamlessly. Truly impressive team.",
@@ -15,7 +15,7 @@ const testimonials = [
     role: 'Founder, Pulse Athletics',
     initials: 'MW',
     stars: 5,
-    color: '#EA580C',
+    color: '#F5A11B',
   },
   {
     quote: "The drone cinematography and editing brought a new dimension to our property showcase. Every frame was a work of art.",
@@ -23,7 +23,7 @@ const testimonials = [
     role: 'Brand Director, Luxe Co.',
     initials: 'PS',
     stars: 5,
-    color: '#B45309',
+    color: '#7C3AED',
   },
   {
     quote: "From concept to final cut, they understood our vision perfectly. The corporate film they produced generated a 340% increase in investor engagement.",
@@ -31,7 +31,7 @@ const testimonials = [
     role: 'CEO, Horizon Ventures',
     initials: 'DP',
     stars: 5,
-    color: '#92400E',
+    color: '#D98B10',
   },
   {
     quote: "Our social media content has never performed better. Their team creates scroll-stopping reels that consistently outperform our benchmarks by 5x.",
@@ -39,7 +39,7 @@ const testimonials = [
     role: 'Marketing Lead, Bloom',
     initials: 'AR',
     stars: 5,
-    color: '#78350F',
+    color: '#8B5CF6',
   },
   {
     quote: "The branding package they delivered was exceptional. Every element felt premium and cohesive — our entire team was blown away.",
@@ -47,7 +47,7 @@ const testimonials = [
     role: 'Founder, Apex Studios',
     initials: 'JN',
     stars: 5,
-    color: '#9A3412',
+    color: '#4C2A74',
   },
 ]
 

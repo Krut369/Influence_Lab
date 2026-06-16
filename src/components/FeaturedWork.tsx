@@ -19,15 +19,15 @@ const portfolioItems = [
 ]
 
 const gradients = [
-  'linear-gradient(135deg, #D97706 0%, #F59E0B 100%)',
-  'linear-gradient(135deg, #DC2626 0%, #F97316 100%)',
-  'linear-gradient(135deg, #EA580C 0%, #FBBF24 100%)',
-  'linear-gradient(135deg, #65A30D 0%, #A3E635 100%)',
-  'linear-gradient(135deg, #B45309 0%, #FCD34D 100%)',
-  'linear-gradient(135deg, #92400E 0%, #F59E0B 100%)',
-  'linear-gradient(135deg, #C2410C 0%, #FB923C 100%)',
-  'linear-gradient(135deg, #A16207 0%, #FDE68A 100%)',
-  'linear-gradient(135deg, #9A3412 0%, #FDBA74 100%)',
+  'linear-gradient(135deg, #5E358F 0%, #8A56C2 100%)',
+  'linear-gradient(135deg, #F5A11B 0%, #FB923C 100%)',
+  'linear-gradient(135deg, #7C3AED 0%, #C084FC 100%)',
+  'linear-gradient(135deg, #4C2A74 0%, #5E358F 100%)',
+  'linear-gradient(135deg, #D98B10 0%, #F5A11B 100%)',
+  'linear-gradient(135deg, #6366F1 0%, #A5B4FC 100%)',
+  'linear-gradient(135deg, #8B5CF6 0%, #DDD6FE 100%)',
+  'linear-gradient(135deg, #5E358F 0%, #F5A11B 100%)',
+  'linear-gradient(135deg, #311A4F 0%, #7C3AED 100%)',
 ]
 
 export default function FeaturedWork() {

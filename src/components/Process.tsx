@@ -59,7 +59,7 @@ export default function Process() {
             gsap.to(dot, {
               scale: 1,
               backgroundColor: 'white',
-              boxShadow: '0 0 0 4px rgba(217, 119, 6, 0.1)',
+              boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
               duration: 0.4
             })
           }
@@ -122,7 +122,7 @@ export default function Process() {
           {/* Scroll-Linked SVG Path for Timeline */}
           <div className="process-line-svg-wrap">
             <svg className="process-line-svg" preserveAspectRatio="none" viewBox="0 0 10 100">
-              <path d="M 5 0 L 5 100" stroke="rgba(217, 119, 6, 0.08)" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" />
+              <path d="M 5 0 L 5 100" stroke="rgba(94, 53, 143, 0.08)" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" />
               <path
                 id="process-active-path"
                 d="M 5 0 L 5 100"

@@ -79,8 +79,8 @@ export default function BackgroundAnimation() {
           vx: 0,
           vy: 0,
           radius: Math.min(width, height) * 0.45,
-          colorStart: 'rgba(217, 119, 6, 0.06)', // warm amber
-          colorMiddle: 'rgba(245, 158, 11, 0.02)',
+          colorStart: 'rgba(94, 53, 143, 0.06)', // warm purple
+          colorMiddle: 'rgba(138, 86, 194, 0.02)',
           angle: Math.random() * Math.PI * 2,
           speed: 0.002,
           baseX: width * 0.25,
@@ -92,7 +92,7 @@ export default function BackgroundAnimation() {
           vx: 0,
           vy: 0,
           radius: Math.min(width, height) * 0.5,
-          colorStart: 'rgba(245, 158, 11, 0.05)', // light gold
+          colorStart: 'rgba(245, 161, 27, 0.05)', // amber CTA
           colorMiddle: 'rgba(253, 230, 138, 0.01)',
           angle: Math.random() * Math.PI * 2,
           speed: 0.0015,
@@ -105,8 +105,8 @@ export default function BackgroundAnimation() {
           vx: 0,
           vy: 0,
           radius: Math.min(width, height) * 0.55,
-          colorStart: 'rgba(217, 119, 6, 0.04)',
-          colorMiddle: 'rgba(251, 146, 60, 0.01)',
+          colorStart: 'rgba(94, 53, 143, 0.04)',
+          colorMiddle: 'rgba(138, 86, 194, 0.01)',
           angle: Math.random() * Math.PI * 2,
           speed: 0.001,
           baseX: width * 0.5,
@@ -117,7 +117,7 @@ export default function BackgroundAnimation() {
       // 2. Initialize Dust Motes
       const count = width < 768 ? 25 : 55
       dustMotes = []
-      const colors = ['rgba(245, 158, 11, 0.35)', 'rgba(254, 243, 199, 0.45)', 'rgba(255, 255, 255, 0.3)']
+      const colors = ['rgba(94, 53, 143, 0.3)', 'rgba(245, 161, 27, 0.35)', 'rgba(255, 255, 255, 0.3)']
 
       for (let i = 0; i < count; i++) {
         const radius = Math.random() * 1.5 + 0.6 // 0.6px to 2.1px
