@@ -38,12 +38,12 @@ const portfolioItems = [
   }
 ]
 
-// Duplicate the array to create a seamless infinite loop marquee
-const duplicatedItems = [...portfolioItems, ...portfolioItems]
-
 export default function FeaturedWork() {
   const sectionRef = useRef<HTMLElement>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
   const [playingIndex, setPlayingIndex] = useState<number | null>(null)
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768)
+  const touchStartX = useRef(0)
 
   useEffect(() => {
     // Header reveal scroll animation
@@ -62,17 +62,99 @@ export default function FeaturedWork() {
     )
 
     if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
+
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
+
+  // Automatically pause video when index changes
+  useEffect(() => {
+    setPlayingIndex(null)
+  }, [activeIndex])
 
   const handlePlay = (idx: number) => {
     setPlayingIndex(idx)
   }
 
+  const handleCardClick = (idx: number) => {
+    if (idx !== activeIndex) {
+      setActiveIndex(idx)
+    }
+  }
+
+  // Swipe support
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current
+    if (deltaX > 50) {
+      // Swipe right -> prev
+      setActiveIndex((prev) => (prev - 1 + portfolioItems.length) % portfolioItems.length)
+    } else if (deltaX < -50) {
+      // Swipe left -> next
+      setActiveIndex((prev) => (prev + 1) % portfolioItems.length)
+    }
+  }
+
+  const getCardStyles = (index: number) => {
+    const length = portfolioItems.length
+    const diff = (index - activeIndex + length) % length
+    
+    let offset = diff
+    if (offset > length / 2) {
+      offset -= length
+    }
+
+    if (offset === 0) {
+      return {
+        transform: 'translateX(-50%) translateY(0) scale(1.1)',
+        opacity: 1,
+        zIndex: 10,
+        pointerEvents: 'auto' as const,
+      }
+    } else if (offset === -1) {
+      return {
+        transform: isMobile 
+          ? 'translateX(-105%) translateY(5%) scale(0.75)' 
+          : 'translateX(-130%) translateY(5%) scale(0.85)',
+        opacity: 0.35,
+        zIndex: 5,
+        pointerEvents: 'auto' as const,
+      }
+    } else if (offset === 1) {
+      return {
+        transform: isMobile 
+          ? 'translateX(5%) translateY(5%) scale(0.75)' 
+          : 'translateX(30%) translateY(5%) scale(0.85)',
+        opacity: 0.35,
+        zIndex: 5,
+        pointerEvents: 'auto' as const,
+      }
+    } else {
+      return {
+        transform: offset < 0 
+          ? (isMobile ? 'translateX(-150%) scale(0.6)' : 'translateX(-180%) scale(0.6)')
+          : (isMobile ? 'translateX(50%) scale(0.6)' : 'translateX(80%) scale(0.6)'),
+        opacity: 0,
+        zIndex: 1,
+        pointerEvents: 'none' as const,
+      }
+    }
+  }
+
   return (
     <section className="section featured-work" id="work" ref={sectionRef}>
       <div className="container">
-        <div className="featured-work-header" style={{ marginBottom: 'var(--space-xl)' }}>
+        <div className="featured-work-header" style={{ marginBottom: 'var(--space-2xl)' }}>
           <div>
             <span className="eyebrow reveal">✦ Act V — Our Work</span>
             <h2 className="reveal">
@@ -83,16 +165,30 @@ export default function FeaturedWork() {
         </div>
       </div>
 
-      {/* Infinite Marquee Slider */}
-      <div className="portfolio-marquee-wrap">
-        <div className="portfolio-marquee">
-          {duplicatedItems.map((item, i) => {
+      {/* 3D Cover Flow Slider Wrapper */}
+      <div 
+        className="portfolio-slider-outer"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div className="portfolio-slider-track">
+          {portfolioItems.map((item, i) => {
             const isPlaying = playingIndex === i
+            const isActive = activeIndex === i
+            const cardStyle = getCardStyles(i)
+            
             return (
               <div
-                key={`${item.title}-${i}`}
-                className="portfolio-card"
-                style={{ background: item.gradient }}
+                key={item.title}
+                className={`portfolio-slider-card ${isActive ? 'active' : ''}`}
+                style={{ 
+                  background: item.gradient,
+                  transform: cardStyle.transform,
+                  opacity: cardStyle.opacity,
+                  zIndex: cardStyle.zIndex,
+                  pointerEvents: cardStyle.pointerEvents
+                }}
+                onClick={() => handleCardClick(i)}
               >
                 <div className="portfolio-video-box">
                   {isPlaying ? (
@@ -111,17 +207,22 @@ export default function FeaturedWork() {
                         alt={item.title}
                         loading="lazy"
                       />
-                      <button
-                        className="portfolio-video-play-btn"
-                        onClick={() => handlePlay(i)}
-                        aria-label="Play video"
-                      >
-                        <div className="portfolio-play-icon-wrap">
-                          <svg viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
-                          </svg>
-                        </div>
-                      </button>
+                      {isActive && (
+                        <button
+                          className="portfolio-video-play-btn"
+                          onClick={(e) => {
+                            e.stopPropagation() // Don't trigger slide change
+                            handlePlay(i)
+                          }}
+                          aria-label="Play video"
+                        >
+                          <div className="portfolio-play-icon-wrap">
+                            <svg viewBox="0 0 24 24">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </div>
+                        </button>
+                      )}
                     </>
                   )}
                 </div>
@@ -133,6 +234,40 @@ export default function FeaturedWork() {
             )
           })}
         </div>
+      </div>
+
+      {/* Slider Controls */}
+      <div className="portfolio-slider-controls">
+        <button 
+          className="portfolio-slider-arrow" 
+          onClick={() => setActiveIndex((prev) => (prev - 1 + portfolioItems.length) % portfolioItems.length)}
+          aria-label="Previous slide"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+          </svg>
+        </button>
+
+        <div className="portfolio-slider-dots">
+          {portfolioItems.map((_, i) => (
+            <button
+              key={i}
+              className={`portfolio-slider-dot ${activeIndex === i ? 'active' : ''}`}
+              onClick={() => setActiveIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
+
+        <button 
+          className="portfolio-slider-arrow" 
+          onClick={() => setActiveIndex((prev) => (prev + 1) % portfolioItems.length)}
+          aria-label="Next slide"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
       </div>
     </section>
   )

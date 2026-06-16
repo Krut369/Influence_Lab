@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -8,55 +8,46 @@ const services = [
   {
     title: 'Cinematic Video Editing',
     items: ['Hollywood-Grade Post Production', 'Color Grading & Sound Design', 'Narrative Storytelling'],
-    emoji: '🎬',
     bg: '#FDF8EC',
   },
   {
     title: 'Film & Commercial Production',
     items: ['Brand Commercials', 'Corporate Films', 'Documentaries & Short Films'],
-    emoji: '🎥',
     bg: '#F0F4FF',
   },
   {
     title: 'Photography',
     items: ['Editorial & Commercial Shoots', 'Event Photography', 'Product & Lifestyle'],
-    emoji: '📸',
     bg: '#FDF2F8',
   },
   {
     title: 'Live Broadcasting',
     items: ['Multi-Camera Live Streaming', 'Virtual Events & Conferences', 'Real-Time Graphics Overlay'],
-    emoji: '📡',
     bg: '#ECFDF5',
   },
   {
     title: 'Drone Cinematography',
     items: ['Aerial Video & Photography', 'FPV Cinematic Sequences', 'Real Estate & Construction'],
-    emoji: '🚁',
     bg: '#FEF9C3',
   },
   {
     title: 'Motion Graphics',
     items: ['Animated Explainer Videos', 'Product Demos', 'Title Sequences & VFX'],
-    emoji: '✨',
     bg: '#F5F3FF',
   },
   {
     title: 'Branding & Design',
     items: ['Visual Identity Systems', 'Brand Guidelines & Strategy', 'Packaging & Print Design'],
-    emoji: '🎨',
     bg: '#FFF7ED',
   },
   {
     title: 'Social Media Content',
     items: ['Reels & Stories Production', 'Platform-Optimized Content', 'Viral Campaign Strategy'],
-    emoji: '📱',
     bg: '#F0FDFA',
   },
   {
     title: 'Digital Marketing',
     items: ['Search Engine Optimization (SEO)', 'Social Media Campaigns (SMM)', 'Performance & PPC Marketing'],
-    emoji: '📈',
     bg: '#FFFBEB',
   },
 ]
@@ -64,6 +55,7 @@ const services = [
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null)
   const cardsRef = useRef<(HTMLDivElement | null)[]>([])
+  const [playingServiceIndex, setPlayingServiceIndex] = useState<number | null>(null)
 
   useEffect(() => {
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[]
@@ -120,56 +112,16 @@ export default function Services() {
       { threshold: 0.2 }
     )
 
-    if (sectionRef.current) {
-      const header = sectionRef.current.querySelector('.services-stack-header')
-      if (header) observer.observe(header)
-    }
-
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill())
-      observer.disconnect()
-    }
+    if (sectionRef.current) observer.observe(sectionRef.current)
+    return () => observer.disconnect()
   }, [])
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget
-    gsap.to(card, {
-      scale: 1.02,
-      duration: 0.4,
-      ease: 'power2.out',
-      overwrite: 'auto'
-    })
-    const emoji = card.querySelector('.services-stack-card-emoji')
-    if (emoji) {
-      gsap.to(emoji, {
-        y: -10,
-        duration: 0.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'power1.inOut',
-        overwrite: 'auto'
-      })
-    }
+    // Left empty since we removed emoji animations
   }
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget
-    gsap.to(card, {
-      scale: 1,
-      duration: 0.4,
-      ease: 'power2.out',
-      overwrite: 'auto'
-    })
-    const emoji = card.querySelector('.services-stack-card-emoji')
-    if (emoji) {
-      gsap.killTweensOf(emoji)
-      gsap.to(emoji, {
-        y: 0,
-        duration: 0.4,
-        ease: 'power2.out',
-        overwrite: 'auto'
-      })
-    }
+    // Left empty since we removed emoji animations
   }
 
   return (
@@ -212,10 +164,36 @@ export default function Services() {
                   </ul>
                 </div>
                 <div className="services-stack-card-visual">
-                  <div className="services-stack-card-illustration">
-                    <span className="services-stack-card-emoji">{service.emoji}</span>
-                    <div className="services-stack-card-ring services-stack-card-ring--1" />
-                    <div className="services-stack-card-ring services-stack-card-ring--2" />
+                  <div className="services-video-box">
+                    {playingServiceIndex === i ? (
+                      <iframe
+                        className="services-video-iframe"
+                        src="https://www.youtube.com/embed/qWbSN7shtM4?autoplay=1&mute=0&rel=0"
+                        title={service.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <>
+                        <img
+                          className="services-video-thumbnail"
+                          src="https://img.youtube.com/vi/qWbSN7shtM4/maxresdefault.jpg"
+                          alt={service.title}
+                          loading="lazy"
+                        />
+                        <button
+                          className="services-video-play-btn"
+                          onClick={() => setPlayingServiceIndex(i)}
+                          aria-label="Play video"
+                        >
+                          <div className="services-play-icon-wrap">
+                            <svg viewBox="0 0 24 24">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </div>
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
