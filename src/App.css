@@ -1587,6 +1587,12 @@
 
 .process-step-content {
   flex: 1;
+  opacity: 0.3;
+  transition: opacity var(--duration-normal) var(--ease-out-expo), transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.process-step.active .process-step-content {
+  opacity: 1;
 }
 
 .process-step-number {
@@ -1596,6 +1602,11 @@
   color: rgba(94, 53, 143, 0.08);
   line-height: 1;
   margin-bottom: var(--space-sm);
+  transition: color var(--duration-normal) var(--ease-out-expo);
+}
+
+.process-step.active .process-step-number {
+  color: rgba(217, 119, 6, 0.28);
 }
 
 .process-step h4 {

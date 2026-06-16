@@ -40,7 +40,32 @@ export default function Process() {
       ScrollTrigger.create({
         trigger: step,
         start: 'top 60%',
+        end: 'bottom 60%',
         onEnter: () => {
+          step.classList.add('active')
+          const dot = step.querySelector('.process-step-dot') as HTMLElement
+          if (dot) {
+            gsap.to(dot, {
+              scale: 1.4,
+              backgroundColor: 'var(--secondary)',
+              boxShadow: '0 0 15px var(--secondary), 0 0 30px var(--accent)',
+              duration: 0.4
+            })
+          }
+        },
+        onLeave: () => {
+          step.classList.remove('active')
+          const dot = step.querySelector('.process-step-dot') as HTMLElement
+          if (dot) {
+            gsap.to(dot, {
+              scale: 1,
+              backgroundColor: 'white',
+              boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
+              duration: 0.4
+            })
+          }
+        },
+        onEnterBack: () => {
           step.classList.add('active')
           const dot = step.querySelector('.process-step-dot') as HTMLElement
           if (dot) {
