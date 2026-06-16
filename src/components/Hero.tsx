@@ -1,43 +1,54 @@
 import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
-  const line1Ref = useRef<HTMLSpanElement>(null)
-  const line2Ref = useRef<HTMLSpanElement>(null)
-  const subRef = useRef<HTMLParagraphElement>(null)
-  const actionsRef = useRef<HTMLDivElement>(null)
-  const statsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // Staggered entrance animation
-    const timer1 = setTimeout(() => {
-      line1Ref.current?.classList.add('animate-in')
-    }, 300)
+    // GSAP Timeline for the entrance animations
+    const tl = gsap.timeline({ delay: 0.2 })
 
-    const timer2 = setTimeout(() => {
-      line2Ref.current?.classList.add('animate-in')
-    }, 600)
+    // 1. Reveal words of heading staggeredly
+    tl.to('.hero-word-inner', {
+      y: 0,
+      duration: 1.0,
+      ease: 'power4.out',
+      stagger: 0.06,
+    })
 
-    const timer3 = setTimeout(() => {
-      subRef.current?.classList.add('animate-in')
-    }, 800)
+    // 2. Fade in and slide up sub-text and CTA buttons with a 0.5s delay
+    tl.fromTo('.hero-sub',
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+      0.5
+    )
 
-    const timer4 = setTimeout(() => {
-      actionsRef.current?.classList.add('animate-in')
-    }, 1000)
+    tl.fromTo('.hero-actions',
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+      0.6
+    )
 
-    const timer5 = setTimeout(() => {
-      const stats = statsRef.current?.querySelectorAll('.hero-stat')
-      stats?.forEach((stat, i) => {
-        setTimeout(() => stat.classList.add('animate-in'), i * 150)
-      })
-    }, 1200)
-
-    return () => {
-      clearTimeout(timer1); clearTimeout(timer2); clearTimeout(timer3)
-      clearTimeout(timer4); clearTimeout(timer5)
-    }
+    // 3. Cascade stats cards
+    tl.fromTo('.hero-stat',
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.1,
+        onComplete: () => {
+          // Add class to trigger CSS float
+          document.querySelectorAll('.hero-stat').forEach(el => el.classList.add('animate-in'))
+        }
+      },
+      0.8
+    )
   }, [])
+
+  const wordsLine1 = "Crafting Visual Stories".split(" ")
+  const wordsLine2 = "That Move People.".split(" ")
 
   const stats = [
     { number: '100+', label: 'Projects Delivered' },
@@ -50,11 +61,28 @@ export default function Hero() {
     <section className="hero" ref={sectionRef} id="hero">
       {/* Background layers */}
       <div className="hero-bg">
-        <div className="hero-bg-gradient" />
-        <div className="hero-grid" />
-        <div className="hero-orb hero-orb-1" />
-        <div className="hero-orb hero-orb-2" />
-        <div className="hero-orb hero-orb-3" />
+        <video
+          src="/videographer-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.45,
+            zIndex: 0,
+          }}
+        />
+        <div className="hero-bg-gradient" style={{ zIndex: 1 }} />
+        <div className="hero-grid" style={{ zIndex: 2 }} />
+        <div className="hero-orb hero-orb-1" style={{ zIndex: 3 }} />
+        <div className="hero-orb hero-orb-2" style={{ zIndex: 3 }} />
+        <div className="hero-orb hero-orb-3" style={{ zIndex: 3 }} />
       </div>
 
       <div className="container hero-content">
@@ -63,24 +91,32 @@ export default function Hero() {
         <div className="hero-headline">
           <h1>
             <span className="hero-line">
-              <span className="hero-line-inner" ref={line1Ref}>
-                Crafting Visual Stories
-              </span>
+              {wordsLine1.map((word, idx) => (
+                <span key={idx} className="hero-word-mask" style={{ display: 'inline-block', overflow: 'hidden', marginRight: '0.25em' }}>
+                  <span className="hero-word-inner" style={{ display: 'inline-block', transform: 'translateY(100%)' }}>
+                    {word}
+                  </span>
+                </span>
+              ))}
             </span>
             <span className="hero-line">
-              <span className="hero-line-inner headline-accent" ref={line2Ref}>
-                That Move People.
-              </span>
+              {wordsLine2.map((word, idx) => (
+                <span key={idx} className="hero-word-mask" style={{ display: 'inline-block', overflow: 'hidden', marginRight: '0.25em' }}>
+                  <span className="hero-word-inner headline-accent" style={{ display: 'inline-block', transform: 'translateY(100%)' }}>
+                    {word}
+                  </span>
+                </span>
+              ))}
             </span>
           </h1>
         </div>
 
-        <p className="hero-sub" ref={subRef}>
-          From cinematic films and live broadcasts to photography, design, and digital 
+        <p className="hero-sub" style={{ opacity: 0 }}>
+          From cinematic films and live broadcasts to photography, design, and digital
           storytelling — we transform ideas into unforgettable experiences.
         </p>
 
-        <div className="hero-actions" ref={actionsRef}>
+        <div className="hero-actions" style={{ opacity: 0 }}>
           <a href="#work" className="btn btn-primary" onClick={(e) => { e.preventDefault(); document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' }) }}>
             View Our Work
           </a>
@@ -89,9 +125,9 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="hero-stats" ref={statsRef}>
+        <div className="hero-stats">
           {stats.map((stat) => (
-            <div key={stat.label} className="hero-stat" style={{ animationDelay: `${Math.random() * 2}s` }}>
+            <div key={stat.label} className="hero-stat" style={{ opacity: 0 }}>
               <div className="hero-stat-number">{stat.number}</div>
               <div className="hero-stat-label">{stat.label}</div>
             </div>

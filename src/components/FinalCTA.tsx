@@ -10,44 +10,82 @@ export default function FinalCTA() {
           if (entry.isIntersecting) {
             const reveals = entry.target.querySelectorAll('.reveal')
             reveals.forEach((el, i) => {
-              setTimeout(() => el.classList.add('revealed'), i * 150)
+              setTimeout(() => el.classList.add('revealed'), i * 100)
             })
           }
         })
       },
-      { threshold: 0.3 }
+      { threshold: 0.1 }
     )
 
     if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
   }, [])
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const section = e.currentTarget
+    const rect = section.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+
+    section.style.setProperty('--mouse-x', `${x}px`)
+    section.style.setProperty('--mouse-y', `${y}px`)
+
+    const shineWord = section.querySelector('.shine-word') as HTMLElement | null
+    if (shineWord) {
+      const wordRect = shineWord.getBoundingClientRect()
+      const wordX = e.clientX - wordRect.left
+      const wordY = e.clientY - wordRect.top
+      shineWord.style.setProperty('--shine-x', `${wordX}px`)
+      shineWord.style.setProperty('--shine-y', `${wordY}px`)
+    }
+  }
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    const section = e.currentTarget
+    section.style.setProperty('--mouse-x', `-1000px`)
+    section.style.setProperty('--mouse-y', `-1000px`)
+    const shineWord = section.querySelector('.shine-word') as HTMLElement | null
+    if (shineWord) {
+      shineWord.style.setProperty('--shine-x', `-1000px`)
+      shineWord.style.setProperty('--shine-y', `-1000px`)
+    }
+  }
+
   return (
-    <section className="final-cta" id="contact" ref={sectionRef}>
-      <div className="final-cta-bg" />
-      <div className="final-cta-orbs">
-        <div className="final-cta-orb final-cta-orb-1" />
-        <div className="final-cta-orb final-cta-orb-2" />
+    <section
+      className="final-cta"
+      id="contact"
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="final-cta-spotlight" />
+      <div className="final-cta-bg">
+        <div className="final-cta-gradient" />
+        <div className="final-cta-grid" />
       </div>
 
-      <div className="final-cta-content">
-        <span className="eyebrow reveal" style={{ color: 'var(--accent)' }}>✦ Act XII — Let's Create</span>
+      <div className="container final-cta-content">
+        <span className="eyebrow reveal">✦ Act XII — The Beginning</span>
         <h2 className="reveal">
           Ready To Create Something{' '}
-          <span className="headline-accent">Extraordinary?</span>
+          <span className="headline-accent shine-word">Extraordinary?</span>
         </h2>
         <p className="reveal">
-          Let's transform your vision into content people remember.
+          Let’s collaborate to tell your brand’s story in the most powerful, 
+          visually stunning way possible.
         </p>
-        <div className="final-cta-actions reveal">
-          <a href="#" className="btn btn-white">
+        <div className="reveal" style={{ marginTop: 'var(--space-xl)' }}>
+          <a 
+            href="#" 
+            className="btn btn-white btn-breathing-pulse"
+            onClick={(e) => {
+              e.preventDefault()
+              window.dispatchEvent(new CustomEvent('open-consultation'))
+            }}
+          >
             Book A Consultation
-          </a>
-          <a href="#" className="btn btn-ghost">
-            Get A Quote
-          </a>
-          <a href="#" className="btn btn-whatsapp">
-            💬 WhatsApp Us
           </a>
         </div>
       </div>

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 
 const results = [
-  { number: 250, prefix: '+', suffix: '%', label: 'Engagement Increase', context: 'Brand Campaign' },
-  { number: 500, prefix: '', suffix: 'K+', label: 'Audience Reach', context: 'Event Coverage' },
-  { number: 3, prefix: '', suffix: 'M+', label: 'Views Generated', context: 'Product Launch' },
-  { number: 180, prefix: '+', suffix: '%', label: 'Growth Rate', context: 'Social Campaign' },
+  { number: 230, prefix: '+', suffix: '%', label: 'Engagement Increase', context: 'Brand Campaign', circular: true, percentage: 100 },
+  { number: 10, prefix: '', suffix: 'M+', label: 'Views Generated', context: 'Product Launch', circular: false, percentage: 0 },
+  { number: 100, prefix: '', suffix: '+', label: 'Projects Delivered', context: 'Event Coverage', circular: false, percentage: 0 },
+  { number: 158, prefix: '+', suffix: '%', label: 'Growth Rate', context: 'Social Campaign', circular: true, percentage: 69 },
 ]
 
 function AnimatedCounter({ target, prefix, suffix, active }: { target: number; prefix: string; suffix: string; active: boolean }) {
@@ -12,22 +13,92 @@ function AnimatedCounter({ target, prefix, suffix, active }: { target: number; p
 
   useEffect(() => {
     if (!active) return
-    let start = 0
-    const duration = 2000
-    const increment = target / (duration / 16)
-    const timer = setInterval(() => {
-      start += increment
-      if (start >= target) {
-        setCount(target)
-        clearInterval(timer)
+    const duration = 2500 // Exactly 2.5 seconds
+    const startTime = performance.now()
+
+    const update = (now: number) => {
+      const elapsed = now - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      // Smooth ease-out quad
+      const easeProgress = progress * (2 - progress)
+      
+      setCount(Math.floor(easeProgress * target))
+
+      if (progress < 1) {
+        requestAnimationFrame(update)
       } else {
-        setCount(Math.floor(start))
+        setCount(target)
       }
-    }, 16)
-    return () => clearInterval(timer)
+    }
+
+    requestAnimationFrame(update)
   }, [active, target])
 
   return <span>{prefix}{count}{suffix}</span>
+}
+
+function CircularProgress({ active, percentage }: { active: boolean; percentage: number }) {
+  const circleRef = useRef<SVGCircleElement>(null)
+  
+  useEffect(() => {
+    if (!active) return
+    const circle = circleRef.current
+    if (!circle) return
+
+    const radius = 60
+    const circumference = 2 * Math.PI * radius // ~376.99
+    
+    // Set dasharray & init dashoffset
+    circle.style.strokeDasharray = `${circumference}`
+    circle.style.strokeDashoffset = `${circumference}`
+
+    // Animate dashoffset over 2.5 seconds matching the counter
+    const targetOffset = circumference - (circumference * percentage) / 100
+
+    gsap.to(circle, {
+      strokeDashoffset: targetOffset,
+      duration: 2.5,
+      ease: 'power2.out',
+      delay: 0.1
+    })
+  }, [active, percentage])
+
+  return (
+    <svg className="circular-progress-svg" viewBox="0 0 140 140" width="140" height="140">
+      <defs>
+        <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#D97706" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
+        <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+      {/* Background Track Circle */}
+      <circle
+        cx="70"
+        cy="70"
+        r="60"
+        stroke="rgba(217, 119, 6, 0.08)"
+        strokeWidth="6"
+        fill="transparent"
+      />
+      {/* Animated Active Circle */}
+      <circle
+        ref={circleRef}
+        cx="70"
+        cy="70"
+        r="60"
+        stroke="url(#glowGradient)"
+        strokeWidth="6"
+        fill="transparent"
+        strokeLinecap="round"
+        filter="url(#glowFilter)"
+        transform="rotate(-90 70 70)"
+      />
+    </svg>
+  )
 }
 
 export default function Results() {
@@ -84,9 +155,18 @@ export default function Results() {
                 transitionDelay: `${i * 0.15}s`,
               }}
             >
-              <div className="result-number">
-                <AnimatedCounter target={r.number} prefix={r.prefix} suffix={r.suffix} active={active} />
-              </div>
+              {r.circular ? (
+                <div className="circular-progress-container">
+                  <CircularProgress active={active} percentage={r.percentage} />
+                  <div className="result-number" style={{ fontSize: '2rem' }}>
+                    <AnimatedCounter target={r.number} prefix={r.prefix} suffix={r.suffix} active={active} />
+                  </div>
+                </div>
+              ) : (
+                <div className="result-number">
+                  <AnimatedCounter target={r.number} prefix={r.prefix} suffix={r.suffix} active={active} />
+                </div>
+              )}
               <div className="result-label">{r.label}</div>
               <div className="result-context">{r.context}</div>
             </div>

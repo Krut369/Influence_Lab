@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -17,12 +17,21 @@ import Process from './components/Process'
 import BehindTheScenes from './components/BehindTheScenes'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
+import BackgroundAnimation from './components/BackgroundAnimation'
+import ConsultationModal from './components/ConsultationModal'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
   const cursorRef = useRef<HTMLDivElement>(null)
   const lenisRef = useRef<Lenis | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  useEffect(() => {
+    const handleOpenModal = () => setIsModalOpen(true)
+    window.addEventListener('open-consultation', handleOpenModal)
+    return () => window.removeEventListener('open-consultation', handleOpenModal)
+  }, [])
 
   useEffect(() => {
     // ---- Lenis Smooth Scroll ----
@@ -177,18 +186,52 @@ export default function App() {
       },
     })
 
+    // ---- Global Background Parallax ----
+    const handleMapParallax = (e: MouseEvent) => {
+      const x = (e.clientX - window.innerWidth / 2) * 0.05
+      const y = (e.clientY - window.innerHeight / 2) * 0.05
+      gsap.to('.background-map', {
+        x: -x,
+        y: -y,
+        duration: 1.5,
+        ease: 'power2.out',
+        overwrite: 'auto'
+      })
+    }
+
+    if (!isTouchDevice) {
+      window.addEventListener('mousemove', handleMapParallax)
+    }
+
     // Cleanup
     return () => {
       lenis.destroy()
       ScrollTrigger.getAll().forEach((t) => t.kill())
       document.removeEventListener('mousemove', onMouseMove)
       document.removeEventListener('mouseleave', onMouseLeave)
+      if (!isTouchDevice) {
+        window.removeEventListener('mousemove', handleMapParallax)
+      }
     }
   }, [])
 
   return (
     <>
       <div className="magnetic-cursor" ref={cursorRef} />
+      <BackgroundAnimation />
+      <div className="background-map">
+        {Array.from({ length: 12 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="map-orange-dot"
+            style={{
+              top: `${[15, 35, 75, 45, 85, 25, 55, 65, 95, 5, 50, 70][idx]}%`,
+              left: `${[10, 40, 20, 80, 50, 90, 30, 70, 15, 60, 85, 45][idx]}%`,
+              animationDelay: `${idx * 0.35}s`
+            }}
+          />
+        ))}
+      </div>
       <Navigation />
       <Hero />
       <TrustBar />
@@ -202,6 +245,7 @@ export default function App() {
       <BehindTheScenes />
       <FinalCTA />
       <Footer />
+      <ConsultationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   )
 }

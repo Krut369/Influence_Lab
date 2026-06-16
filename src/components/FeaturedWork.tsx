@@ -1,4 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const filters = ['All', 'Commercials', 'Brand Campaigns', 'Corporate', 'Events', 'Photography', 'Social']
 
@@ -29,12 +33,14 @@ const gradients = [
 export default function FeaturedWork() {
   const [activeFilter, setActiveFilter] = useState('All')
   const sectionRef = useRef<HTMLElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
 
   const filtered = activeFilter === 'All'
     ? portfolioItems
     : portfolioItems.filter(item => item.category === activeFilter)
 
   useEffect(() => {
+    // Header reveal
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -52,6 +58,95 @@ export default function FeaturedWork() {
     if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    const items = gridRef.current?.querySelectorAll('.portfolio-item')
+    if (!items || items.length === 0) return
+
+    const width = window.innerWidth
+
+    items.forEach((item, idx) => {
+      let startX = 0
+      let startY = 0
+
+      if (width > 1024) {
+        // 3 columns
+        if (idx % 3 === 0) startX = -80
+        else if (idx % 3 === 2) startX = 80
+        else startY = 80
+      } else if (width > 640) {
+        // 2 columns
+        if (idx % 2 === 0) startX = -80
+        else startX = 80
+      } else {
+        // 1 column
+        startY = 50
+      }
+
+      gsap.fromTo(item,
+        {
+          opacity: 0,
+          x: startX,
+          y: startY
+        },
+        {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          }
+        }
+      )
+    })
+
+    return () => {
+      ScrollTrigger.getAll().forEach(st => {
+        if (st.vars.trigger === gridRef.current || (st.vars.trigger as HTMLElement)?.classList?.contains('portfolio-item')) {
+          st.kill()
+        }
+      })
+    }
+  }, [activeFilter, filtered])
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget
+    const number = card.querySelector('.portfolio-number') as HTMLElement
+    if (!number) return
+
+    const rect = card.getBoundingClientRect()
+    const x = e.clientX - rect.left - rect.width / 2
+    const y = e.clientY - rect.top - rect.height / 2
+
+    const moveX = (x / (rect.width / 2)) * 20
+    const moveY = (y / (rect.height / 2)) * 20
+
+    gsap.to(number, {
+      x: moveX,
+      y: moveY,
+      duration: 0.4,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    })
+  }
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget
+    const number = card.querySelector('.portfolio-number') as HTMLElement
+    if (number) {
+      gsap.to(number, {
+        x: 0,
+        y: 0,
+        duration: 0.6,
+        ease: 'elastic.out(1, 0.5)',
+        overwrite: 'auto'
+      })
+    }
+  }
 
   return (
     <section className="section featured-work" id="work" ref={sectionRef}>
@@ -77,14 +172,13 @@ export default function FeaturedWork() {
           </div>
         </div>
 
-        <div className="portfolio-grid">
+        <div className="portfolio-grid" ref={gridRef}>
           {filtered.map((item, i) => (
             <div
               key={item.title}
               className="portfolio-item"
-              style={{
-                animationDelay: `${i * 0.1}s`,
-              }}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
             >
               <div
                 className="portfolio-image"
@@ -95,13 +189,17 @@ export default function FeaturedWork() {
                   justifyContent: 'center',
                 }}
               >
-                <span style={{
-                  fontSize: '3rem',
-                  opacity: 0.3,
-                  color: 'white',
-                  fontFamily: 'var(--font-display)',
-                  fontWeight: 800,
-                }}>
+                <span
+                  className="portfolio-number"
+                  style={{
+                    fontSize: '3rem',
+                    opacity: 0.3,
+                    color: 'white',
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 800,
+                    display: 'inline-block',
+                  }}
+                >
                   {String(i + 1).padStart(2, '0')}
                 </span>
               </div>

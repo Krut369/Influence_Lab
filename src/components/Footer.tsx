@@ -45,8 +45,9 @@ export default function Footer() {
             <h4>Contact</h4>
             <ul>
               <li><a href="mailto:hello@influencelab.co">hello@influencelab.co</a></li>
-              <li><a href="tel:+919876543210">+91 98765 43210</a></li>
-              <li><a href="#">WhatsApp Us</a></li>
+              <li><a href="tel:+918140003690">+91 81400 03690</a></li>
+              <li><a href="tel:+917359799779">+91 73597 99779</a></li>
+              <li><a href="https://wa.me/918140003690" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></li>
               <li style={{ marginTop: 'var(--space-md)', color: 'rgba(255,255,255,0.4)', fontSize: 'var(--text-xs)' }}>
                 Mumbai, India
               </li>

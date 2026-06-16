@@ -1,4 +1,8 @@
 import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const steps = [
   { number: '01', title: 'Discover', description: 'We dive deep into your vision, goals, audience, and brand DNA to understand what success looks like.' },
@@ -12,6 +16,76 @@ export default function Process() {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    // 1. Scroll-linked SVG line drawing
+    const path = document.getElementById('process-active-path') as SVGPathElement | null
+    if (path) {
+      const pathLength = 100 // Using percentage-based viewBox path drawing
+      path.style.strokeDasharray = `${pathLength}`
+      path.style.strokeDashoffset = `${pathLength}`
+
+      gsap.to(path, {
+        strokeDashoffset: 0,
+        scrollTrigger: {
+          trigger: '.process-timeline',
+          start: 'top 60%',
+          end: 'bottom 60%',
+          scrub: 0.5,
+        }
+      })
+    }
+
+    // 2. Active stages expansion and glow
+    const stepsEls = document.querySelectorAll('.process-step')
+    stepsEls.forEach((step, i) => {
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 60%',
+        onEnter: () => {
+          step.classList.add('active')
+          const dot = step.querySelector('.process-step-dot') as HTMLElement
+          if (dot) {
+            gsap.to(dot, {
+              scale: 1.4,
+              backgroundColor: 'var(--secondary)',
+              boxShadow: '0 0 15px var(--secondary), 0 0 30px var(--accent)',
+              duration: 0.4
+            })
+          }
+        },
+        onLeaveBack: () => {
+          step.classList.remove('active')
+          const dot = step.querySelector('.process-step-dot') as HTMLElement
+          if (dot) {
+            gsap.to(dot, {
+              scale: 1,
+              backgroundColor: 'white',
+              boxShadow: '0 0 0 4px rgba(217, 119, 6, 0.1)',
+              duration: 0.4
+            })
+          }
+        }
+      })
+
+      // Content reveal on scroll
+      gsap.fromTo(step,
+        {
+          opacity: 0,
+          x: i % 2 === 0 ? -40 : 40
+        },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          scrollTrigger: {
+            trigger: step,
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+          }
+        }
+      )
+    })
+
+    // Header reveal
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -20,15 +94,6 @@ export default function Process() {
             reveals.forEach((el, i) => {
               setTimeout(() => el.classList.add('revealed'), i * 100)
             })
-            // Animate steps
-            const stepsEls = entry.target.querySelectorAll('.process-step')
-            stepsEls.forEach((step, i) => {
-              setTimeout(() => {
-                step.classList.add('active');
-                (step as HTMLElement).style.opacity = '1';
-                (step as HTMLElement).style.transform = 'translateX(0)'
-              }, i * 200)
-            })
           }
         })
       },
@@ -36,7 +101,10 @@ export default function Process() {
     )
 
     if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      ScrollTrigger.getAll().forEach((t) => t.kill())
+    }
   }, [])
 
   return (
@@ -51,8 +119,19 @@ export default function Process() {
         </div>
 
         <div className="process-timeline">
-          <div className="process-line">
-            <div className="process-line-progress" />
+          {/* Scroll-Linked SVG Path for Timeline */}
+          <div className="process-line-svg-wrap">
+            <svg className="process-line-svg" preserveAspectRatio="none" viewBox="0 0 10 100">
+              <path d="M 5 0 L 5 100" stroke="rgba(217, 119, 6, 0.08)" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" />
+              <path
+                id="process-active-path"
+                d="M 5 0 L 5 100"
+                stroke="var(--secondary)"
+                strokeWidth="3"
+                vectorEffect="non-scaling-stroke"
+                fill="none"
+              />
+            </svg>
           </div>
 
           {steps.map((step, i) => (
@@ -61,8 +140,6 @@ export default function Process() {
               className="process-step"
               style={{
                 opacity: 0,
-                transform: `translateX(${i % 2 === 0 ? '-40px' : '40px'})`,
-                transition: 'opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1)',
               }}
             >
               <div className="process-step-content">

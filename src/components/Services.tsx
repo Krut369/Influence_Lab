@@ -53,6 +53,12 @@ const services = [
     emoji: '📱',
     bg: '#F0FDFA',
   },
+  {
+    title: 'Digital Marketing',
+    items: ['Search Engine Optimization (SEO)', 'Social Media Campaigns (SMM)', 'Performance & PPC Marketing'],
+    emoji: '📈',
+    bg: '#FFFBEB',
+  },
 ]
 
 export default function Services() {
@@ -62,8 +68,25 @@ export default function Services() {
   useEffect(() => {
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[]
 
+    // Staggered entrance animation on scroll-in
+    gsap.fromTo(cards.map(c => c.querySelector('.services-stack-card')), 
+      { opacity: 0, y: 60 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.0,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.services-stack-section',
+          start: 'top 75%',
+          toggleActions: 'play none none none'
+        }
+      }
+    )
+
     cards.forEach((card, i) => {
-      // Each card scales down and fades slightly as the NEXT card scrolls over it
+      // Each card dims slightly as the NEXT card scrolls over it, keeping horizontal width aligned
       if (i < cards.length - 1) {
         ScrollTrigger.create({
           trigger: cards[i + 1],
@@ -72,10 +95,11 @@ export default function Services() {
           scrub: 0.5,
           onUpdate: (self) => {
             const progress = self.progress
-            const scale = 1 - (progress * 0.05)
-            const brightness = 1 - (progress * 0.15)
-            card.style.transform = `scale(${scale})`
-            card.style.filter = `brightness(${brightness})`
+            const brightness = 1 - (progress * 0.18)
+            const cardInner = card.querySelector('.services-stack-card') as HTMLDivElement
+            if (cardInner) {
+              cardInner.style.filter = `brightness(${brightness})`
+            }
           }
         })
       }
@@ -107,6 +131,47 @@ export default function Services() {
     }
   }, [])
 
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget
+    gsap.to(card, {
+      scale: 1.02,
+      duration: 0.4,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    })
+    const emoji = card.querySelector('.services-stack-card-emoji')
+    if (emoji) {
+      gsap.to(emoji, {
+        y: -10,
+        duration: 0.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'power1.inOut',
+        overwrite: 'auto'
+      })
+    }
+  }
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget
+    gsap.to(card, {
+      scale: 1,
+      duration: 0.4,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    })
+    const emoji = card.querySelector('.services-stack-card-emoji')
+    if (emoji) {
+      gsap.killTweensOf(emoji)
+      gsap.to(emoji, {
+        y: 0,
+        duration: 0.4,
+        ease: 'power2.out',
+        overwrite: 'auto'
+      })
+    }
+  }
+
   return (
     <section className="services-stack-section" id="services" ref={sectionRef}>
       {/* Header */}
@@ -130,10 +195,14 @@ export default function Services() {
             <div
               className="services-stack-card"
               style={{ backgroundColor: service.bg }}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
             >
               <div className="services-stack-card-inner">
                 <div className="services-stack-card-content">
-                  <span className="services-stack-card-number">0{i + 1}</span>
+                  <span className="services-stack-card-number">
+                    {i + 1 < 10 ? `0${i + 1}` : i + 1}
+                  </span>
                   <h3 className="services-stack-card-title">{service.title}</h3>
                   <ul className="services-stack-card-list">
                     {service.items.map((item) => (

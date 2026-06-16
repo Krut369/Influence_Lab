@@ -36,26 +36,18 @@ export default function About() {
       <div className="container">
         <div className="about-grid">
           <div className="about-image-wrap reveal-left">
-            <div
+            <video
               className="about-image"
-              style={{
-                background: 'linear-gradient(135deg, #1C1917 0%, #292524 30%, #44403C 60%, #78716C 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <div style={{
-                fontSize: '120px',
-                opacity: 0.3,
-                filter: 'blur(1px)',
-              }}>
-                🎥
-              </div>
-            </div>
+              src="/All Scenes Optimized.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+            />
             <div className="about-image-overlay" />
             <div className="about-image-float">
-              <div className="hero-stat-number" style={{ fontSize: '1.5rem' }}>5+</div>
+              <div className="hero-stat-number">5+</div>
               <div className="hero-stat-label">Years of Excellence</div>
             </div>
           </div>
