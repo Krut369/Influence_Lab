@@ -79,6 +79,17 @@ export default function FeaturedWork() {
     setPlayingIndex(null)
   }, [activeIndex])
 
+  // Autoplay loop
+  useEffect(() => {
+    if (playingIndex !== null) return
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % portfolioItems.length)
+    }, 3500)
+
+    return () => clearInterval(timer)
+  }, [playingIndex])
+
   const handlePlay = (idx: number) => {
     setPlayingIndex(idx)
   }
@@ -234,40 +245,6 @@ export default function FeaturedWork() {
             )
           })}
         </div>
-      </div>
-
-      {/* Slider Controls */}
-      <div className="portfolio-slider-controls">
-        <button 
-          className="portfolio-slider-arrow" 
-          onClick={() => setActiveIndex((prev) => (prev - 1 + portfolioItems.length) % portfolioItems.length)}
-          aria-label="Previous slide"
-        >
-          <svg viewBox="0 0 24 24">
-            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-          </svg>
-        </button>
-
-        <div className="portfolio-slider-dots">
-          {portfolioItems.map((_, i) => (
-            <button
-              key={i}
-              className={`portfolio-slider-dot ${activeIndex === i ? 'active' : ''}`}
-              onClick={() => setActiveIndex(i)}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
-        </div>
-
-        <button 
-          className="portfolio-slider-arrow" 
-          onClick={() => setActiveIndex((prev) => (prev + 1) % portfolioItems.length)}
-          aria-label="Next slide"
-        >
-          <svg viewBox="0 0 24 24">
-            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-          </svg>
-        </button>
       </div>
     </section>
   )

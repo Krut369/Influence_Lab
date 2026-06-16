@@ -1064,66 +1064,7 @@
   color: white;
 }
 
-/* Controls & Dots */
-.portfolio-slider-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xl);
-  margin-top: var(--space-xl);
-}
 
-.portfolio-slider-arrow {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.portfolio-slider-arrow:hover {
-  background: var(--secondary);
-  color: white;
-  border-color: var(--secondary);
-  transform: scale(1.08);
-}
-
-.portfolio-slider-arrow svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-}
-
-.portfolio-slider-dots {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: center;
-}
-
-.portfolio-slider-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.15);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: all 0.3s ease;
-}
-
-.portfolio-slider-dot.active {
-  background: var(--secondary);
-  width: 24px;
-  border-radius: 4px;
-}
 
 @media (max-width: 768px) {
   .portfolio-slider-outer {
