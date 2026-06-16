@@ -1,46 +1,52 @@
 import { useState, useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
-
-const filters = ['All', 'Commercials', 'Brand Campaigns', 'Corporate', 'Events', 'Photography', 'Social']
 
 const portfolioItems = [
-  { title: 'Nike Air Max Campaign', category: 'Commercials', color: '#78350F' },
-  { title: 'Samsung Galaxy Launch', category: 'Brand Campaigns', color: '#713F12' },
-  { title: 'Red Bull Extreme Series', category: 'Events', color: '#7C2D12' },
-  { title: 'Adobe Creative Summit', category: 'Corporate', color: '#44403C' },
-  { title: 'Spotify Wrapped BTS', category: 'Social', color: '#292524' },
-  { title: 'BMW i Series Editorial', category: 'Photography', color: '#1C1917' },
-  { title: 'Coca-Cola Summer Vibes', category: 'Commercials', color: '#9A3412' },
-  { title: 'Google I/O Broadcast', category: 'Events', color: '#78350F' },
-  { title: 'Adidas Originals', category: 'Brand Campaigns', color: '#365314' },
+  {
+    title: 'Nike Air Max Campaign',
+    category: 'Commercials',
+    gradient: 'linear-gradient(135deg, #4A3E56 0%, #6E5C7D 100%)', // Muted Rose/Mauve
+  },
+  {
+    title: 'Samsung Galaxy Launch',
+    category: 'Brand Campaigns',
+    gradient: 'linear-gradient(135deg, #2E3E34 0%, #465E50 100%)', // Sage/Olive
+  },
+  {
+    title: 'Red Bull Extreme Series',
+    category: 'Events',
+    gradient: 'linear-gradient(135deg, #2A3B4C 0%, #3D5875 100%)', // Slate Blue
+  },
+  {
+    title: 'Adobe Creative Summit',
+    category: 'Corporate',
+    gradient: 'linear-gradient(135deg, #5C4B37 0%, #876E51 100%)', // Dusty Gold
+  },
+  {
+    title: 'Spotify Wrapped BTS',
+    category: 'Social',
+    gradient: 'linear-gradient(135deg, #373A5E 0%, #52578C 100%)', // Muted Indigo
+  },
+  {
+    title: 'BMW i Series Editorial',
+    category: 'Photography',
+    gradient: 'linear-gradient(135deg, #5C372E 0%, #875146 100%)', // Terracotta
+  },
+  {
+    title: 'Google I/O Broadcast',
+    category: 'Events',
+    gradient: 'linear-gradient(135deg, #1C2E24 0%, #2E4C3C 100%)', // Deep Forest
+  }
 ]
 
-const gradients = [
-  'linear-gradient(135deg, #D97706 0%, #F59E0B 100%)',
-  'linear-gradient(135deg, #DC2626 0%, #F97316 100%)',
-  'linear-gradient(135deg, #EA580C 0%, #FBBF24 100%)',
-  'linear-gradient(135deg, #65A30D 0%, #A3E635 100%)',
-  'linear-gradient(135deg, #B45309 0%, #FCD34D 100%)',
-  'linear-gradient(135deg, #92400E 0%, #F59E0B 100%)',
-  'linear-gradient(135deg, #C2410C 0%, #FB923C 100%)',
-  'linear-gradient(135deg, #A16207 0%, #FDE68A 100%)',
-  'linear-gradient(135deg, #9A3412 0%, #FDBA74 100%)',
-]
+// Duplicate the array to create a seamless infinite loop marquee
+const duplicatedItems = [...portfolioItems, ...portfolioItems]
 
 export default function FeaturedWork() {
-  const [activeFilter, setActiveFilter] = useState('All')
   const sectionRef = useRef<HTMLElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  const filtered = activeFilter === 'All'
-    ? portfolioItems
-    : portfolioItems.filter(item => item.category === activeFilter)
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null)
 
   useEffect(() => {
-    // Header reveal
+    // Header reveal scroll animation
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -59,99 +65,14 @@ export default function FeaturedWork() {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    const items = gridRef.current?.querySelectorAll('.portfolio-item')
-    if (!items || items.length === 0) return
-
-    const width = window.innerWidth
-
-    items.forEach((item, idx) => {
-      let startX = 0
-      let startY = 0
-
-      if (width > 1024) {
-        // 3 columns
-        if (idx % 3 === 0) startX = -80
-        else if (idx % 3 === 2) startX = 80
-        else startY = 80
-      } else if (width > 640) {
-        // 2 columns
-        if (idx % 2 === 0) startX = -80
-        else startX = 80
-      } else {
-        // 1 column
-        startY = 50
-      }
-
-      gsap.fromTo(item,
-        {
-          opacity: 0,
-          x: startX,
-          y: startY
-        },
-        {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 85%',
-            toggleActions: 'play none none none'
-          }
-        }
-      )
-    })
-
-    return () => {
-      ScrollTrigger.getAll().forEach(st => {
-        if (st.vars.trigger === gridRef.current || (st.vars.trigger as HTMLElement)?.classList?.contains('portfolio-item')) {
-          st.kill()
-        }
-      })
-    }
-  }, [activeFilter, filtered])
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget
-    const number = card.querySelector('.portfolio-number') as HTMLElement
-    if (!number) return
-
-    const rect = card.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-
-    const moveX = (x / (rect.width / 2)) * 20
-    const moveY = (y / (rect.height / 2)) * 20
-
-    gsap.to(number, {
-      x: moveX,
-      y: moveY,
-      duration: 0.4,
-      ease: 'power2.out',
-      overwrite: 'auto'
-    })
-  }
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget
-    const number = card.querySelector('.portfolio-number') as HTMLElement
-    if (number) {
-      gsap.to(number, {
-        x: 0,
-        y: 0,
-        duration: 0.6,
-        ease: 'elastic.out(1, 0.5)',
-        overwrite: 'auto'
-      })
-    }
+  const handlePlay = (idx: number) => {
+    setPlayingIndex(idx)
   }
 
   return (
     <section className="section featured-work" id="work" ref={sectionRef}>
       <div className="container">
-        <div className="featured-work-header">
+        <div className="featured-work-header" style={{ marginBottom: 'var(--space-xl)' }}>
           <div>
             <span className="eyebrow reveal">✦ Act V — Our Work</span>
             <h2 className="reveal">
@@ -159,56 +80,58 @@ export default function FeaturedWork() {
               <span className="headline-accent">Louder Than Words.</span>
             </h2>
           </div>
-          <div className="featured-work-filters reveal">
-            {filters.map((f) => (
-              <button
-                key={f}
-                className={`filter-btn ${activeFilter === f ? 'active' : ''}`}
-                onClick={() => setActiveFilter(f)}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
         </div>
+      </div>
 
-        <div className="portfolio-grid" ref={gridRef}>
-          {filtered.map((item, i) => (
-            <div
-              key={item.title}
-              className="portfolio-item"
-              onMouseMove={handleMouseMove}
-              onMouseLeave={handleMouseLeave}
-            >
+      {/* Infinite Marquee Slider */}
+      <div className="portfolio-marquee-wrap">
+        <div className="portfolio-marquee">
+          {duplicatedItems.map((item, i) => {
+            const isPlaying = playingIndex === i
+            return (
               <div
-                className="portfolio-image"
-                style={{
-                  background: gradients[i % gradients.length],
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
+                key={`${item.title}-${i}`}
+                className="portfolio-card"
+                style={{ background: item.gradient }}
               >
-                <span
-                  className="portfolio-number"
-                  style={{
-                    fontSize: '3rem',
-                    opacity: 0.3,
-                    color: 'white',
-                    fontFamily: 'var(--font-display)',
-                    fontWeight: 800,
-                    display: 'inline-block',
-                  }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+                <div className="portfolio-video-box">
+                  {isPlaying ? (
+                    <iframe
+                      className="portfolio-video-iframe"
+                      src="https://www.youtube.com/embed/qWbSN7shtM4?autoplay=1&mute=0&rel=0"
+                      title={item.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <>
+                      <img
+                        className="portfolio-video-thumbnail"
+                        src="https://img.youtube.com/vi/qWbSN7shtM4/maxresdefault.jpg"
+                        alt={item.title}
+                        loading="lazy"
+                      />
+                      <button
+                        className="portfolio-video-play-btn"
+                        onClick={() => handlePlay(i)}
+                        aria-label="Play video"
+                      >
+                        <div className="portfolio-play-icon-wrap">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </div>
+                      </button>
+                    </>
+                  )}
+                </div>
+                <div className="portfolio-card-info">
+                  <span className="portfolio-card-category">{item.category}</span>
+                  <span className="portfolio-card-title">{item.title}</span>
+                </div>
               </div>
-              <div className="portfolio-overlay">
-                <span className="portfolio-category">{item.category}</span>
-                <span className="portfolio-title">{item.title}</span>
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

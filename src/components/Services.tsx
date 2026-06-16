@@ -69,7 +69,7 @@ export default function Services() {
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[]
 
     // Staggered entrance animation on scroll-in
-    gsap.fromTo(cards.map(c => c.querySelector('.services-stack-card')), 
+    gsap.fromTo(cards.map(c => c.querySelector('.services-stack-card')),
       { opacity: 0, y: 60 },
       {
         opacity: 1,
@@ -181,6 +181,7 @@ export default function Services() {
           Everything Your Brand Needs{' '}
           <span className="headline-accent">To Be Seen.</span>
         </h2>
+        <br />
       </div>
 
       {/* Stacking cards */}

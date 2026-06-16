@@ -12,9 +12,7 @@ import Services from './components/Services'
 import FeaturedWork from './components/FeaturedWork'
 import Testimonials from './components/Testimonials'
 import Results from './components/Results'
-import WhyTrustUs from './components/WhyTrustUs'
 import Process from './components/Process'
-import BehindTheScenes from './components/BehindTheScenes'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
 import BackgroundAnimation from './components/BackgroundAnimation'
@@ -23,7 +21,6 @@ import ConsultationModal from './components/ConsultationModal'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
-  const cursorRef = useRef<HTMLDivElement>(null)
   const lenisRef = useRef<Lenis | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -48,48 +45,7 @@ export default function App() {
     })
     gsap.ticker.lagSmoothing(0)
 
-    // ---- Magnetic Cursor ----
-    const cursor = cursorRef.current
-    let cursorX = 0
-    let cursorY = 0
-    let targetX = 0
-    let targetY = 0
-
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
-
-    const onMouseMove = (e: MouseEvent) => {
-      targetX = e.clientX
-      targetY = e.clientY
-      if (cursor) cursor.classList.add('visible')
-    }
-
-    const onMouseLeave = () => {
-      if (cursor) cursor.classList.remove('visible')
-    }
-
-    if (!isTouchDevice) {
-      document.addEventListener('mousemove', onMouseMove)
-      document.addEventListener('mouseleave', onMouseLeave)
-
-      // Smooth cursor follow
-      const animateCursor = () => {
-        cursorX += (targetX - cursorX) * 0.15
-        cursorY += (targetY - cursorY) * 0.15
-        if (cursor) {
-          cursor.style.left = `${cursorX}px`
-          cursor.style.top = `${cursorY}px`
-        }
-        requestAnimationFrame(animateCursor)
-      }
-      animateCursor()
-
-      // Hover detection for interactive elements
-      const interactiveEls = document.querySelectorAll('a, button, .service-card, .portfolio-item, .testimonial-card')
-      interactiveEls.forEach((el) => {
-        el.addEventListener('mouseenter', () => cursor?.classList.add('hovering'))
-        el.addEventListener('mouseleave', () => cursor?.classList.remove('hovering'))
-      })
-    }
 
     // ---- GSAP Parallax on sections ----
     const sections = document.querySelectorAll('.section')
@@ -207,8 +163,6 @@ export default function App() {
     return () => {
       lenis.destroy()
       ScrollTrigger.getAll().forEach((t) => t.kill())
-      document.removeEventListener('mousemove', onMouseMove)
-      document.removeEventListener('mouseleave', onMouseLeave)
       if (!isTouchDevice) {
         window.removeEventListener('mousemove', handleMapParallax)
       }
@@ -217,7 +171,6 @@ export default function App() {
 
   return (
     <>
-      <div className="magnetic-cursor" ref={cursorRef} />
       <BackgroundAnimation />
       <div className="background-map">
         {Array.from({ length: 12 }).map((_, idx) => (
@@ -240,9 +193,7 @@ export default function App() {
       <FeaturedWork />
       <Testimonials />
       <Results />
-      <WhyTrustUs />
       <Process />
-      <BehindTheScenes />
       <FinalCTA />
       <Footer />
       <ConsultationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
