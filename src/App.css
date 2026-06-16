@@ -2384,3 +2384,10 @@
     transform: translateY(0);
   }
 }
+
+/* Cracking Firecracker Particles */
+.cracker-particle {
+  pointer-events: none;
+  will-change: transform, opacity;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}

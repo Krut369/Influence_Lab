@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
 
 interface ConsultationModalProps {
   isOpen: boolean
@@ -56,6 +57,71 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     return () => { document.body.style.overflow = '' }
   }, [isOpen])
 
+  // Firecracker cracking animation function on successful booking
+  const triggerCrackerBurst = () => {
+    const container = document.querySelector('.consultation-modal-success')
+    if (!container) return
+
+    for (let i = 0; i < 40; i++) {
+      const particle = document.createElement('div')
+      particle.className = 'cracker-particle'
+      
+      // Colors matching the brand palette (Amber, Orange, Purple, Rose, Yellow, Gold)
+      const colors = ['#d97706', '#f59e0b', '#5e358f', '#fdf2f8', '#fdf8ec', '#10b981']
+      const color = colors[Math.floor(Math.random() * colors.length)]
+      
+      const isCircle = Math.random() > 0.4
+      particle.style.background = color
+      particle.style.borderRadius = isCircle ? '50%' : '2px'
+      particle.style.width = `${gsap.utils.random(5, 12)}px`
+      particle.style.height = `${gsap.utils.random(5, 12)}px`
+      particle.style.position = 'absolute'
+      particle.style.top = '120px' // Center around the success icon
+      particle.style.left = '50%'
+      particle.style.zIndex = '99'
+      particle.style.transform = 'translate(-50%, -50%) scale(0)'
+      particle.style.pointerEvents = 'none'
+
+      container.appendChild(particle)
+
+      const angle = Math.random() * Math.PI * 2
+      const radius = gsap.utils.random(40, 260)
+      const tx = Math.cos(angle) * radius
+      const ty = Math.sin(angle) * radius
+
+      gsap.to(particle, {
+        x: tx,
+        y: ty,
+        scale: gsap.utils.random(0.6, 1.4),
+        rotation: gsap.utils.random(0, 360),
+        duration: gsap.utils.random(0.8, 1.4),
+        ease: 'power3.out',
+        onComplete: () => {
+          gsap.to(particle, {
+            opacity: 0,
+            scale: 0,
+            duration: 0.3,
+            onComplete: () => {
+              particle.remove()
+            }
+          })
+        }
+      })
+    }
+  }
+
+  useEffect(() => {
+    if (submitStatus === 'success') {
+      setTimeout(() => {
+        triggerCrackerBurst()
+        // Wave 2
+        setTimeout(() => triggerCrackerBurst(), 200)
+        // Wave 3
+        setTimeout(() => triggerCrackerBurst(), 450)
+      }, 100)
+    }
+  }, [submitStatus])
+
   const toggleCategory = (cat: string) => {
     if (selectedCategories.includes(cat)) {
       setSelectedCategories(selectedCategories.filter(item => item !== cat))
@@ -110,7 +176,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
         </button>
 
         {submitStatus === 'success' ? (
-          <div className="consultation-modal-success">
+          <div className="consultation-modal-success" style={{ position: 'relative', overflow: 'hidden' }}>
             <div className="success-icon">✓</div>
             <h3>Consultation Booked!</h3>
             <p>Thank you for reaching out. Our team will get back to you shortly.</p>
