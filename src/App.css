@@ -103,6 +103,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--duration-slow) var(--ease-out-expo);
+  overflow-y: auto;
 }
 
 .nav-overlay.open {
@@ -121,7 +122,7 @@
 .nav-overlay-content {
   position: relative;
   z-index: 2;
-  height: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -646,6 +647,12 @@
 
   .about-content {
     padding-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-features {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1602,14 +1609,14 @@
 @media (max-width: 768px) {
   .process-line-svg-wrap {
     left: 20px;
-    transform: none;
+    transform: translateX(-50%);
   }
 
   .process-step,
   .process-step:nth-child(even) {
     flex-direction: row;
     text-align: left;
-    padding-left: var(--space-4xl);
+    padding-left: var(--space-2xl);
     gap: 0;
   }
 
@@ -2092,6 +2099,12 @@
   max-height: 90vh;
 }
 
+@media (max-width: 640px) {
+  .consultation-modal-card {
+    padding: var(--space-xl) var(--space-md);
+  }
+}
+
 .consultation-modal-close {
   position: absolute;
   top: var(--space-xl);
@@ -2122,6 +2135,7 @@
   font-weight: 700;
   margin-bottom: var(--space-xs);
   color: #2B2B2B;
+  padding-right: 48px;
 }
 
 .form-subtitle {
