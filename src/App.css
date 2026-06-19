@@ -1457,7 +1457,38 @@
 
 @media (max-width: 640px) {
   .results-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  .result-card {
+    padding: var(--space-md) var(--space-xs);
+    border-radius: var(--radius-lg);
+  }
+
+  .circular-progress-container {
+    width: 100px;
+    height: 100px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .circular-progress-container .result-number {
+    font-size: 1.4rem !important;
+  }
+
+  .result-number {
+    font-size: var(--text-2xl);
+  }
+
+  .result-label {
+    font-size: var(--text-xs);
+    line-height: 1.3;
+  }
+
+  .result-context {
+    font-size: 10px;
+    margin-top: 2px;
   }
 }
 
@@ -1563,6 +1594,12 @@
 
 .process-step-content {
   flex: 1;
+  opacity: 0.3;
+  transition: opacity var(--duration-normal) var(--ease-out-expo), transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.process-step.active .process-step-content {
+  opacity: 1;
 }
 
 .process-step-number {
@@ -1572,6 +1609,11 @@
   color: rgba(94, 53, 143, 0.08);
   line-height: 1;
   margin-bottom: var(--space-sm);
+  transition: color var(--duration-normal) var(--ease-out-expo);
+}
+
+.process-step.active .process-step-number {
+  color: rgba(217, 119, 6, 0.28);
 }
 
 .process-step h4 {
@@ -2366,4 +2408,11 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Cracking Firecracker Particles */
+.cracker-particle {
+  pointer-events: none;
+  will-change: transform, opacity;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
