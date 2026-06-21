@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import ProcessAnimation from './ProcessAnimation'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -14,101 +15,116 @@ const steps = [
 
 export default function Process() {
   const sectionRef = useRef<HTMLElement>(null)
+  const [activeStep, setActiveStep] = useState<string>('01')
 
   useEffect(() => {
-    // 1. Scroll-linked SVG line drawing
-    const path = document.getElementById('process-active-path') as SVGPathElement | null
-    if (path) {
-      const pathLength = 100 // Using percentage-based viewBox path drawing
-      path.style.strokeDasharray = `${pathLength}`
-      path.style.strokeDashoffset = `${pathLength}`
+    const section = sectionRef.current
+    if (!section) return
 
-      gsap.to(path, {
-        strokeDashoffset: 0,
-        scrollTrigger: {
-          trigger: '.process-timeline',
-          start: 'top 60%',
-          end: 'bottom 60%',
-          scrub: 0.5,
-        }
-      })
-    }
+    const ctx = gsap.context(() => {
+      // 1. Scroll-linked SVG line drawing
+      const path = document.getElementById('process-active-path') as SVGPathElement | null
+      if (path) {
+        // Measure exact path length dynamically
+        const pathLength = path.getTotalLength()
+        path.style.strokeDasharray = `${pathLength}`
+        path.style.strokeDashoffset = `${pathLength}`
 
-    // 2. Active stages expansion and glow
-    const stepsEls = document.querySelectorAll('.process-step')
-    stepsEls.forEach((step, i) => {
-      ScrollTrigger.create({
-        trigger: step,
-        start: 'top 60%',
-        end: 'bottom 60%',
-        onEnter: () => {
-          step.classList.add('active')
-          const dot = step.querySelector('.process-step-dot') as HTMLElement
-          if (dot) {
-            gsap.to(dot, {
-              scale: 1.4,
-              backgroundColor: 'var(--secondary)',
-              boxShadow: '0 0 15px var(--secondary), 0 0 30px var(--accent)',
-              duration: 0.4
-            })
-          }
-        },
-        onLeave: () => {
-          step.classList.remove('active')
-          const dot = step.querySelector('.process-step-dot') as HTMLElement
-          if (dot) {
-            gsap.to(dot, {
-              scale: 1,
-              backgroundColor: 'white',
-              boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
-              duration: 0.4
-            })
-          }
-        },
-        onEnterBack: () => {
-          step.classList.add('active')
-          const dot = step.querySelector('.process-step-dot') as HTMLElement
-          if (dot) {
-            gsap.to(dot, {
-              scale: 1.4,
-              backgroundColor: 'var(--secondary)',
-              boxShadow: '0 0 15px var(--secondary), 0 0 30px var(--accent)',
-              duration: 0.4
-            })
-          }
-        },
-        onLeaveBack: () => {
-          step.classList.remove('active')
-          const dot = step.querySelector('.process-step-dot') as HTMLElement
-          if (dot) {
-            gsap.to(dot, {
-              scale: 1,
-              backgroundColor: 'white',
-              boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
-              duration: 0.4
-            })
-          }
-        }
-      })
-
-      // Content reveal on scroll
-      gsap.fromTo(step,
-        {
-          opacity: 0,
-          x: i % 2 === 0 ? -40 : 40
-        },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
+        gsap.to(path, {
+          strokeDashoffset: 0,
           scrollTrigger: {
-            trigger: step,
-            start: 'top 80%',
-            toggleActions: 'play none none none'
+            trigger: '.process-timeline',
+            start: 'top 50%',
+            end: 'bottom 50%',
+            scrub: 0.5,
           }
-        }
-      )
-    })
+        })
+      }
+
+      // 2. Active stages expansion and glow
+      const stepsEls = document.querySelectorAll('.process-step')
+      stepsEls.forEach((step, i) => {
+        const stepNum = steps[i].number
+
+        ScrollTrigger.create({
+          trigger: step,
+          start: 'top 50%',
+          end: 'bottom 50%',
+          onEnter: () => {
+            setActiveStep(stepNum)
+            step.classList.add('active')
+            const dot = step.querySelector('.process-step-dot') as HTMLElement
+            if (dot) {
+              gsap.to(dot, {
+                scale: 1.4,
+                backgroundColor: 'var(--accent)',
+                borderColor: 'var(--accent)',
+                boxShadow: '0 0 15px var(--glow-amber), 0 0 30px rgba(245, 161, 27, 0.3)',
+                duration: 0.4
+              })
+            }
+          },
+          onLeave: () => {
+            step.classList.remove('active')
+            const dot = step.querySelector('.process-step-dot') as HTMLElement
+            if (dot) {
+              gsap.to(dot, {
+                scale: 1,
+                backgroundColor: 'var(--surface-dark)',
+                borderColor: 'var(--secondary)',
+                boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
+                duration: 0.4
+              })
+            }
+          },
+          onEnterBack: () => {
+            setActiveStep(stepNum)
+            step.classList.add('active')
+            const dot = step.querySelector('.process-step-dot') as HTMLElement
+            if (dot) {
+              gsap.to(dot, {
+                scale: 1.4,
+                backgroundColor: 'var(--accent)',
+                borderColor: 'var(--accent)',
+                boxShadow: '0 0 15px var(--glow-amber), 0 0 30px rgba(245, 161, 27, 0.3)',
+                duration: 0.4
+              })
+            }
+          },
+          onLeaveBack: () => {
+            step.classList.remove('active')
+            const dot = step.querySelector('.process-step-dot') as HTMLElement
+            if (dot) {
+              gsap.to(dot, {
+                scale: 1,
+                backgroundColor: 'var(--surface-dark)',
+                borderColor: 'var(--secondary)',
+                boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
+                duration: 0.4
+              })
+            }
+          }
+        })
+
+        // Content reveal on scroll
+        gsap.fromTo(step,
+          {
+            opacity: 0,
+            y: 40
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 80%',
+              toggleActions: 'play none none none'
+            }
+          }
+        )
+      })
+    }, section)
 
     // Header reveal
     const observer = new IntersectionObserver(
@@ -125,10 +141,11 @@ export default function Process() {
       { threshold: 0.1 }
     )
 
-    if (sectionRef.current) observer.observe(sectionRef.current)
+    observer.observe(section)
+
     return () => {
       observer.disconnect()
-      ScrollTrigger.getAll().forEach((t) => t.kill())
+      ctx.revert()
     }
   }, [])
 
@@ -136,7 +153,6 @@ export default function Process() {
     <section className="section process" id="process" ref={sectionRef}>
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto', marginBottom: 'var(--space-3xl)' }}>
-          <span className="eyebrow reveal">✦ Act X — Our Process</span>
           <h2 className="reveal">
             From Vision{' '}
             <span className="headline-accent">To Impact.</span>
@@ -159,25 +175,29 @@ export default function Process() {
             </svg>
           </div>
 
-          {steps.map((step, i) => (
-            <div
-              key={step.number}
-              className="process-step"
-              style={{
-                opacity: 0,
-              }}
-            >
-              <div className="process-step-content">
-                <div className="process-step-number">{step.number}</div>
-                <h4>{step.title}</h4>
-                <p>{step.description}</p>
+          {steps.map((step, i) => {
+            const isCurrentActive = activeStep === step.number
+            return (
+              <div
+                key={step.number}
+                className={`process-step ${isCurrentActive ? 'active' : ''}`}
+                style={{ opacity: 0 }}
+              >
+                <div className="process-step-content">
+                  <div className="process-step-number">{step.number}</div>
+                  <h4>{step.title}</h4>
+                  <p>{step.description}</p>
+                </div>
+                <div className="process-step-dot" />
+                <div className="process-step-visual-wrap">
+                  <ProcessAnimation stepNumber={step.number} isActive={isCurrentActive} />
+                </div>
               </div>
-              <div className="process-step-dot" />
-              <div className="process-step-spacer" />
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
   )
 }
+

@@ -51,7 +51,6 @@ const testimonials = [
   },
 ]
 
-// Duplicate for seamless infinite scroll
 const row1 = [...testimonials, ...testimonials]
 const row2 = [...testimonials.slice(3), ...testimonials.slice(0, 3), ...testimonials.slice(3), ...testimonials.slice(0, 3)]
 
@@ -64,6 +63,10 @@ export default function Testimonials() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('testimonials-visible')
+            const reveals = entry.target.querySelectorAll('.reveal')
+            reveals.forEach((el, i) => {
+              setTimeout(() => el.classList.add('revealed'), i * 100)
+            })
           }
         })
       },
@@ -78,7 +81,6 @@ export default function Testimonials() {
     <section className="section testimonials-section" id="testimonials" ref={sectionRef}>
       <div className="container">
         <div className="testimonials-header">
-          <span className="eyebrow reveal">✦ Act VII — What They Say</span>
           <h2 className="reveal">
             Don't Take Our Word.{' '}
             <span className="headline-accent">Take Theirs.</span>
@@ -91,6 +93,13 @@ export default function Testimonials() {
         <div className="testimonials-marquee testimonials-marquee--left">
           {row1.map((t, i) => (
             <div key={`r1-${i}`} className="testimonial-card-v2">
+              <div className="audio-waveform-decor">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
               <p className="testimonial-card-v2-quote">
                 <span className="quote-mark quote-mark-open">&ldquo;</span>
                 {t.quote}
@@ -120,6 +129,13 @@ export default function Testimonials() {
         <div className="testimonials-marquee testimonials-marquee--right">
           {row2.map((t, i) => (
             <div key={`r2-${i}`} className="testimonial-card-v2">
+              <div className="audio-waveform-decor">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
               <p className="testimonial-card-v2-quote">
                 <span className="quote-mark quote-mark-open">&ldquo;</span>
                 {t.quote}

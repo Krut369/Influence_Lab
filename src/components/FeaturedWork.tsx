@@ -1,40 +1,45 @@
 import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
 
 const portfolioItems = [
   {
     title: 'Nike Air Max Campaign',
     category: 'Commercials',
-    gradient: 'linear-gradient(135deg, #4A3E56 0%, #6E5C7D 100%)', // Muted Rose/Mauve
+    gradient: 'linear-gradient(135deg, #3B1B54 0%, #5E358F 100%)', // Deep violet-purple to primary
   },
   {
     title: 'Samsung Galaxy Launch',
     category: 'Brand Campaigns',
-    gradient: 'linear-gradient(135deg, #2E3E34 0%, #465E50 100%)', // Sage/Olive
+    gradient: 'linear-gradient(135deg, #5C3C15 0%, #9C6628 100%)', // Warm bronze to golden amber
   },
   {
     title: 'Red Bull Extreme Series',
     category: 'Events',
-    gradient: 'linear-gradient(135deg, #2A3B4C 0%, #3D5875 100%)', // Slate Blue
+    gradient: 'linear-gradient(135deg, #4A276A 0%, #764A9C 100%)', // Muted violet-plum
   },
   {
     title: 'Adobe Creative Summit',
     category: 'Corporate',
-    gradient: 'linear-gradient(135deg, #5C4B37 0%, #876E51 100%)', // Dusty Gold
+    gradient: 'linear-gradient(135deg, #6B4912 0%, #A67528 100%)', // Warm gold to bright amber
   },
   {
     title: 'Spotify Wrapped BTS',
     category: 'Social',
-    gradient: 'linear-gradient(135deg, #373A5E 0%, #52578C 100%)', // Muted Indigo
+    gradient: 'linear-gradient(135deg, #2A103D 0%, #4D2678 100%)', // Rich dark purple to lavender
   },
   {
     title: 'BMW i Series Editorial',
     category: 'Photography',
-    gradient: 'linear-gradient(135deg, #5C372E 0%, #875146 100%)', // Terracotta
+    gradient: 'linear-gradient(135deg, #502A0B 0%, #8A4C18 100%)', // Deep terracotta-bronze
   },
   {
     title: 'Google I/O Broadcast',
     category: 'Events',
-    gradient: 'linear-gradient(135deg, #1C2E24 0%, #2E4C3C 100%)', // Deep Forest
+    gradient: 'linear-gradient(135deg, #31114A 0%, #562D7E 100%)', // Deep amethyst-purple
   }
 ]
 
@@ -61,7 +66,9 @@ export default function FeaturedWork() {
       { threshold: 0.1 }
     )
 
-    if (sectionRef.current) observer.observe(sectionRef.current)
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
 
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768)
@@ -127,7 +134,7 @@ export default function FeaturedWork() {
 
     if (offset === 0) {
       return {
-        transform: 'translateX(-50%) translateY(0) scale(1.1)',
+        transform: 'translateX(-50%) translateY(0) translateZ(100px) scale(1.1)',
         opacity: 1,
         zIndex: 10,
         pointerEvents: 'auto' as const,
@@ -135,8 +142,8 @@ export default function FeaturedWork() {
     } else if (offset === -1) {
       return {
         transform: isMobile 
-          ? 'translateX(-105%) translateY(5%) scale(0.75)' 
-          : 'translateX(-130%) translateY(5%) scale(0.85)',
+          ? 'translateX(-120%) translateY(5%) translateZ(-100px) scale(0.75) rotateY(20deg)' 
+          : 'translateX(-145%) translateY(5%) translateZ(-100px) scale(0.85) rotateY(25deg)',
         opacity: 0.35,
         zIndex: 5,
         pointerEvents: 'auto' as const,
@@ -144,8 +151,8 @@ export default function FeaturedWork() {
     } else if (offset === 1) {
       return {
         transform: isMobile 
-          ? 'translateX(5%) translateY(5%) scale(0.75)' 
-          : 'translateX(30%) translateY(5%) scale(0.85)',
+          ? 'translateX(20%) translateY(5%) translateZ(-100px) scale(0.75) rotateY(-20deg)' 
+          : 'translateX(45%) translateY(5%) translateZ(-100px) scale(0.85) rotateY(-25deg)',
         opacity: 0.35,
         zIndex: 5,
         pointerEvents: 'auto' as const,
@@ -153,8 +160,12 @@ export default function FeaturedWork() {
     } else {
       return {
         transform: offset < 0 
-          ? (isMobile ? 'translateX(-150%) scale(0.6)' : 'translateX(-180%) scale(0.6)')
-          : (isMobile ? 'translateX(50%) scale(0.6)' : 'translateX(80%) scale(0.6)'),
+          ? (isMobile 
+              ? 'translateX(-160%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(30deg)' 
+              : 'translateX(-190%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(35deg)')
+          : (isMobile 
+              ? 'translateX(60%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(-30deg)' 
+              : 'translateX(90%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(-35deg)'),
         opacity: 0,
         zIndex: 1,
         pointerEvents: 'none' as const,
@@ -167,7 +178,6 @@ export default function FeaturedWork() {
       <div className="container">
         <div className="featured-work-header" style={{ marginBottom: 'var(--space-2xl)' }}>
           <div>
-            <span className="eyebrow reveal">✦ Act V — Our Work</span>
             <h2 className="reveal">
               Our Work Speaks{' '}
               <span className="headline-accent">Louder Than Words.</span>

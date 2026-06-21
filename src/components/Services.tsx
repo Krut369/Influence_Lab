@@ -8,47 +8,47 @@ const services = [
   {
     title: 'Cinematic Video Editing',
     items: ['Hollywood-Grade Post Production', 'Color Grading & Sound Design', 'Narrative Storytelling'],
-    bg: '#FDF8EC',
+    bg: '#FCF8F2',
   },
   {
     title: 'Film & Commercial Production',
     items: ['Brand Commercials', 'Corporate Films', 'Documentaries & Short Films'],
-    bg: '#F0F4FF',
+    bg: '#F8F6FC',
   },
   {
     title: 'Photography',
     items: ['Editorial & Commercial Shoots', 'Event Photography', 'Product & Lifestyle'],
-    bg: '#FDF2F8',
+    bg: '#FAF4E8',
   },
   {
     title: 'Live Broadcasting',
     items: ['Multi-Camera Live Streaming', 'Virtual Events & Conferences', 'Real-Time Graphics Overlay'],
-    bg: '#ECFDF5',
+    bg: '#F3F0F8',
   },
   {
     title: 'Drone Cinematography',
     items: ['Aerial Video & Photography', 'FPV Cinematic Sequences', 'Real Estate & Construction'],
-    bg: '#FEF9C3',
+    bg: '#F5EAD4',
   },
   {
     title: 'Motion Graphics',
     items: ['Animated Explainer Videos', 'Product Demos', 'Title Sequences & VFX'],
-    bg: '#F5F3FF',
+    bg: '#ECE7F3',
   },
   {
     title: 'Branding & Design',
     items: ['Visual Identity Systems', 'Brand Guidelines & Strategy', 'Packaging & Print Design'],
-    bg: '#FFF7ED',
+    bg: '#EEDCC0',
   },
   {
     title: 'Social Media Content',
     items: ['Reels & Stories Production', 'Platform-Optimized Content', 'Viral Campaign Strategy'],
-    bg: '#F0FDFA',
+    bg: '#E3DCEE',
   },
   {
     title: 'Digital Marketing',
     items: ['Search Engine Optimization (SEO)', 'Social Media Campaigns (SMM)', 'Performance & PPC Marketing'],
-    bg: '#FFFBEB',
+    bg: '#E5CFAA',
   },
 ]
 
@@ -60,42 +60,51 @@ export default function Services() {
   useEffect(() => {
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[]
 
-    // Staggered entrance animation on scroll-in
-    gsap.fromTo(cards.map(c => c.querySelector('.services-stack-card')),
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.0,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.services-stack-section',
-          start: 'top 75%',
-          toggleActions: 'play none none none'
-        }
-      }
-    )
-
-    cards.forEach((card, i) => {
-      // Each card dims slightly as the NEXT card scrolls over it, keeping horizontal width aligned
-      if (i < cards.length - 1) {
-        ScrollTrigger.create({
-          trigger: cards[i + 1],
-          start: 'top bottom',
-          end: 'top 15%',
-          scrub: 0.5,
-          onUpdate: (self) => {
-            const progress = self.progress
-            const brightness = 1 - (progress * 0.18)
-            const cardInner = card.querySelector('.services-stack-card') as HTMLDivElement
-            if (cardInner) {
-              cardInner.style.filter = `brightness(${brightness})`
-            }
+    const ctx = gsap.context(() => {
+      // Staggered entrance animation on scroll-in: cards slide up with dynamic rotations (assembling deck)
+      gsap.fromTo(cards.map(c => c.querySelector('.services-stack-card')),
+        { 
+          opacity: 0, 
+          y: 100, 
+          rotation: () => (Math.random() - 0.5) * 8 
+        },
+        {
+          opacity: 1,
+          y: 0,
+          rotation: 0,
+          duration: 1.2,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'y,rotation,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 75%',
+            toggleActions: 'play none none none'
           }
-        })
-      }
-    })
+        }
+      )
+
+      cards.forEach((card, i) => {
+        const cardInner = card.querySelector('.services-stack-card') as HTMLDivElement
+        if (cardInner) {
+          cardInner.style.transformOrigin = 'top center'
+        }
+
+        // Each card scales down and dims slightly as the NEXT card scrolls over it
+        if (i < cards.length - 1) {
+          gsap.to(cardInner, {
+            scale: 0.95,
+            filter: 'brightness(0.82)',
+            scrollTrigger: {
+              trigger: cards[i + 1],
+              start: 'top bottom',
+              end: 'top 15%',
+              scrub: true,
+            }
+          })
+        }
+      })
+    }, sectionRef)
 
     // Reveal header
     const observer = new IntersectionObserver(
@@ -113,7 +122,10 @@ export default function Services() {
     )
 
     if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      ctx.revert()
+    }
   }, [])
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -128,7 +140,6 @@ export default function Services() {
     <section className="services-stack-section" id="services" ref={sectionRef}>
       {/* Header */}
       <div className="container services-stack-header">
-        <span className="eyebrow reveal">✦ Act IV — What We Do</span>
         <h2 className="reveal">
           Everything Your Brand Needs{' '}
           <span className="headline-accent">To Be Seen.</span>
@@ -159,7 +170,7 @@ export default function Services() {
                   <h3 className="services-stack-card-title">{service.title}</h3>
                   <ul className="services-stack-card-list">
                     {service.items.map((item) => (
-                      <li key={item}>– {item}</li>
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>

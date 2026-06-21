@@ -136,7 +136,6 @@ export default function Results() {
     <section className="section results" id="results" ref={sectionRef}>
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
-          <span className="eyebrow reveal">✦ Act VIII — Impact</span>
           <h2 className="reveal">
             Results That{' '}
             <span className="headline-accent">Matter.</span>

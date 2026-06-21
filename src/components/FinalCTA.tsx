@@ -63,22 +63,27 @@ export default function FinalCTA() {
       <div className="final-cta-spotlight" />
       <div className="final-cta-bg">
         <div className="final-cta-gradient" />
-        <div className="final-cta-grid" />
+      </div>
+
+      {/* Film strip end decoration */}
+      <div className="final-cta-filmstrip">
+        <div className="filmstrip-hole" />
+        <div className="filmstrip-hole" />
+        <div className="filmstrip-hole" />
       </div>
 
       <div className="container final-cta-content">
-        <span className="eyebrow reveal">✦ Act XII — The Beginning</span>
         <h2 className="reveal">
           Ready To Create Something{' '}
-          <span className="headline-accent shine-word">Extraordinary?</span>
+          <span className="headline-accent shine-word">Unforgettable?</span>
         </h2>
         <p className="reveal">
-          Let’s collaborate to tell your brand’s story in the most powerful, 
+          Let's collaborate to tell your brand's story in the most powerful,
           visually stunning way possible.
         </p>
         <div className="reveal" style={{ marginTop: 'var(--space-xl)' }}>
-          <a 
-            href="#" 
+          <a
+            href="#"
             className="btn btn-white btn-breathing-pulse"
             onClick={(e) => {
               e.preventDefault()
@@ -87,6 +92,11 @@ export default function FinalCTA() {
           >
             Book A Consultation
           </a>
+        </div>
+
+        <div className="final-cta-credits reveal">
+          <span>A Production by</span>
+          <span className="final-cta-credits-name">INFLUENCE LAB</span>
         </div>
       </div>
     </section>

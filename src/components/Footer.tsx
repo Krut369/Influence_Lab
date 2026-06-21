@@ -4,12 +4,16 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="footer-credits-header">
+          <span className="footer-credits-label">A Production By</span>
+          <div className="footer-logo">
+            <span className="nav-logo-dot" />
+            INFLUENCE LAB
+          </div>
+        </div>
+
         <div className="footer-grid">
           <div className="footer-brand">
-            <div className="footer-logo">
-              <span className="nav-logo-dot" />
-              INFLUENCE LAB
-            </div>
             <p>
               Premium visual storytelling and media production company. We transform
               ideas into powerful visual experiences that influence people.
@@ -81,7 +85,7 @@ export default function Footer() {
               <li><a href="tel:+918140003690">+91 81400 03690</a></li>
               <li><a href="tel:+917359799779">+91 73597 99779</a></li>
               <li><a href="https://wa.me/918140003690" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></li>
-              <li style={{ marginTop: 'var(--space-md)', color: 'rgba(255,255,255,0.4)', fontSize: 'var(--text-xs)' }}>
+              <li style={{ marginTop: 'var(--space-md)', color: 'var(--text-light)', fontSize: 'var(--text-xs)' }}>
                 Mumbai, India
               </li>
             </ul>

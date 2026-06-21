@@ -1,0 +1,83 @@
+{
+  "name": "PostProduction",
+  "viewBox": "0 0 120 120",
+  "elements": [
+    {
+      "type": "path",
+      "id": "timeline-track-1",
+      "d": "M 20 40 L 100 40",
+      "stroke": "rgba(94, 53, 143, 0.15)",
+      "strokeWidth": 2,
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "id": "timeline-track-2",
+      "d": "M 20 60 L 100 60",
+      "stroke": "rgba(94, 53, 143, 0.15)",
+      "strokeWidth": 2,
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "id": "timeline-track-3",
+      "d": "M 20 80 L 100 80",
+      "stroke": "rgba(94, 53, 143, 0.15)",
+      "strokeWidth": 2,
+      "fill": "none"
+    },
+    {
+      "type": "rect",
+      "id": "clip-1",
+      "x": 30,
+      "y": 36,
+      "width": 35,
+      "height": 8,
+      "rx": 2,
+      "fill": "var(--secondary)",
+      "opacity": 0.8,
+      "className": "animate-pulse"
+    },
+    {
+      "type": "rect",
+      "id": "clip-2",
+      "x": 55,
+      "y": 56,
+      "width": 40,
+      "height": 8,
+      "rx": 2,
+      "fill": "var(--accent)",
+      "opacity": 0.8,
+      "className": "animate-pulse-slow"
+    },
+    {
+      "type": "rect",
+      "id": "clip-3",
+      "x": 25,
+      "y": 76,
+      "width": 25,
+      "height": 8,
+      "rx": 2,
+      "fill": "var(--secondary)",
+      "opacity": 0.6
+    },
+    {
+      "type": "line",
+      "id": "playhead",
+      "x1": 60,
+      "y1": 25,
+      "x2": 60,
+      "y2": 95,
+      "stroke": "#EF4444",
+      "strokeWidth": 1.5,
+      "className": "animate-x-slide"
+    },
+    {
+      "type": "polygon",
+      "id": "playhead-handle",
+      "points": "56,25 64,25 60,31",
+      "fill": "#EF4444",
+      "className": "animate-x-slide"
+    }
+  ]
+}
