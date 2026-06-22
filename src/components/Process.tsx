@@ -6,11 +6,11 @@ import ProcessAnimation from './ProcessAnimation'
 gsap.registerPlugin(ScrollTrigger)
 
 const steps = [
-  { number: '01', title: 'Discover', description: 'We dive deep into your vision, goals, audience, and brand DNA to understand what success looks like.' },
-  { number: '02', title: 'Strategy', description: 'We craft a creative direction and production plan tailored to your objectives and budget.' },
-  { number: '03', title: 'Production', description: 'Lights, camera, action. Our team captures stunning content with cinematic precision and creative flair.' },
-  { number: '04', title: 'Post Production', description: 'Expert editing, color grading, motion graphics, and sound design bring everything together.' },
-  { number: '05', title: 'Delivery', description: 'Final assets delivered in all formats needed. We support your launch and measure impact.' },
+  { number: '01', title: 'Discover', description: 'We dive deep into your vision, goals, audience, and brand DNA to understand what success looks like.', color: '#7C5CFF', glowColor: 'rgba(124, 92, 255, 0.15)' },
+  { number: '02', title: 'Strategy', description: 'We craft a creative direction and production plan tailored to your objectives and budget.', color: '#2563EB', glowColor: 'rgba(37, 99, 235, 0.15)' },
+  { number: '03', title: 'Production', description: 'Lights, camera, action. Our team captures stunning content with cinematic precision and creative flair.', color: '#10B981', glowColor: 'rgba(16, 185, 129, 0.15)' },
+  { number: '04', title: 'Post Production', description: 'Expert editing, color grading, motion graphics, and sound design bring everything together.', color: '#F5A11B', glowColor: 'rgba(245, 161, 27, 0.15)' },
+  { number: '05', title: 'Delivery', description: 'Final assets delivered in all formats needed. We support your launch and measure impact.', color: '#DB2777', glowColor: 'rgba(219, 39, 119, 0.15)' },
 ]
 
 export default function Process() {
@@ -57,9 +57,6 @@ export default function Process() {
             if (dot) {
               gsap.to(dot, {
                 scale: 1.4,
-                backgroundColor: 'var(--accent)',
-                borderColor: 'var(--accent)',
-                boxShadow: '0 0 15px var(--glow-amber), 0 0 30px rgba(245, 161, 27, 0.3)',
                 duration: 0.4
               })
             }
@@ -70,9 +67,6 @@ export default function Process() {
             if (dot) {
               gsap.to(dot, {
                 scale: 1,
-                backgroundColor: 'var(--surface-dark)',
-                borderColor: 'var(--secondary)',
-                boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
                 duration: 0.4
               })
             }
@@ -84,9 +78,6 @@ export default function Process() {
             if (dot) {
               gsap.to(dot, {
                 scale: 1.4,
-                backgroundColor: 'var(--accent)',
-                borderColor: 'var(--accent)',
-                boxShadow: '0 0 15px var(--glow-amber), 0 0 30px rgba(245, 161, 27, 0.3)',
                 duration: 0.4
               })
             }
@@ -97,9 +88,6 @@ export default function Process() {
             if (dot) {
               gsap.to(dot, {
                 scale: 1,
-                backgroundColor: 'var(--surface-dark)',
-                borderColor: 'var(--secondary)',
-                boxShadow: '0 0 0 4px rgba(94, 53, 143, 0.1)',
                 duration: 0.4
               })
             }
@@ -181,7 +169,11 @@ export default function Process() {
               <div
                 key={step.number}
                 className={`process-step ${isCurrentActive ? 'active' : ''}`}
-                style={{ opacity: 0 }}
+                style={{
+                  opacity: 0,
+                  '--step-color': step.color,
+                  '--step-glow-color': step.glowColor,
+                } as React.CSSProperties}
               >
                 <div className="process-step-content">
                   <div className="process-step-number">{step.number}</div>

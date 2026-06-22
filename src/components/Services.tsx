@@ -8,47 +8,65 @@ const services = [
   {
     title: 'Cinematic Video Editing',
     items: ['Hollywood-Grade Post Production', 'Color Grading & Sound Design', 'Narrative Storytelling'],
-    bg: '#FCF8F2',
+    accent: '#7C5CFF',
+    iconBg: '#F5F3FF',
+    numColor: '#E2DBFD',
   },
   {
     title: 'Film & Commercial Production',
     items: ['Brand Commercials', 'Corporate Films', 'Documentaries & Short Films'],
-    bg: '#F8F6FC',
+    accent: '#2563EB',
+    iconBg: '#EFF6FF',
+    numColor: '#D0E1FD',
   },
   {
     title: 'Photography',
     items: ['Editorial & Commercial Shoots', 'Event Photography', 'Product & Lifestyle'],
-    bg: '#FAF4E8',
+    accent: '#10B981',
+    iconBg: '#ECFDF5',
+    numColor: '#D1FAE5',
   },
   {
     title: 'Live Broadcasting',
     items: ['Multi-Camera Live Streaming', 'Virtual Events & Conferences', 'Real-Time Graphics Overlay'],
-    bg: '#F3F0F8',
+    accent: '#F5A11B',
+    iconBg: '#FFFBEB',
+    numColor: '#FEF3C7',
   },
   {
     title: 'Drone Cinematography',
     items: ['Aerial Video & Photography', 'FPV Cinematic Sequences', 'Real Estate & Construction'],
-    bg: '#F5EAD4',
+    accent: '#DB2777',
+    iconBg: '#FDF2F8',
+    numColor: '#FCE7F3',
   },
   {
     title: 'Motion Graphics',
     items: ['Animated Explainer Videos', 'Product Demos', 'Title Sequences & VFX'],
-    bg: '#ECE7F3',
+    accent: '#0891B2',
+    iconBg: '#ECFEFF',
+    numColor: '#E0F2FE',
   },
   {
     title: 'Branding & Design',
     items: ['Visual Identity Systems', 'Brand Guidelines & Strategy', 'Packaging & Print Design'],
-    bg: '#EEDCC0',
+    accent: '#C29B63',
+    iconBg: '#FFFDF9',
+    numColor: '#F5EAD4',
   },
   {
     title: 'Social Media Content',
     items: ['Reels & Stories Production', 'Platform-Optimized Content', 'Viral Campaign Strategy'],
-    bg: '#E3DCEE',
+    accent: '#7C5CFF',
+    iconBg: '#F5F3FF',
+    numColor: '#E2DBFD',
   },
   {
     title: 'Digital Marketing',
     items: ['Search Engine Optimization (SEO)', 'Social Media Campaigns (SMM)', 'Performance & PPC Marketing'],
-    bg: '#E5CFAA',
+    accent: '#2563EB',
+    iconBg: '#EFF6FF',
+    numColor: '#D0E1FD',
   },
 ]
 
@@ -158,7 +176,11 @@ export default function Services() {
           >
             <div
               className="services-stack-card"
-              style={{ backgroundColor: service.bg }}
+              style={{
+                '--card-accent': service.accent,
+                '--card-icon-bg': service.iconBg,
+                '--card-num-color': service.numColor,
+              } as React.CSSProperties}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >

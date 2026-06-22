@@ -94,12 +94,16 @@ export default function TheProblem() {
         <div className="problem-statements">
           {statements.map((statement, i) => (
             <div key={i} className="problem-line">
-              {statement.text.split(' ').map((word, wi) => (
-                <span key={wi} className="problem-word">
-                  {word}
-                  {wi < statement.text.split(' ').length - 1 ? '\u00A0' : ''}
-                </span>
-              ))}
+              {statement.text.split(' ').map((word, wi) => {
+                const cleanWord = word.toLowerCase();
+                const isHighlight = cleanWord.includes('impact') || cleanWord.includes('influence');
+                return (
+                  <span key={wi} className={`problem-word ${isHighlight ? 'headline-accent' : ''}`}>
+                    {word}
+                    {wi < statement.text.split(' ').length - 1 ? '\u00A0' : ''}
+                  </span>
+                );
+              })}
             </div>
           ))}
         </div>

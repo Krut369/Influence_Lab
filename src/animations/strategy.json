@@ -1,0 +1,75 @@
+{
+  "name": "Strategy",
+  "viewBox": "0 0 120 120",
+  "elements": [
+    {
+      "type": "path",
+      "id": "grid-axes",
+      "d": "M 20 60 L 100 60 M 60 20 L 60 100",
+      "stroke": "rgba(94, 53, 143, 0.1)",
+      "strokeWidth": 1,
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "id": "strategy-path-1",
+      "d": "M 30 90 L 50 45 L 80 75 L 100 30",
+      "stroke": "var(--secondary)",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "fill": "none",
+      "strokeDasharray": "150",
+      "strokeDashoffset": "150",
+      "className": "animate-draw-path"
+    },
+    {
+      "type": "circle",
+      "id": "node-1",
+      "cx": 30,
+      "cy": 90,
+      "r": 4,
+      "fill": "var(--secondary)",
+      "className": "animate-pulse-slow"
+    },
+    {
+      "type": "circle",
+      "id": "node-2",
+      "cx": 50,
+      "cy": 45,
+      "r": 5,
+      "fill": "var(--accent)",
+      "className": "animate-glow-dot"
+    },
+    {
+      "type": "circle",
+      "id": "node-3",
+      "cx": 80,
+      "cy": 75,
+      "r": 4,
+      "fill": "var(--secondary)",
+      "className": "animate-pulse-fast"
+    },
+    {
+      "type": "circle",
+      "id": "node-4",
+      "cx": 100,
+      "cy": 30,
+      "r": 6,
+      "fill": "var(--accent)",
+      "className": "animate-glow-dot-large"
+    },
+    {
+      "type": "circle",
+      "id": "target-glow",
+      "cx": 100,
+      "cy": 30,
+      "r": 12,
+      "stroke": "var(--accent)",
+      "strokeWidth": 1,
+      "fill": "none",
+      "opacity": 0.5,
+      "className": "animate-ping-slow"
+    }
+  ]
+}

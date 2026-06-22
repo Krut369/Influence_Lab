@@ -1,25 +1,153 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Film, Radio, Camera, Sparkles, Rocket, Target } from 'lucide-react'
+
+import discoverAnim from '../animations/discover.json'
+import strategyAnim from '../animations/strategy.json'
+import productionAnim from '../animations/production.json'
+import postProductionAnim from '../animations/post-production.json'
+import deliveryAnim from '../animations/delivery.json'
+
+interface ElementData {
+  type: string
+  id?: string
+  cx?: number
+  cy?: number
+  r?: number
+  x?: number
+  y?: number
+  width?: number
+  height?: number
+  rx?: number
+  ry?: number
+  d?: string
+  x1?: number
+  y1?: number
+  x2?: number
+  y2?: number
+  points?: string
+  stroke?: string
+  strokeWidth?: number
+  strokeDasharray?: string
+  strokeDashoffset?: string
+  strokeLinecap?: 'round' | 'inherit' | 'butt' | 'square' | undefined
+  strokeLinejoin?: 'round' | 'inherit' | 'miter' | 'bevel' | undefined
+  fill?: string
+  opacity?: number
+  className?: string
+}
+
+interface AnimationData {
+  name: string
+  viewBox: string
+  elements: ElementData[]
+}
+
+const animationMap: Record<string, AnimationData> = {
+  discover: discoverAnim as AnimationData,
+  strategy: strategyAnim as AnimationData,
+  production: productionAnim as AnimationData,
+  postProduction: postProductionAnim as AnimationData,
+  delivery: deliveryAnim as AnimationData,
+}
+
+function FeatureAnimation({ name }: { name: string }) {
+  const animData = animationMap[name]
+  if (!animData) return null
+
+  return (
+    <svg
+      viewBox={animData.viewBox}
+      className="feature-anim-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{ width: '100%', height: '100%', overflow: 'visible' }}
+    >
+      {animData.elements.map((el, index) => {
+        const commonProps = {
+          key: el.id || index,
+          id: el.id,
+          stroke: 'currentColor',
+          strokeWidth: el.strokeWidth ? el.strokeWidth * 1.5 : 2.5,
+          strokeDasharray: el.strokeDasharray,
+          strokeDashoffset: el.strokeDashoffset,
+          fill: el.fill === 'none' ? 'none' : 'currentColor',
+          opacity: el.opacity,
+          className: `${el.className || ''} active-play`,
+        }
+
+        switch (el.type) {
+          case 'circle':
+            return (
+              <circle
+                cx={el.cx}
+                cy={el.cy}
+                r={el.r}
+                {...commonProps}
+              />
+            )
+          case 'rect':
+            return (
+              <rect
+                x={el.x}
+                y={el.y}
+                width={el.width}
+                height={el.height}
+                rx={el.rx}
+                ry={el.ry}
+                {...commonProps}
+              />
+            )
+          case 'path':
+            return (
+              <path
+                d={el.d}
+                strokeLinecap={el.strokeLinecap}
+                strokeLinejoin={el.strokeLinejoin}
+                {...commonProps}
+              />
+            )
+          case 'line':
+            return (
+              <line
+                x1={el.x1}
+                y1={el.y1}
+                x2={el.x2}
+                y2={el.y2}
+                {...commonProps}
+              />
+            )
+          case 'polygon':
+            return (
+              <polygon
+                points={el.points}
+                {...commonProps}
+              />
+            )
+          default:
+            return null
+        }
+      })}
+    </svg>
+  )
+}
 
 gsap.registerPlugin(ScrollTrigger)
 
 const milestones = [
-  { year: '2019', title: 'Founded', desc: 'Influence Lab born from a passion for cinematic storytelling' },
-  { year: '2020', title: 'First Campaign', desc: 'Delivered our first major brand commercial' },
-  { year: '2021', title: '50 Projects', desc: 'Crossed 50 projects across film, events, and branding' },
-  { year: '2023', title: 'Global Reach', desc: 'Expanded to serve clients across continents' },
-  { year: '2025', title: 'Today', desc: '100+ projects, 10M+ views, and counting' },
+  { year: '2019', title: 'Founded', desc: 'Influence Lab born from a passion for cinematic storytelling', color: '#7C5CFF', glowColor: 'rgba(124, 92, 255, 0.12)' },
+  { year: '2020', title: 'First Campaign', desc: 'Delivered our first major brand commercial', color: '#2563EB', glowColor: 'rgba(37, 99, 235, 0.12)' },
+  { year: '2021', title: '50 Projects', desc: 'Crossed 50 projects across film, events, and branding', color: '#10B981', glowColor: 'rgba(16, 185, 129, 0.12)' },
+  { year: '2023', title: 'Global Reach', desc: 'Expanded to serve clients across continents', color: '#F5A11B', glowColor: 'rgba(245, 161, 27, 0.12)' },
+  { year: '2025', title: 'Today', desc: '100+ projects, 10M+ views, and counting', color: '#DB2777', glowColor: 'rgba(219, 39, 119, 0.12)' },
 ]
 
 const features = [
-  { Icon: Film, label: 'Cinematic Quality' },
-  { Icon: Radio, label: 'Live Broadcasting' },
-  { Icon: Camera, label: 'Photography' },
-  { Icon: Sparkles, label: 'Brand Strategy' },
-  { Icon: Rocket, label: 'Digital-First' },
-  { Icon: Target, label: 'Results-Driven' },
+  { animName: 'production', label: 'Cinematic Quality' },
+  { animName: 'delivery', label: 'Live Broadcasting' },
+  { animName: 'discover', label: 'Photography' },
+  { animName: 'strategy', label: 'Brand Strategy' },
+  { animName: 'postProduction', label: 'Digital-First' },
+  { animName: 'strategy', label: 'Results-Driven' },
 ]
 
 
@@ -110,11 +238,10 @@ export default function About() {
             </div>
             <div className="about-features reveal">
               {features.map((f) => {
-                const IconComponent = f.Icon
                 return (
                   <div key={f.label} className="about-feature">
                     <span className="about-feature-icon">
-                      <IconComponent size={14} strokeWidth={2.5} />
+                      <FeatureAnimation name={f.animName} />
                     </span>
                     {f.label}
                   </div>
@@ -128,7 +255,14 @@ export default function About() {
         <div className="timeline-section" ref={timelineRef}>
           <div className="timeline-track">
             {milestones.map((m, i) => (
-              <div key={m.year} className="timeline-card">
+              <div
+                key={m.year}
+                className="timeline-card"
+                style={{
+                  '--card-accent': m.color,
+                  '--card-glow-color': m.glowColor,
+                } as React.CSSProperties}
+              >
                 <div className="timeline-card-year">{m.year}</div>
                 {/* <div className="timeline-card-dot" /> */}
                 <h4 className="timeline-card-title">{m.title}</h4>
@@ -136,7 +270,6 @@ export default function About() {
               </div>
             ))}
           </div>
-          <div className="timeline-line" />
         </div>
       </div>
     </section>

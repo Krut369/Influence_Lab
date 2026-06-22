@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import discoverAnim from '../../public/animations/discover.json'
-import strategyAnim from '../../public/animations/strategy.json'
-import productionAnim from '../../public/animations/production.json'
-import postProductionAnim from '../../public/animations/post-production.json'
-import deliveryAnim from '../../public/animations/delivery.json'
+import discoverAnim from '../animations/discover.json'
+import strategyAnim from '../animations/strategy.json'
+import productionAnim from '../animations/production.json'
+import postProductionAnim from '../animations/post-production.json'
+import deliveryAnim from '../animations/delivery.json'
 
 interface ElementData {
   type: string

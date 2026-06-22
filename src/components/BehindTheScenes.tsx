@@ -1,40 +1,64 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Clapperboard, Video, Palette, Volume2, Scissors, Sparkles } from 'lucide-react'
+import { Users, Video, Palette, Code, Scissors, Sparkles } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const capabilities = [
   {
-    Icon: Clapperboard,
+    Icon: Users,
     title: 'Pre-Production',
-    description: 'Scripting, storyboarding, location scouting, and creative direction that sets the foundation.',
+    description: 'Crafting the strategy, scouting locations, casting, and creative direction to build everything from the ground up.',
+    accent: '#2563EB',
+    iconBg: '#EFF6FF',
+    numColor: '#D0E1FD',
+    glowColor: 'rgba(37, 99, 235, 0.15)',
   },
   {
     Icon: Video,
     title: 'On-Set Production',
-    description: 'Multi-camera setups, cinematic lighting, and professional crew delivering Hollywood-quality footage.',
+    description: 'Multi-camera setup, cinematic lighting, and precision capture tailored to your vision on set or in the studio.',
+    accent: '#7C5CFF',
+    iconBg: '#F5F3FF',
+    numColor: '#E2DBFD',
+    glowColor: 'rgba(124, 92, 255, 0.15)',
   },
   {
     Icon: Palette,
-    title: 'Color Suite',
-    description: 'Professional color grading and correction that transforms raw footage into visual masterpieces.',
+    title: 'Look & Color',
+    description: 'Professional color grading and correction that transforms raw footage into a cinematic experience.',
+    accent: '#10B981',
+    iconBg: '#ECFDF5',
+    numColor: '#D1FAE5',
+    glowColor: 'rgba(16, 185, 129, 0.15)',
   },
   {
-    Icon: Volume2,
-    title: 'Sound Stage',
-    description: 'Sound design, scoring, and mixing that adds emotional depth to every frame.',
+    Icon: Code,
+    title: 'Sound Design',
+    description: 'Sound editing, scoring, and mixing that adds emotion, depth, and clarity to every frame.',
+    accent: '#D97706',
+    iconBg: '#FFFBEB',
+    numColor: '#FEF3C7',
+    glowColor: 'rgba(217, 119, 6, 0.15)',
   },
   {
     Icon: Scissors,
-    title: 'Edit Bay',
-    description: 'Narrative editing, pacing, and post-production that weaves raw material into compelling stories.',
+    title: 'Edit & Story',
+    description: 'Montage, transitions, pacing, and story-structure that turns raw clips into powerful visual narratives.',
+    accent: '#DB2777',
+    iconBg: '#FDF2F8',
+    numColor: '#FCE7F3',
+    glowColor: 'rgba(219, 39, 119, 0.15)',
   },
   {
     Icon: Sparkles,
     title: 'Motion Lab',
-    description: 'Motion graphics, VFX, and animation that add the finishing polish to every project.',
+    description: 'Motion graphics, VFX, and animation that adds the final layer of impact and brand expression.',
+    accent: '#0891B2',
+    iconBg: '#ECFEFF',
+    numColor: '#E0F2FE',
+    glowColor: 'rgba(8, 145, 178, 0.15)',
   },
 ]
 
@@ -109,12 +133,22 @@ export default function BehindTheScenes() {
           {capabilities.map((cap, i) => {
             const IconComponent = cap.Icon
             return (
-              <div key={cap.title} className="bts-card" style={{ opacity: 0 }}>
+              <div
+                key={cap.title}
+                className="bts-card"
+                style={{
+                  opacity: 0,
+                  '--card-accent': cap.accent,
+                  '--card-icon-bg': cap.iconBg,
+                  '--card-num-color': cap.numColor,
+                  '--card-glow-color': cap.glowColor,
+                } as React.CSSProperties}
+              >
                 <div className="bts-card-number">
                   {String(i + 1).padStart(2, '0')}
                 </div>
                 <div className="bts-card-icon">
-                  <IconComponent size={24} strokeWidth={1.5} color="var(--primary)" />
+                  <IconComponent size={20} strokeWidth={1.8} color="currentColor" />
                 </div>
                 <h4 className="bts-card-title">{cap.title}</h4>
                 <p className="bts-card-desc">{cap.description}</p>
