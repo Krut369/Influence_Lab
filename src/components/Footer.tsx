@@ -1,5 +1,15 @@
+import { FaInstagram, FaYoutube, FaXTwitter, FaLinkedinIn, FaFacebookF } from 'react-icons/fa6'
+
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+
+  const socials = [
+    { name: 'Instagram', icon: <FaInstagram size={18} /> },
+    { name: 'YouTube', icon: <FaYoutube size={18} /> },
+    { name: 'LinkedIn', icon: <FaLinkedinIn size={18} /> },
+    { name: 'Twitter', icon: <FaXTwitter size={18} /> },
+    { name: 'Facebook', icon: <FaFacebookF size={18} /> },
+  ]
 
   return (
     <footer className="footer">
@@ -7,17 +17,16 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="footer-logo">
-              <span className="nav-logo-dot" />
-              INFLUENCE LAB
+              <img src="/logo.png" alt="Influence Lab" className="footer-logo-img" />
             </div>
             <p>
               Premium visual storytelling and media production company. We transform
               ideas into powerful visual experiences that influence people.
             </p>
             <div className="footer-socials">
-              {['IG', 'YT', 'LI', 'TW', 'FB'].map((social) => (
-                <a key={social} href="#" className="footer-social" aria-label={social}>
-                  {social}
+              {socials.map((social) => (
+                <a key={social.name} href="#" className="footer-social" aria-label={social.name}>
+                  {social.icon}
                 </a>
               ))}
             </div>

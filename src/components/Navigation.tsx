@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { FaInstagram, FaYoutube, FaXTwitter, FaLinkedinIn, FaFacebookF } from 'react-icons/fa6'
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false)
@@ -22,6 +23,14 @@ export default function Navigation() {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
+  const socials = [
+    { name: 'Instagram', icon: <FaInstagram size={24} /> },
+    { name: 'YouTube', icon: <FaYoutube size={24} /> },
+    { name: 'Twitter', icon: <FaXTwitter size={24} /> },
+    { name: 'LinkedIn', icon: <FaLinkedinIn size={24} /> },
+    { name: 'Facebook', icon: <FaFacebookF size={24} /> },
+  ]
+
   const navLinks = [
     { label: 'About', href: '#about' },
     { label: 'Services We Offer', href: '#services' },
@@ -41,8 +50,7 @@ export default function Navigation() {
       <nav className={`nav ${scrolled ? 'scrolled' : ''}`} id="nav">
         <div className="container-wide nav-inner">
           <a href="#" className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <span className="nav-logo-dot" />
-            INFLUENCE LAB
+            <img src="/logo.png" alt="Influence Lab" className="nav-logo-img" />
           </a>
 
           <div className="nav-right">
@@ -85,8 +93,8 @@ export default function Navigation() {
             </div>
           </div>
           <div className="nav-overlay-socials">
-            {['IG', 'YT', 'X', 'LI', 'FB'].map((s) => (
-              <a key={s} href="#" className="nav-overlay-social">{s}</a>
+            {socials.map((s) => (
+              <a key={s.name} href="#" className="nav-overlay-social" aria-label={s.name}>{s.icon}</a>
             ))}
           </div>
         </div>
