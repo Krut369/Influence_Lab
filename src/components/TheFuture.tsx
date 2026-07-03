@@ -108,7 +108,7 @@ export default function TheFuture() {
         {/* HUD 2: Holographic Core Star-Node Network */}
         <div className="future-shape future-shape-2">
           <svg viewBox="0 0 100 100" className="w-full h-full text-secondary">
-            <circle cx="50" cy="50" r="28" stroke="var(--secondary)" strokeWidth="1" fill="rgba(94, 53, 143, 0.04)" />
+            <circle cx="50" cy="50" r="28" stroke="var(--secondary)" strokeWidth="1" fill="rgba(122, 92, 62, 0.04)" />
             <circle cx="50" cy="50" r="8" fill="var(--accent)" className="animate-pulse" />
             <g className="animate-spin-slow" style={{ transformOrigin: '50px 50px', animationDuration: '22s' }}>
               <line x1="50" y1="50" x2="50" y2="15" stroke="var(--secondary)" strokeWidth="1.25" strokeDasharray="3,3" />

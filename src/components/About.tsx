@@ -134,11 +134,11 @@ function FeatureAnimation({ name }: { name: string }) {
 gsap.registerPlugin(ScrollTrigger)
 
 const milestones = [
-  { year: '2019', title: 'Founded', desc: 'Influence Lab born from a passion for cinematic storytelling', color: '#7C5CFF', glowColor: 'rgba(124, 92, 255, 0.12)' },
-  { year: '2020', title: 'First Campaign', desc: 'Delivered our first major brand commercial', color: '#2563EB', glowColor: 'rgba(37, 99, 235, 0.12)' },
-  { year: '2021', title: '50 Projects', desc: 'Crossed 50 projects across film, events, and branding', color: '#10B981', glowColor: 'rgba(16, 185, 129, 0.12)' },
-  { year: '2023', title: 'Global Reach', desc: 'Expanded to serve clients across continents', color: '#F5A11B', glowColor: 'rgba(245, 161, 27, 0.12)' },
-  { year: '2025', title: 'Today', desc: '100+ projects, 10M+ views, and counting', color: '#DB2777', glowColor: 'rgba(219, 39, 119, 0.12)' },
+  { year: '2019', title: 'Founded', desc: 'Influence Lab born from a passion for cinematic storytelling', color: '#D6C6A7', glowColor: 'rgba(214, 198, 167, 0.12)' },
+  { year: '2020', title: 'First Campaign', desc: 'Delivered our first major brand commercial', color: '#B08968', glowColor: 'rgba(176, 137, 104, 0.12)' },
+  { year: '2021', title: '50 Projects', desc: 'Crossed 50 projects across film, events, and branding', color: '#7A5C3E', glowColor: 'rgba(122, 92, 62, 0.12)' },
+  { year: '2023', title: 'Global Reach', desc: 'Expanded to serve clients across continents', color: '#D6C6A7', glowColor: 'rgba(214, 198, 167, 0.12)' },
+  { year: '2025', title: 'Today', desc: '100+ projects, 10M+ views, and counting', color: '#B08968', glowColor: 'rgba(176, 137, 104, 0.12)' },
 ]
 
 const features = [
@@ -220,10 +220,15 @@ export default function About() {
           </div>
 
           <div className="about-content">
-            <h2 className="reveal" style={{ marginBottom: 'var(--space-xl)' }}>
-              We Don't Just Create Content.{' '}
+            <h2 className="reveal">
+              We Don't Just Create Content.{" "}
               <span className="headline-accent">We Create Impact.</span>
             </h2>
+            <div className="about-divider reveal">
+              <span className="about-divider-line"></span>
+              <span className="about-divider-diamond"></span>
+              <span className="about-divider-line"></span>
+            </div>
             <div className="about-text">
               <p className="reveal">
                 Influence Lab is a premium visual storytelling and media production company.
@@ -243,7 +248,7 @@ export default function About() {
                     <span className="about-feature-icon">
                       <FeatureAnimation name={f.animName} />
                     </span>
-                    {f.label}
+                    <span className="about-feature-label">{f.label}</span>
                   </div>
                 )
               })}

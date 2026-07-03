@@ -13,20 +13,20 @@
 
 :root {
   /* ---- Unified Design System Tokens ---- */
-  --primary-purple: #7C5CFF;
-  --light-purple: #B89CFF;
-  --soft-purple: #D7C8FF;
+  --primary-purple: #D6C6A7; /* Sand Beige */
+  --light-purple: #B08968; /* Camel */
+  --soft-purple: #E7DEC9; /* Softer beige tint */
 
-  --heading-color: #160A2D;
-  --body-text-color: #4C3F66;
-  --muted-text-color: #73658C;
+  --heading-color: #7A5C3E; /* Espresso Brown */
+  --body-text-color: #5E4730; /* Dark Espresso for body text */
+  --muted-text-color: #9E866D; /* Muted camel/espresso */
 
-  --bg-start: #F0EFFF;
-  --bg-middle: #FAF7FD;
-  --bg-end: #FFF5EA;
+  --bg-start: #F8F6F2; /* Warm Ivory */
+  --bg-middle: #F5F3ED; /* Soft Ivory/Cream transition */
+  --bg-end: #FAF9F6; /* Lighter clean ivory transition */
 
-  --glass-white: rgba(244, 240, 255, 0.72);
-  --border-purple: rgba(124, 92, 255, 0.12);
+  --glass-white: rgba(238, 230, 214, 0.72); /* Soft Cream #EEE6D6 overlay with opacity */
+  --border-purple: rgba(176, 137, 104, 0.15); /* Camel border overlay */
 
   /* ---- Map old tokens to new design system ---- */
   --bg-primary: var(--bg-middle);
@@ -41,10 +41,10 @@
   --icon-bg: var(--bg-start);
   --icon-color: var(--primary-purple);
   --card-number: var(--soft-purple);
-  --hover-bg: #FAF9FF;
+  --hover-bg: #FAF8F5;
   --hover-border: var(--light-purple);
 
-  /* ---- Color Tokens (Purple-Amber Premium Palette) ---- */
+  /* ---- Color Tokens (Warm Cinematic Palette) ---- */
   --primary: var(--primary-purple);
   --secondary: var(--primary-purple);
   --accent: var(--light-purple);
@@ -53,34 +53,34 @@
   --surface: var(--glass-white);
   --surface-alt: var(--bg-middle);
   --card-cream: #FFFDFB;
-  --card-blue: #FAF8FF;
-  --card-pink: #FFFBFB;
-  --card-green: #F8FFF9;
-  --card-yellow: #FFFFF8;
-  --card-purple: #FAF9FF;
-  --card-orange: #FFFBF8;
-  --card-teal: #F8FFFF;
+  --card-blue: #FAF8F5;
+  --card-pink: #FAF8F5;
+  --card-green: #FAF8F5;
+  --card-yellow: #FAF8F5;
+  --card-purple: #FAF8F5;
+  --card-orange: #FAF8F5;
+  --card-teal: #FAF8F5;
   --text: var(--heading-color);
   --text-muted: var(--body-text-color);
   --text-light: var(--muted-text-color);
   --success: #10B981;
   --error: #EF4444;
   --border: var(--border-purple);
-  --glass: rgba(244, 240, 255, 0.7);
-  --glass-border: rgba(124, 92, 255, 0.08);
-  --glass-strong: rgba(248, 246, 255, 0.95);
-  --shadow-ambient: rgba(124, 92, 255, 0.04);
-  --shadow-hover: rgba(124, 92, 255, 0.08);
-  --shadow-deep: rgba(124, 92, 255, 0.15);
-  --gradient-primary: linear-gradient(135deg, var(--primary-purple) 0%, #00C6FF 100%);
+  --glass: rgba(238, 230, 214, 0.7);
+  --glass-border: rgba(176, 137, 104, 0.08);
+  --glass-strong: rgba(248, 246, 242, 0.95);
+  --shadow-ambient: rgba(122, 92, 62, 0.04);
+  --shadow-hover: rgba(122, 92, 62, 0.08);
+  --shadow-deep: rgba(122, 92, 62, 0.15);
+  --gradient-primary: linear-gradient(135deg, var(--primary-purple) 0%, var(--light-purple) 100%);
   --gradient-dark: linear-gradient(135deg, var(--heading-color) 0%, var(--primary-purple) 100%);
-  --gradient-surface: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-start) 100%);
-  --btn-primary: #7C5CFF;
-  --btn-primary-hover: #6D28D9;
-  --btn-cta: #F5A11B;
-  --btn-cta-hover: #D97706;
+  --gradient-surface: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-middle) 100%);
+  --btn-primary: #D6C6A7;
+  --btn-primary-hover: #C5B392;
+  --btn-cta: #B08968;
+  --btn-cta-hover: #9C7352;
 
-  /* ---- Cinematic Light Tokens (Previous Color Combination) ---- */
+  /* ---- Cinematic Light Tokens ---- */
   --bg-dark: transparent;
   --bg-darker: transparent;
   --bg-cinematic: transparent;
@@ -90,10 +90,10 @@
   --text-on-dark-muted: var(--body-text-color);
   --text-on-dark-subtle: var(--muted-text-color);
   --border-dark: var(--card-border);
-  --glass-dark: rgba(244, 240, 255, 0.75);
-  --glass-dark-border: rgba(94, 53, 143, 0.08);
-  --glow-purple: rgba(94, 53, 143, 0.1);
-  --glow-amber: rgba(245, 161, 27, 0.08);
+  --glass-dark: rgba(238, 230, 214, 0.75);
+  --glass-dark-border: rgba(122, 92, 62, 0.08);
+  --glow-purple: rgba(176, 137, 104, 0.15);
+  --glow-amber: rgba(214, 198, 167, 0.12);
   --film-grain-opacity: 0.03;
   --letterbox-height: 0px;
   --chapter-transition-duration: 1.2s;
@@ -320,13 +320,13 @@ ul, ol {
 .btn-primary {
   background: var(--btn-primary);
   color: white;
-  box-shadow: 0 4px 20px rgba(94, 53, 143, 0.25);
+  box-shadow: 0 4px 20px rgba(122, 92, 62, 0.25);
 }
 
 .btn-primary:hover {
   background: var(--btn-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(94, 53, 143, 0.4);
+  box-shadow: 0 8px 30px rgba(122, 92, 62, 0.4);
 }
 
 .btn-cta {
@@ -489,10 +489,10 @@ ul, ol {
 
 @keyframes glowPulse {
   0%, 100% {
-    box-shadow: 0 0 20px var(--glow-purple), 0 0 40px rgba(94, 53, 143, 0.1);
+    box-shadow: 0 0 20px var(--glow-purple), 0 0 40px rgba(122, 92, 62, 0.1);
   }
   50% {
-    box-shadow: 0 0 40px var(--glow-purple), 0 0 80px rgba(94, 53, 143, 0.2);
+    box-shadow: 0 0 40px var(--glow-purple), 0 0 80px rgba(122, 92, 62, 0.2);
   }
 }
 
@@ -517,11 +517,11 @@ ul, ol {
 @keyframes breathingPulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 4px 20px rgba(94, 53, 143, 0.15);
+    box-shadow: 0 4px 20px rgba(122, 92, 62, 0.15);
   }
   50% {
     transform: scale(1.03);
-    box-shadow: 0 10px 30px rgba(94, 53, 143, 0.25);
+    box-shadow: 0 10px 30px rgba(122, 92, 62, 0.25);
   }
 }
 
@@ -566,17 +566,17 @@ ul, ol {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(94, 53, 143, 0.3);
+  background: rgba(122, 92, 62, 0.3);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(94, 53, 143, 0.5);
+  background: rgba(122, 92, 62, 0.5);
 }
 
 /* Selection */
 ::selection {
-  background: rgba(94, 53, 143, 0.3);
+  background: rgba(122, 92, 62, 0.3);
   color: var(--text-on-dark);
 }
 
@@ -586,14 +586,14 @@ ul, ol {
   inset: 0;
   z-index: 998;
   pointer-events: none;
-  border: 1px solid rgba(94, 53, 143, 0.02);
+  border: 1px solid rgba(122, 92, 62, 0.02);
   opacity: 0.8;
 }
 .camera-grid::before,
 .camera-grid::after {
   content: '';
   position: absolute;
-  background: rgba(94, 53, 143, 0.02);
+  background: rgba(122, 92, 62, 0.02);
 }
 /* Vertical lines */
 .camera-grid::before {
@@ -601,8 +601,8 @@ ul, ol {
   bottom: 0;
   left: 33.33%;
   right: 33.33%;
-  border-left: 1.5px dashed rgba(94, 53, 143, 0.04);
-  border-right: 1.5px dashed rgba(94, 53, 143, 0.04);
+  border-left: 1.5px dashed rgba(122, 92, 62, 0.04);
+  border-right: 1.5px dashed rgba(122, 92, 62, 0.04);
   background: transparent;
   width: 33.33%;
 }
@@ -612,8 +612,8 @@ ul, ol {
   right: 0;
   top: 33.33%;
   bottom: 33.33%;
-  border-top: 1.5px dashed rgba(94, 53, 143, 0.04);
-  border-bottom: 1.5px dashed rgba(94, 53, 143, 0.04);
+  border-top: 1.5px dashed rgba(122, 92, 62, 0.04);
+  border-bottom: 1.5px dashed rgba(122, 92, 62, 0.04);
   background: transparent;
   height: 33.33%;
 }

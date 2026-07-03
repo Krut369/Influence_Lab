@@ -6,11 +6,11 @@ import ProcessAnimation from './ProcessAnimation'
 gsap.registerPlugin(ScrollTrigger)
 
 const steps = [
-  { number: '01', title: 'Discover', description: 'We dive deep into your vision, goals, audience, and brand DNA to understand what success looks like.', color: '#7C5CFF', glowColor: 'rgba(124, 92, 255, 0.15)' },
-  { number: '02', title: 'Strategy', description: 'We craft a creative direction and production plan tailored to your objectives and budget.', color: '#2563EB', glowColor: 'rgba(37, 99, 235, 0.15)' },
-  { number: '03', title: 'Production', description: 'Lights, camera, action. Our team captures stunning content with cinematic precision and creative flair.', color: '#10B981', glowColor: 'rgba(16, 185, 129, 0.15)' },
-  { number: '04', title: 'Post Production', description: 'Expert editing, color grading, motion graphics, and sound design bring everything together.', color: '#F5A11B', glowColor: 'rgba(245, 161, 27, 0.15)' },
-  { number: '05', title: 'Delivery', description: 'Final assets delivered in all formats needed. We support your launch and measure impact.', color: '#DB2777', glowColor: 'rgba(219, 39, 119, 0.15)' },
+  { number: '01', title: 'Discover', description: 'We dive deep into your vision, goals, audience, and brand DNA to understand what success looks like.', color: '#D6C6A7', glowColor: 'rgba(214, 198, 167, 0.15)' },
+  { number: '02', title: 'Strategy', description: 'We craft a creative direction and production plan tailored to your objectives and budget.', color: '#B08968', glowColor: 'rgba(176, 137, 104, 0.15)' },
+  { number: '03', title: 'Production', description: 'Lights, camera, action. Our team captures stunning content with cinematic precision and creative flair.', color: '#7A5C3E', glowColor: 'rgba(122, 92, 62, 0.15)' },
+  { number: '04', title: 'Post Production', description: 'Expert editing, color grading, motion graphics, and sound design bring everything together.', color: '#D6C6A7', glowColor: 'rgba(214, 198, 167, 0.15)' },
+  { number: '05', title: 'Delivery', description: 'Final assets delivered in all formats needed. We support your launch and measure impact.', color: '#B08968', glowColor: 'rgba(176, 137, 104, 0.15)' },
 ]
 
 export default function Process() {
@@ -151,7 +151,7 @@ export default function Process() {
           {/* Scroll-Linked SVG Path for Timeline */}
           <div className="process-line-svg-wrap">
             <svg className="process-line-svg" preserveAspectRatio="none" viewBox="0 0 10 100">
-              <path d="M 5 0 L 5 100" stroke="rgba(94, 53, 143, 0.08)" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" />
+              <path d="M 5 0 L 5 100" stroke="rgba(122, 92, 62, 0.08)" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" />
               <path
                 id="process-active-path"
                 d="M 5 0 L 5 100"

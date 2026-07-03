@@ -8,44 +8,44 @@ const portfolioItems = [
   {
     title: 'Nike Air Max Campaign',
     category: 'Commercials',
-    accent: '#7C5CFF',
-    iconBg: 'rgba(124, 92, 255, 0.08)',
+    accent: '#D6C6A7',
+    iconBg: 'rgba(214, 198, 167, 0.12)',
   },
   {
     title: 'Samsung Galaxy Launch',
     category: 'Brand Campaigns',
-    accent: '#F5A11B',
-    iconBg: 'rgba(245, 161, 27, 0.08)',
+    accent: '#B08968',
+    iconBg: 'rgba(176, 137, 104, 0.12)',
   },
   {
     title: 'Red Bull Extreme Series',
     category: 'Events',
-    accent: '#2563EB',
-    iconBg: 'rgba(37, 99, 235, 0.08)',
+    accent: '#7A5C3E',
+    iconBg: 'rgba(122, 92, 62, 0.12)',
   },
   {
     title: 'Adobe Creative Summit',
     category: 'Corporate',
-    accent: '#C29B63',
-    iconBg: 'rgba(194, 155, 99, 0.08)',
+    accent: '#D6C6A7',
+    iconBg: 'rgba(214, 198, 167, 0.12)',
   },
   {
     title: 'Spotify Wrapped BTS',
     category: 'Social',
-    accent: '#10B981',
-    iconBg: 'rgba(16, 185, 129, 0.08)',
+    accent: '#B08968',
+    iconBg: 'rgba(176, 137, 104, 0.12)',
   },
   {
     title: 'BMW i Series Editorial',
     category: 'Photography',
-    accent: '#DB2777',
-    iconBg: 'rgba(219, 39, 119, 0.08)',
+    accent: '#7A5C3E',
+    iconBg: 'rgba(122, 92, 62, 0.12)',
   },
   {
     title: 'Google I/O Broadcast',
     category: 'Events',
-    accent: '#0891B2',
-    iconBg: 'rgba(8, 145, 178, 0.08)',
+    accent: '#D6C6A7',
+    iconBg: 'rgba(214, 198, 167, 0.12)',
   }
 ];
 

@@ -59,7 +59,7 @@ export default function CustomCursor() {
         el.addEventListener('mouseenter', () => {
           gsap.to(ring, {
             scale: 1.8,
-            backgroundColor: 'rgba(94, 53, 143, 0.08)',
+            backgroundColor: 'rgba(122, 92, 62, 0.08)',
             borderColor: 'var(--primary)',
             borderWidth: '1.5px',
             duration: 0.3

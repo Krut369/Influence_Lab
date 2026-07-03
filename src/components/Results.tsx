@@ -10,8 +10,8 @@ const results = [
     context: "Brand Campaign",
     circular: true,
     percentage: 100,
-    color: '#7C5CFF',
-    glowColor: 'rgba(124, 92, 255, 0.15)',
+    color: '#D6C6A7',
+    glowColor: 'rgba(214, 198, 167, 0.15)',
   },
   {
     number: 10,
@@ -21,8 +21,8 @@ const results = [
     context: "Product Launch",
     circular: false,
     percentage: 0,
-    color: '#2563EB',
-    glowColor: 'rgba(37, 99, 235, 0.15)',
+    color: '#B08968',
+    glowColor: 'rgba(176, 137, 104, 0.15)',
   },
   {
     number: 100,
@@ -32,8 +32,8 @@ const results = [
     context: "Event Coverage",
     circular: false,
     percentage: 0,
-    color: '#10B981',
-    glowColor: 'rgba(16, 185, 129, 0.15)',
+    color: '#7A5C3E',
+    glowColor: 'rgba(122, 92, 62, 0.15)',
   },
   {
     number: 158,
@@ -43,8 +43,8 @@ const results = [
     context: "Social Campaign",
     circular: true,
     percentage: 69,
-    color: '#F5A11B',
-    glowColor: 'rgba(245, 161, 27, 0.15)',
+    color: '#D6C6A7',
+    glowColor: 'rgba(214, 198, 167, 0.15)',
   },
 ];
 
