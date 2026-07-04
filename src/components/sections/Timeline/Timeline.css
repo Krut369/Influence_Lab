@@ -1,0 +1,397 @@
+/* ==========================================================================
+   TIMELINE INFOGRAPHIC COMPONENT STYLES
+   ========================================================================== */
+
+.timeline-section-wrapper {
+  margin-top: 8rem;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header style inspired by infographic */
+.timeline-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.timeline-header-title {
+  font-family: var(--font-body);
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--heading-color);
+  text-transform: uppercase;
+}
+
+.timeline-header-color-bar {
+  display: flex;
+  width: 12rem;
+  height: 4px;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.bar-segment {
+  flex: 1;
+}
+
+.segment-purple { background-color: #7A5C3E; }
+.segment-green { background-color: #B08968; }
+.segment-blue { background-color: #D6C6A7; }
+.segment-teal { background-color: #5E4730; }
+
+/* Desktop horizontal track styles */
+.timeline-horizontal-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 3rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.timeline-horizontal-scroll::-webkit-scrollbar {
+  display: none;
+}
+.timeline-horizontal-scroll {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.timeline-track-container {
+  display: flex;
+  align-items: center;
+  gap: 160px; /* Consistent generous spacing between marker columns */
+  width: max-content;
+  height: 480px;
+  position: relative;
+  padding: 0;
+  user-select: none;
+}
+
+/* Horizontal Axis Line with multi-stop color transitions */
+.timeline-axis-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform: translateY(-50%);
+  z-index: 0;
+  background: linear-gradient(
+    to right,
+    #7A5C3E 0%,
+    #B08968 16.6%,
+    #D6C6A7 33.3%,
+    #5E4730 50%,
+    #9E866D 66.6%,
+    #C5B392 83.3%,
+    #8C6D53 100%
+  );
+  transform-origin: left center;
+}
+
+.timeline-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+/* Concentric outer dashed rings */
+.timeline-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px dashed var(--m-color);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Concentric inner dots */
+.timeline-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--m-color);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.timeline-marker:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.timeline-marker-inner {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--m-color);
+}
+
+/* Pointers / Connectors styling */
+.timeline-connector {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  background-color: var(--m-color);
+  transform-origin: center top;
+}
+
+.timeline-connector.is-top {
+  bottom: 50%;
+  margin-bottom: 16px;
+  height: 64px;
+  transform-origin: center bottom;
+}
+
+.timeline-connector.is-bottom {
+  top: 50%;
+  margin-top: 16px;
+  height: 64px;
+}
+
+.timeline-arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+.timeline-arrow.is-top {
+  bottom: 50%;
+  margin-bottom: 16px;
+  border-top: 6px solid var(--m-color);
+}
+
+.timeline-arrow.is-bottom {
+  top: 50%;
+  margin-top: 16px;
+  border-bottom: 6px solid var(--m-color);
+}
+
+/* Card bubbles styling */
+.timeline-bubble-card {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.timeline-bubble-card:hover {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-bubble-card.is-top {
+  bottom: 50%;
+  margin-bottom: 80px;
+  border-bottom: 5px solid var(--m-color);
+}
+
+.timeline-bubble-card.is-bottom {
+  top: 50%;
+  margin-top: 80px;
+  border-top: 5px solid var(--m-color);
+}
+
+.timeline-card-year {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+  color: var(--m-color);
+  font-family: var(--font-body);
+  transition: transform 0.3s ease;
+}
+
+.timeline-bubble-card:hover .timeline-card-year {
+  transform: scale(1.08);
+}
+
+.timeline-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e1e1e;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-body);
+}
+
+.timeline-card-desc {
+  font-size: 9px;
+  font-weight: 400;
+  color: #555555;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+/* Responsive vertical layout for mobile */
+.timeline-vertical-mobile {
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .timeline-horizontal-scroll {
+    display: none;
+  }
+
+  .timeline-vertical-mobile {
+    display: block;
+  }
+
+  .mobile-axis-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 2rem;
+    width: 2.5px;
+    background: linear-gradient(
+      to bottom,
+      #7A5C3E 0%,
+      #B08968 16.6%,
+      #D6C6A7 33.3%,
+      #5E4730 50%,
+      #9E866D 66.6%,
+      #C5B392 83.3%,
+      #8C6D53 100%
+    );
+    z-index: 0;
+  }
+
+  .mobile-node {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 3rem;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .mobile-marker-wrap {
+    position: absolute;
+    left: calc(2rem + 1.25px);
+    transform: translateX(-50%);
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-halo {
+    position: absolute;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 1px dashed var(--m-color);
+    opacity: 0.4;
+  }
+
+  .mobile-marker {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--m-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .mobile-marker-inner {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background-color: var(--m-color);
+  }
+
+  .mobile-card {
+    margin-left: 4.5rem;
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--m-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    text-align: left;
+  }
+
+  .mobile-card-year {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--m-color);
+    margin-bottom: 2px;
+    font-family: var(--font-body);
+  }
+
+  .mobile-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e1e1e;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    font-family: var(--font-body);
+  }
+
+  .mobile-card-desc {
+    font-size: 10px;
+    color: #555555;
+    line-height: 1.4;
+    margin: 0;
+    font-family: var(--font-body);
+  }
+}

@@ -1,0 +1,173 @@
+/* ==========================================================================
+   FINAL CTA SECTION (PREMIUM DESIGN)
+   ========================================================================== */
+
+.final-cta {
+  position: relative;
+  padding: 8rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-middle);
+  text-align: center;
+}
+
+/* Dynamic mouse spotlight effect */
+.final-cta-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle 450px at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+    rgba(176, 137, 104, 0.08),
+    transparent 80%
+  );
+}
+
+.final-cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.final-cta-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(214, 198, 167, 0.12) 0%, transparent 60%);
+}
+
+/* Subtle dot grid pattern */
+.final-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(122, 92, 62, 0.06) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.final-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.final-cta-content h2 {
+  font-family: var(--font-body), sans-serif;
+  font-size: 3.25rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  line-height: 1.15;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.01em;
+}
+
+.final-cta-content h2 .shine-word {
+  color: var(--light-purple);
+  background: none;
+  -webkit-text-fill-color: initial;
+  background-clip: initial;
+}
+
+.final-cta-content p {
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.1rem;
+  color: var(--body-text-color);
+  line-height: 1.6;
+  margin: 0 auto 3rem;
+  max-width: 600px;
+}
+
+/* Premium Pill Consultation Button */
+.final-cta-btn {
+  display: inline-block;
+  background-color: var(--light-purple) !important;
+  color: #ffffff !important; /* Force solid white text */
+  font-family: var(--font-body), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1.1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(176, 137, 104, 0.22);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(176, 137, 104, 0.1);
+  cursor: pointer;
+}
+
+.final-cta-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  background-color: var(--heading-color) !important; /* Inverts to espresso brown */
+  box-shadow: 0 15px 32px rgba(122, 92, 62, 0.28);
+  border-color: var(--heading-color);
+}
+
+/* Film Credits Signature Styling */
+.final-cta-credits {
+  margin-top: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.final-cta-credits-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--muted-text-color);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.final-cta-credits-name {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  color: var(--heading-color);
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  padding-top: 0.5rem;
+}
+
+/* Horizontal credit rule divider */
+.final-cta-credits-name::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background-color: rgba(176, 137, 104, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .final-cta {
+    padding: 6rem 0;
+  }
+  
+  .final-cta-content h2 {
+    font-size: 2.3rem;
+  }
+  
+  .final-cta-content p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .final-cta-btn {
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+  }
+}

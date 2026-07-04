@@ -1,0 +1,217 @@
+/* ==========================================================================
+   TESTIMONIALS SECTION - EXACT SCREENSHOT REPLICA
+   ========================================================================== */
+
+.testimonials-section {
+  padding: 8rem 0 10rem 0;
+  background-color: var(--bg-middle); /* Aligned with Soft Cream theme background */
+  position: relative;
+  overflow: visible; /* Allow overlapping slider cards to display on bottom border */
+}
+
+.testimonials-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+}
+
+/* Big White Background Card */
+.testimonials-main-card {
+  background-color: #ffffff;
+  border-radius: 40px;
+  padding: 5rem 3rem 10rem 3rem; /* Large bottom padding for card overlap */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.015);
+  position: relative;
+  border: 1px solid var(--card-border);
+  text-align: center;
+}
+
+/* Giant background quote icon */
+.testimonials-giant-quote {
+  position: absolute;
+  top: 3rem;
+  left: 4rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 10rem;
+  font-weight: 900;
+  color: #f1f5f9;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.testimonials-main-card h2 {
+  font-family: var(--font-body), sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1e293b; /* Dark Slate Title */
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Soft theme-matching underline highlight bar */
+.testimonials-underline {
+  width: 100px;
+  height: 4px;
+  background-color: var(--accent, #B08968); /* Theme Accent (Camel) */
+  margin: 1.25rem auto 0;
+  border-radius: 99px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Horizontally centered overlapping track */
+.testimonials-cards-slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -6rem; /* Overlaps exactly on the bottom border of the white container */
+  position: relative;
+  z-index: 10;
+  height: 360px; /* Fixed height for absolute cards container */
+  perspective: 1200px; /* 3D perspective anchor */
+  transform-style: preserve-3d;
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+  position: absolute; /* Stacked at the center to rotate from the same 3D axis */
+  width: 250px;
+  height: 320px;
+  background-color: #ffffff;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2.25rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Exclude transform from transitions to prevent conflict with GSAP */
+  cursor: pointer;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Active middle card has deeper shadow and theme border */
+.testimonial-card.is-active {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border-color: var(--light-purple, #B08968);
+  z-index: 5;
+}
+
+.testimonial-card:hover:not(.is-active) {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.04);
+}
+
+/* Profile photo centered at the top */
+.testimonial-card-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.testimonial-card h4 {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 1.5rem 0;
+}
+
+/* Custom quote container holding start/end quote marks */
+.testimonial-card-quote-wrap {
+  position: relative;
+  padding: 0 0.75rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-card-quote-mark {
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #f1f5f9;
+  position: absolute;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.testimonial-card-quote-mark.open {
+  top: -1.25rem;
+  left: -0.75rem;
+}
+
+.testimonial-card-quote-mark.close {
+  bottom: -1.25rem;
+  right: -0.75rem;
+}
+
+.testimonial-card-text {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.82rem;
+  color: #64748b; /* Slate text */
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .testimonials-cards-slider {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: -4rem;
+  }
+  
+  .testimonial-card {
+    flex: 0 1 280px;
+  }
+  
+  .testimonials-main-card {
+    padding-bottom: 6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonials-section {
+    padding: 5rem 0;
+  }
+  
+  .testimonials-main-card {
+    padding: 3rem 1.5rem 5rem 1.5rem;
+    border-radius: 28px;
+  }
+  
+  .testimonials-main-card h2 {
+    font-size: 1.85rem;
+  }
+  
+  .testimonials-giant-quote {
+    font-size: 7rem;
+    top: 1.5rem;
+    left: 2rem;
+  }
+  
+  .testimonials-cards-slider {
+    flex-direction: column;
+    align-items: center;
+    margin-top: -3rem;
+  }
+  
+  .testimonial-card {
+    width: 100%;
+    max-width: 300px;
+  }
+}

@@ -108,11 +108,10 @@ export default function Services() {
           cardInner.style.transformOrigin = 'top center'
         }
 
-        // Each card scales down and dims slightly as the NEXT card scrolls over it
+        // Each card scales down slightly as the NEXT card scrolls over it
         if (i < cards.length - 1) {
           gsap.to(cardInner, {
-            scale: 0.95,
-            filter: 'brightness(0.82)',
+            scale: 0.96,
             scrollTrigger: {
               trigger: cards[i + 1],
               start: 'top bottom',

@@ -1,21 +1,22 @@
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "./FeaturedWork.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const portfolioItems = [
   {
-    title: 'Nike Air Max Campaign',
-    category: 'Commercials',
-    accent: '#D6C6A7',
-    iconBg: 'rgba(214, 198, 167, 0.12)',
-  },
-  {
     title: 'Samsung Galaxy Launch',
     category: 'Brand Campaigns',
     accent: '#B08968',
     iconBg: 'rgba(176, 137, 104, 0.12)',
+  },
+  {
+    title: 'Nike Air Max Campaign',
+    category: 'Commercials',
+    accent: '#D6C6A7',
+    iconBg: 'rgba(214, 198, 167, 0.12)',
   },
   {
     title: 'Red Bull Extreme Series',
@@ -98,7 +99,7 @@ export default function FeaturedWork() {
 
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % portfolioItems.length);
-    }, 3500);
+    }, 4500);
 
     return () => clearInterval(timer);
   }, [playingIndex]);
@@ -184,18 +185,12 @@ export default function FeaturedWork() {
   };
 
   return (
-    <section className="section featured-work" id="work" ref={sectionRef}>
+    <section className="featured-work" id="work" ref={sectionRef}>
       <div className="container">
-        <div
-          className="featured-work-header"
-          style={{ marginBottom: "var(--space-2xl)" }}
-        >
-          <div>
-            <h2 className="reveal">
-              Our Work Speaks{" "}
-              <span className="headline-accent">Louder Than Words.</span>
-            </h2>
-          </div>
+        <div className="featured-work-header">
+          <h2 className="reveal">
+            Our Work Speaks <span className="headline-accent">Louder Than Words.</span>
+          </h2>
         </div>
       </div>
 

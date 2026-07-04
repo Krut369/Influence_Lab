@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import "./FinalCTA.css"
 
 export default function FinalCTA() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -30,26 +31,12 @@ export default function FinalCTA() {
 
     section.style.setProperty('--mouse-x', `${x}px`)
     section.style.setProperty('--mouse-y', `${y}px`)
-
-    const shineWord = section.querySelector('.shine-word') as HTMLElement | null
-    if (shineWord) {
-      const wordRect = shineWord.getBoundingClientRect()
-      const wordX = e.clientX - wordRect.left
-      const wordY = e.clientY - wordRect.top
-      shineWord.style.setProperty('--shine-x', `${wordX}px`)
-      shineWord.style.setProperty('--shine-y', `${wordY}px`)
-    }
   }
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
     const section = e.currentTarget
     section.style.setProperty('--mouse-x', `-1000px`)
     section.style.setProperty('--mouse-y', `-1000px`)
-    const shineWord = section.querySelector('.shine-word') as HTMLElement | null
-    if (shineWord) {
-      shineWord.style.setProperty('--shine-x', `-1000px`)
-      shineWord.style.setProperty('--shine-y', `-1000px`)
-    }
   }
 
   return (
@@ -65,14 +52,7 @@ export default function FinalCTA() {
         <div className="final-cta-gradient" />
       </div>
 
-      {/* Film strip end decoration */}
-      <div className="final-cta-filmstrip">
-        <div className="filmstrip-hole" />
-        <div className="filmstrip-hole" />
-        <div className="filmstrip-hole" />
-      </div>
-
-      <div className="container final-cta-content">
+      <div className="final-cta-content">
         <h2 className="reveal">
           Ready To Create Something{' '}
           <span className="headline-accent shine-word">Unforgettable?</span>
@@ -81,10 +61,10 @@ export default function FinalCTA() {
           Let's collaborate to tell your brand's story in the most powerful,
           visually stunning way possible.
         </p>
-        <div className="reveal" style={{ marginTop: 'var(--space-xl)' }}>
+        <div className="reveal" style={{ marginTop: '2rem' }}>
           <a
             href="#"
-            className="btn btn-white btn-breathing-pulse"
+            className="final-cta-btn"
             onClick={(e) => {
               e.preventDefault()
               window.dispatchEvent(new CustomEvent('open-consultation'))
@@ -95,7 +75,7 @@ export default function FinalCTA() {
         </div>
 
         <div className="final-cta-credits reveal">
-          <span>A Production by</span>
+          <span className="final-cta-credits-label">A Production by</span>
           <span className="final-cta-credits-name">INFLUENCE LAB</span>
         </div>
       </div>

@@ -1,17 +1,49 @@
+import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "./Footer.css";
+
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
+  const currentYear = new Date().getFullYear();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Staggered reveal for all footer blocks when entering the viewport
+      gsap.fromTo(
+        [".footer-credits-header", ".footer-brand", ".footer-col", ".footer-bottom"],
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ".footer",
+            start: "top 90%", // Reveal when top of footer reaches 90% of screen height
+            once: true
+          }
+        }
+      );
+    });
+    return () => ctx.revert();
+  }, []);
 
   return (
     <footer className="footer">
       <div className="container">
+        {/* Top Signature Credits Header */}
         <div className="footer-credits-header">
           <span className="footer-credits-label">A Production By</span>
           <div className="footer-logo">
-            <span className="nav-logo-dot" />
+            <span className="footer-logo-dot" />
             INFLUENCE LAB
           </div>
         </div>
 
+        {/* 4-Column Footer Grid */}
         <div className="footer-grid">
           <div className="footer-brand">
             <p>
@@ -60,6 +92,7 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* Column 2: Navigation Links */}
           <div className="footer-col">
             <h4>Navigation</h4>
             <ul>
@@ -69,6 +102,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Column 3: Service Links */}
           <div className="footer-col">
             <h4>Services</h4>
             <ul>
@@ -78,6 +112,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Column 4: Contact links */}
           <div className="footer-col">
             <h4>Contact</h4>
             <ul>
@@ -85,18 +120,17 @@ export default function Footer() {
               <li><a href="tel:+918140003690">+91 81400 03690</a></li>
               <li><a href="tel:+917359799779">+91 73597 99779</a></li>
               <li><a href="https://wa.me/918140003690" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></li>
-              <li style={{ marginTop: 'var(--space-md)', color: 'var(--text-light)', fontSize: 'var(--text-xs)' }}>
-                Mumbai, India
-              </li>
+              <li className="contact-city">Mumbai, India</li>
             </ul>
           </div>
         </div>
 
+        {/* Footer Bottom Bar */}
         <div className="footer-bottom">
           <p>© {currentYear} Influence Lab. All rights reserved.</p>
           <p>Crafted with ✦ for visual storytellers</p>
         </div>
       </div>
     </footer>
-  )
+  );
 }
