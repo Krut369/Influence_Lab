@@ -8,26 +8,36 @@ gsap.registerPlugin(ScrollTrigger);
 const clientTestimonials = [
   {
     name: "John Doe",
+    company: "Vanguard Media",
+    stars: 5,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&fit=crop&q=80",
     text: "I knew I was going to get great service, but this went above and beyond my expectations."
   },
   {
     name: "Asa Walter",
+    company: "TechFlow Inc.",
+    stars: 5,
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&fit=crop&q=80",
     text: "This is the best thing that happened to my small business. They re-branded, re-organized and re-vamped my company in no time."
   },
   {
     name: "Zahid Miles",
+    company: "Apex Innovations",
+    stars: 5,
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&fit=crop&q=80",
     text: "They are great. They did exactly what I needed. The friendly chaps are a real problem solvers. Loved working with them."
   },
   {
     name: "Casper Leigh",
+    company: "Pinnacle Creative",
+    stars: 5,
     avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&fit=crop&q=80",
     text: "Awesome services. I am really happy to be here because of their services. I will continue to use their services in the future."
   },
   {
     name: "Cian R",
+    company: "Sovereign Studio",
+    stars: 5,
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&fit=crop&q=80",
     text: "By far the best team I've worked with. Their efficiency and attention to detail is outstanding."
   }
@@ -194,21 +204,50 @@ export default function Testimonials() {
                 className={`testimonial-card ${isActive ? "is-active" : ""}`}
                 onClick={() => centerCard(idx)}
               >
-                <img
-                  className="testimonial-card-avatar"
-                  src={t.avatar}
-                  alt={t.name}
-                  loading="lazy"
-                />
-                <h4>{t.name}</h4>
+                <div className="testimonial-card-rating">
+                  {Array.from({ length: t.stars }).map((_, i) => (
+                    <span key={i} className="star-icon">★</span>
+                  ))}
+                </div>
+                
                 <div className="testimonial-card-quote-wrap">
                   <span className="testimonial-card-quote-mark open">“</span>
                   <p className="testimonial-card-text">{t.text}</p>
                   <span className="testimonial-card-quote-mark close">”</span>
                 </div>
+
+                <div className="testimonial-card-author">
+                  <img
+                    className="testimonial-card-avatar"
+                    src={t.avatar}
+                    alt={t.name}
+                    loading="lazy"
+                  />
+                  <div className="testimonial-author-meta">
+                    <h4>{t.name}</h4>
+                    <span className="testimonial-company">{t.company}</span>
+                  </div>
+                </div>
               </div>
             );
           })}
+        </div>
+
+        {/* Centered CTA line */}
+        <div className="testimonials-footer-cta reveal" style={{ textAlign: 'center', marginTop: '6rem' }}>
+          <a
+            href="#contact"
+            className="btn btn-outline hero-cta-magnetic"
+            onClick={(e) => {
+              e.preventDefault()
+              document
+                .querySelector('#contact')
+                ?.scrollIntoView({ behavior: 'smooth' })
+            }}
+          >
+            <span className="btn-text">Join our clients</span>
+            <span className="btn-arrow">→</span>
+          </a>
         </div>
       </div>
     </section>

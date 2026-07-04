@@ -12,7 +12,7 @@ export default function Footer() {
     const ctx = gsap.context(() => {
       // Staggered reveal for all footer blocks when entering the viewport
       gsap.fromTo(
-        [".footer-credits-header", ".footer-brand", ".footer-col", ".footer-bottom"],
+        [".footer-cinematic-line", ".footer-credits-header", ".footer-brand", ".footer-col", ".footer-bottom"],
         { opacity: 0, y: 35 },
         {
           opacity: 1,
@@ -34,6 +34,13 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        {/* Giant Cinematic Text */}
+        <div className="footer-cinematic-header">
+          <h2 className="footer-cinematic-line">LET'S BUILD</h2>
+          <h2 className="footer-cinematic-line">SOMETHING</h2>
+          <h2 className="footer-cinematic-line headline-accent">EXTRAORDINARY</h2>
+        </div>
+
         {/* Top Signature Credits Header */}
         <div className="footer-credits-header">
           <span className="footer-credits-label">A Production By</span>
