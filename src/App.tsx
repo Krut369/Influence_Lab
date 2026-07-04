@@ -252,9 +252,6 @@ export default function App() {
         {/* Act I — The Opening Frame */}
         <Hero />
 
-        {/* Act I.V — Trust & Credentials */}
-        <TrustBar />
-
         {/* Act II — The Problem */}
         <TheProblem />
 
