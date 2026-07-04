@@ -44,7 +44,7 @@ function useCountUp(target: number, suffix: string, duration = 2.0) {
   return { display, ref }
 }
 
-export default function Hero() {
+export default function Hero({ startAnimation = true }: { startAnimation?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
   const ctaRef1 = useRef<HTMLAnchorElement>(null)
   const ctaRef2 = useRef<HTMLAnchorElement>(null)
@@ -96,6 +96,8 @@ export default function Hero() {
   }, [])
 
   useEffect(() => {
+    if (!startAnimation) return
+
     const tl = gsap.timeline({ delay: 0.3 })
 
     // 1. Reveal words of heading staggeredly
@@ -112,6 +114,14 @@ export default function Hero() {
       { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
       0.6
+    )
+
+    // 2.5 Fade in logo on the right
+    tl.fromTo(
+      '.hero-logo-container',
+      { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 1.0, ease: 'power3.out' },
+      0.5
     )
 
     // 3. Fade in CTA
@@ -156,7 +166,7 @@ export default function Hero() {
       { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out', stagger: 0.2 },
       0.4
     )
-  }, [])
+  }, [startAnimation])
 
   const headlineLines = [
     { words: ['Crafting'], className: 'hero-line-sm' },
@@ -168,15 +178,6 @@ export default function Hero() {
     <section className="hero" ref={sectionRef} id="hero">
       {/* Background layers */}
       <div className="hero-bg">
-        <video
-          src="/All Scenes.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className="hero-bg-video"
-        />
         <div className="hero-bg-overlay" />
         <div className="hero-bg-gradient" />
         <div className="hero-orb hero-orb-1" />
@@ -196,70 +197,78 @@ export default function Hero() {
       <div className="hero-letterbox hero-letterbox-bottom" />
 
       <div className="container hero-content">
-        <div className="hero-headline">
-          <h1>
-            {headlineLines.map((line, lineIdx) => (
-              <span key={lineIdx} className={`hero-line ${line.className}`}>
-                {line.words.map((word, idx) => (
-                  <span
-                    key={idx}
-                    className="hero-word-mask"
-                    style={{
-                      display: 'inline-block',
-                      overflow: 'hidden',
-                      marginRight: '0.25em',
-                    }}
-                  >
+        <div className="hero-left">
+          <div className="hero-headline">
+            <h1>
+              {headlineLines.map((line, lineIdx) => (
+                <span key={lineIdx} className={`hero-line ${line.className}`}>
+                  {line.words.map((word, idx) => (
                     <span
-                      className={`hero-word-inner ${lineIdx === 2 ? 'headline-accent' : ''}`}
+                      key={idx}
+                      className="hero-word-mask"
                       style={{
                         display: 'inline-block',
-                        transform: 'translateY(100%)',
+                        overflow: 'hidden',
+                        marginRight: '0.25em',
                       }}
                     >
-                      {word}
+                      <span
+                        className={`hero-word-inner ${lineIdx === 2 ? 'headline-accent' : ''}`}
+                        style={{
+                          display: 'inline-block',
+                          transform: 'translateY(100%)',
+                        }}
+                      >
+                        {word}
+                      </span>
                     </span>
-                  </span>
-                ))}
-              </span>
-            ))}
-          </h1>
+                  ))}
+                </span>
+              ))}
+            </h1>
+          </div>
+
+          <p className="hero-sub" style={{ opacity: 0 }}>
+            We create cinematic content, branding, and digital experiences that
+            transform ideas into unforgettable influence.
+          </p>
+
+          <div className="hero-actions" style={{ opacity: 0 }}>
+            <a
+              href="#work"
+              className="btn btn-primary hero-cta-magnetic"
+              ref={ctaRef1}
+              onClick={(e) => {
+                e.preventDefault()
+                document
+                  .querySelector('#work')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }}
+            >
+              <span className="btn-text">View Our Work</span>
+              <span className="btn-arrow">→</span>
+            </a>
+            <a
+              href="#contact"
+              className="btn btn-glass hero-btn-glass hero-cta-magnetic"
+              ref={ctaRef2}
+              onClick={(e) => {
+                e.preventDefault()
+                document
+                  .querySelector('#contact')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }}
+            >
+              <span className="btn-text">Start Your Project</span>
+              <span className="btn-arrow">→</span>
+            </a>
+          </div>
         </div>
 
-        <p className="hero-sub" style={{ opacity: 0 }}>
-          We create cinematic content, branding, and digital experiences that
-          transform ideas into unforgettable influence.
-        </p>
-
-        <div className="hero-actions" style={{ opacity: 0 }}>
-          <a
-            href="#work"
-            className="btn btn-primary hero-cta-magnetic"
-            ref={ctaRef1}
-            onClick={(e) => {
-              e.preventDefault()
-              document
-                .querySelector('#work')
-                ?.scrollIntoView({ behavior: 'smooth' })
-            }}
-          >
-            <span className="btn-text">View Our Work</span>
-            <span className="btn-arrow">→</span>
-          </a>
-          <a
-            href="#contact"
-            className="btn btn-glass hero-btn-glass hero-cta-magnetic"
-            ref={ctaRef2}
-            onClick={(e) => {
-              e.preventDefault()
-              document
-                .querySelector('#contact')
-                ?.scrollIntoView({ behavior: 'smooth' })
-            }}
-          >
-            <span className="btn-text">Start Your Project</span>
-            <span className="btn-arrow">→</span>
-          </a>
+        <div className="hero-right">
+          <div className="hero-logo-container" style={{ opacity: 0 }}>
+            <img src="/logo.png" className="hero-logo-right" alt="Influence Lab Logo" />
+          </div>
         </div>
 
         <div className="hero-stats">

@@ -196,11 +196,20 @@ export default function Services() {
     <section className="services-stack-section" id="services" ref={sectionRef}>
       {/* Header */}
       <div className="container services-stack-header">
+        <div className="services-eyebrow-container reveal">
+          <div className="services-eyebrow-line" />
+          <span className="services-eyebrow-text">✦ OUR SERVICES ✦</span>
+          <div className="services-eyebrow-line" />
+        </div>
         <h2 className="reveal">
-          Everything Your Brand Needs{' '}
+          Everything Your Brand Needs
           <span className="headline-accent">To Be Seen.</span>
         </h2>
-        <br />
+        <div className="services-divider-container reveal">
+          <div className="services-eyebrow-line" />
+          <span className="services-divider-diamond">✦</span>
+          <div className="services-eyebrow-line" />
+        </div>
       </div>
 
       {/* Stacking cards */}

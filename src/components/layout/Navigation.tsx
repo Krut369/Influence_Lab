@@ -11,13 +11,30 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export default function Navigation() {
+export default function Navigation({ startAnimation = true }: { startAnimation?: boolean }) {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [scrollProgress, setScrollProgress] = useState(0)
   const lastScrollY = useRef(0)
   const navRef = useRef<HTMLElement>(null)
+  
+  // Entrance animation synchronized with launch screen
+  useEffect(() => {
+    if (!startAnimation) {
+      gsap.set(navRef.current, { opacity: 0, y: -30, xPercent: -50 })
+      return
+    }
+
+    gsap.to(navRef.current, {
+      opacity: 1,
+      y: 0,
+      xPercent: -50,
+      duration: 0.8,
+      ease: 'power3.out',
+      delay: 0.5,
+    })
+  }, [startAnimation])
 
   // Hide on scroll down, reveal on scroll up
   const handleScroll = useCallback(() => {
@@ -74,6 +91,9 @@ export default function Navigation() {
 
   return (
     <>
+      {/* Top mask to hide scrolling text above floating navbar capsule */}
+      <div className="nav-top-mask" />
+
       {/* Scroll progress bar */}
       <div className="nav-progress-bar" style={{ width: `${scrollProgress}%` }} />
 

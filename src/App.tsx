@@ -26,12 +26,20 @@ const Footer = lazy(() => import("./components/layout/Footer"));
 
 import BackgroundAnimation from "./components/ui/BackgroundAnimation";
 import ConsultationModal from "./components/ui/ConsultationModal";
+import VideoLaunchScreen from "./components/ui/VideoLaunchScreen";
 
 gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(() => {
+    // Only show launch screen if it's the first time in this browser session
+    return !sessionStorage.getItem("influence_lab_launched");
+  });
+  const [startSiteAnimation, setStartSiteAnimation] = useState(() => {
+    // If it's already launched, start animations immediately
+    return !!sessionStorage.getItem("influence_lab_launched");
+  });
 
   useEffect(() => {
     const handleOpenModal = () => setIsModalOpen(true);
@@ -127,12 +135,12 @@ export default function App() {
       <div className="film-grain" />
 
       {/* Navigation */}
-      <Navigation />
+      <Navigation startAnimation={startSiteAnimation} />
 
       {/* Story Container */}
       <main className="story-container">
         {/* Act I — The Opening Frame */}
-        <Hero />
+        <Hero startAnimation={startSiteAnimation} />
 
         {/* Act II — The Problem */}
         <TheProblem />
@@ -169,7 +177,15 @@ export default function App() {
         onClose={() => setIsModalOpen(false)}
       />
 
-      {/* LoadingScreen disabled for instant page reveal */}
+      {isLoading && (
+        <VideoLaunchScreen
+          onStartExit={() => setStartSiteAnimation(true)}
+          onComplete={() => {
+            sessionStorage.setItem("influence_lab_launched", "true");
+            setIsLoading(false);
+          }}
+        />
+      )}
     </>
   );
 }

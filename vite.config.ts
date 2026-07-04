@@ -94,5 +94,8 @@ export default defineConfig({
   ],
   server: {
     allowedHosts: true,
+    watch: {
+      ignored: ['**/*.mp4', '**/*.webm'],
+    },
   },
 })
