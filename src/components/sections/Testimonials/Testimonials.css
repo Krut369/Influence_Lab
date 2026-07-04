@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .testimonials-section {
-  padding: 8rem 0 10rem 0;
+  padding: 4rem 0 6rem 0;
   background-color: var(--bg-middle); /* Aligned with Soft Cream theme background */
   position: relative;
   overflow: visible; /* Allow overlapping slider cards to display on bottom border */
@@ -20,7 +20,7 @@
 .testimonials-main-card {
   background-color: #ffffff;
   border-radius: 40px;
-  padding: 5rem 3rem 10rem 3rem; /* Large bottom padding for card overlap */
+  padding: 3rem 2rem 6rem 2rem; /* Reduced padding for clean spacing */
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.015);
   position: relative;
   border: 1px solid var(--card-border);
@@ -30,10 +30,10 @@
 /* Giant background quote icon */
 .testimonials-giant-quote {
   position: absolute;
-  top: 3rem;
-  left: 4rem;
+  top: 1.5rem;
+  left: 2rem;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 10rem;
+  font-size: 8rem;
   font-weight: 900;
   color: #f1f5f9;
   line-height: 1;
@@ -67,7 +67,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: -6rem; /* Overlaps exactly on the bottom border of the white container */
+  margin-top: -4rem; /* Overlaps exactly on the bottom border of the white container */
   position: relative;
   z-index: 10;
   height: 360px; /* Fixed height for absolute cards container */

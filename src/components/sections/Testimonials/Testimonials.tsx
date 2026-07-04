@@ -47,81 +47,52 @@ export default function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState<number>(2); // Highlighted active card index
-  
-  const rotationObj = useRef({ angle: 0 });
-  const scrollAngleOffset = useRef<number>(0);
-  const animRef = useRef<gsap.core.Tween | null>(null);
-
-  // Configuration for fanning ALL 5 cards side-by-side in the front arc
-  const spacing = 0.58; // Spacing in radians (~33 degrees)
-  const span = 5 * spacing; // Total span for 5 cards (~2.9 radians / 166 degrees)
-  const halfSpan = span / 2;
+  const isHovered = useRef(false);
 
   const updateCarousel = () => {
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
     if (cards.length === 0) return;
 
-    const R = 420; // Radius (wider spacing to push fanned cards side-by-side across the screen)
-    const currentAngle = rotationObj.current.angle + scrollAngleOffset.current;
+    const N = clientTestimonials.length;
 
     cards.forEach((card, i) => {
-      // Calculate wrapped loop angle
-      let cardAngle = (i * spacing) + currentAngle;
-      cardAngle = ((cardAngle + halfSpan) % span + span) % span - halfSpan;
+      // Calculate shortest path offset in a wrapping infinite loop
+      let offset = i - activeIndex;
+      while (offset > N / 2) offset -= N;
+      while (offset < -N / 2) offset += N;
 
-      // Calculate 3D coordinates
-      const x = Math.sin(cardAngle) * R;
-      const z = (Math.cos(cardAngle) - 1) * R;
-      const rotY = cardAngle * (180 / Math.PI);
-      const cosVal = Math.cos(cardAngle);
+      const cardWidth = 295; // width (270px) + gap (25px)
+      const x = offset * cardWidth;
+      const scale = offset === 0 ? 1.0 : 0.9;
+      const opacity = Math.abs(offset) <= 2 ? (offset === 0 ? 1 : 0.75) : 0.25;
+      const zIndex = offset === 0 ? 10 : 5;
 
-      // We boost the card opacity so all 5 cards in the front arc remain highly visible
-      const opacity = cosVal > 0 ? Math.min(1, cosVal * 1.6) : 0;
-      const scale = cosVal > 0 ? 0.85 + (cosVal * 0.15) : 0.85;
-
-      gsap.set(card, {
+      gsap.to(card, {
         x: x,
-        z: z,
+        z: offset === 0 ? 0 : -80, // slightly back for 3D depth
         scale: scale,
-        rotationY: rotY,
+        rotationY: offset * -15, // slight angle curved side-by-side design
         opacity: opacity,
-        pointerEvents: cosVal > 0.3 ? "auto" : "none",
-        zIndex: Math.round((cosVal + 1) * 10)
+        pointerEvents: offset === 0 ? "auto" : "none",
+        zIndex: zIndex,
+        duration: 0.7,
+        ease: "power2.out",
+        overwrite: "auto"
       });
     });
   };
 
   const centerCard = (i: number) => {
     setActiveIndex(i);
-    animRef.current?.pause();
-
-    // Kill active tweens of rotationObj to prevent animations stack-up
-    gsap.killTweensOf(rotationObj.current);
-
-    // Calculate shortest path target angle to center card i
-    let targetAngle = -i * spacing;
-    const current = rotationObj.current.angle;
-    const diff = ((targetAngle - current) + halfSpan) % span - halfSpan;
-    targetAngle = current + diff;
-
-    // Smoothly transition carousel to center the selected card
-    gsap.to(rotationObj.current, {
-      angle: targetAngle,
-      duration: 1.2,
-      ease: "power3.out",
-      onUpdate: updateCarousel,
-      onComplete: () => {
-        rotationObj.current.angle = targetAngle % span;
-        // Delay auto-rotate resumption
-        gsap.delayedCall(3.5, () => {
-          animRef.current?.play();
-        });
-      }
-    });
   };
 
+  // Trigger positions update when activeIndex changes
   useEffect(() => {
-    // Reveal container
+    updateCarousel();
+  }, [activeIndex]);
+
+  useEffect(() => {
+    // Reveal container entrance animation
     gsap.fromTo(
       ".testimonials-main-card",
       { opacity: 0, y: 40 },
@@ -138,46 +109,25 @@ export default function Testimonials() {
       }
     );
 
-    // Setup initial positions
+    // Initial positions setup
     updateCarousel();
 
-    // Infinite slow rotation tween
-    animRef.current = gsap.to(rotationObj.current, {
-      angle: span, // Rotate by one full span loop
-      duration: 35, // Speed of loop rotation
-      ease: "none",
-      repeat: -1,
-      onUpdate: updateCarousel
-    });
-
-    // Scroll trigger for scroll-linked sway rotation
-    const scrollTrigger = ScrollTrigger.create({
-      trigger: ".testimonials-cards-slider",
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 0.5,
-      onUpdate: (self) => {
-        // Dynamic sway offset linked to viewport scroll
-        scrollAngleOffset.current = self.progress * (Math.PI / 2.5);
-        updateCarousel();
+    // Auto play interval
+    const interval = setInterval(() => {
+      if (!isHovered.current) {
+        setActiveIndex((prev) => (prev + 1) % clientTestimonials.length);
       }
-    });
+    }, 4500);
 
-    // Pause auto-rotation on mouse hover
     const track = document.querySelector(".testimonials-cards-slider");
-    const onMouseEnter = () => animRef.current?.pause();
-    const onMouseLeave = () => {
-      if (!gsap.isTweening(rotationObj.current)) {
-        animRef.current?.play();
-      }
-    };
+    const onMouseEnter = () => { isHovered.current = true; };
+    const onMouseLeave = () => { isHovered.current = false; };
 
     track?.addEventListener("mouseenter", onMouseEnter);
     track?.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
-      animRef.current?.kill();
-      scrollTrigger.kill();
+      clearInterval(interval);
       track?.removeEventListener("mouseenter", onMouseEnter);
       track?.removeEventListener("mouseleave", onMouseLeave);
     };
