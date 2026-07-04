@@ -145,12 +145,51 @@ export default function Services() {
     }
   }, [])
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget
+    const rect = card.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    const centerX = rect.width / 2
+    const centerY = rect.height / 2
+    
+    // Calculate normalized rotation values
+    const tiltX = (y - centerY) / centerY * -6 // pitch
+    const tiltY = (x - centerX) / centerX * 6 // yaw
+    
+    gsap.to(card, {
+      rotateX: tiltX,
+      rotateY: tiltY,
+      transformPerspective: 1000,
+      ease: 'power2.out',
+      duration: 0.3
+    })
+  }
+
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Left empty since we removed emoji animations
+    const card = e.currentTarget
+    gsap.to(card, {
+      scale: 1.01,
+      y: -10,
+      boxShadow: '0 24px 48px rgba(122, 92, 62, 0.15)',
+      borderColor: 'var(--card-accent)',
+      duration: 0.4,
+      ease: 'power2.out'
+    })
   }
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Left empty since we removed emoji animations
+    const card = e.currentTarget
+    gsap.to(card, {
+      rotateX: 0,
+      rotateY: 0,
+      scale: 1,
+      y: 0,
+      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.05)',
+      borderColor: '#e2e8f0',
+      duration: 0.6,
+      ease: 'power2.out'
+    })
   }
 
   return (
@@ -182,6 +221,7 @@ export default function Services() {
               } as React.CSSProperties}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
+              onMouseMove={handleMouseMove}
             >
               <div className="services-stack-card-inner">
                 <div className="services-stack-card-content">
@@ -232,6 +272,23 @@ export default function Services() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Centered CTA line */}
+      <div className="services-footer-cta reveal" style={{ textAlign: 'center', marginTop: '5rem' }}>
+        <a
+          href="#contact"
+          className="btn btn-outline hero-cta-magnetic"
+          onClick={(e) => {
+            e.preventDefault()
+            document
+              .querySelector('#contact')
+              ?.scrollIntoView({ behavior: 'smooth' })
+          }}
+        >
+          <span className="btn-text">Ready to start? Let's talk</span>
+          <span className="btn-arrow">→</span>
+        </a>
       </div>
     </section>
   )

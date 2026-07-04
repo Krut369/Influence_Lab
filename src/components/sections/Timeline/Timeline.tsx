@@ -129,7 +129,9 @@ export default function Timeline({ milestones }: TimelineProps) {
       <div className="timeline-horizontal-scroll">
         <div className="timeline-track-container">
           {/* Axis Line with Multi-stop Gradient */}
-          <div className="timeline-axis-line" />
+          <div className="timeline-axis-line">
+            <div className="timeline-axis-glow-dot" />
+          </div>
 
           {doubleMilestones.map((m, i) => {
             const isTop = i % 2 === 1;

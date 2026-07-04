@@ -1,8 +1,99 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+// Counter hook for animated stat counting
+function useCountUp(target: number, suffix: string, duration = 2.0) {
+  const [display, setDisplay] = useState(`0${suffix}`)
+  const ref = useRef<HTMLDivElement>(null)
+  const hasAnimated = useRef(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || hasAnimated.current) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true
+          const obj = { val: 0 }
+          gsap.to(obj, {
+            val: target,
+            duration,
+            ease: 'power2.out',
+            onUpdate: () => {
+              setDisplay(`${Math.round(obj.val)}${suffix}`)
+            },
+            onComplete: () => {
+              setDisplay(`${target}${suffix}`)
+              // Subtle scale pulse on completion
+              gsap.fromTo(el, { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out' })
+            },
+          })
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.5 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [target, suffix, duration])
+
+  return { display, ref }
+}
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
+  const ctaRef1 = useRef<HTMLAnchorElement>(null)
+  const ctaRef2 = useRef<HTMLAnchorElement>(null)
+
+  const stat1 = useCountUp(100, '+')
+  const stat2 = useCountUp(50, '+')
+  const stat3 = useCountUp(10, 'M+')
+  const stat4 = useCountUp(5, '+', 1.5)
+
+  const stats = [
+    { ...stat1, label: 'Projects Delivered' },
+    { ...stat2, label: 'Happy Clients' },
+    { ...stat3, label: 'Views Generated' },
+    { ...stat4, label: 'Years Experience' },
+  ]
+
+  // Magnetic CTA effect
+  useEffect(() => {
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
+    if (isTouchDevice) return
+
+    const btns = [ctaRef1.current, ctaRef2.current].filter(Boolean) as HTMLElement[]
+
+    const handleMouseMove = (e: MouseEvent) => {
+      btns.forEach((btn) => {
+        const rect = btn.getBoundingClientRect()
+        const cx = rect.left + rect.width / 2
+        const cy = rect.top + rect.height / 2
+        const dx = e.clientX - cx
+        const dy = e.clientY - cy
+        const dist = Math.sqrt(dx * dx + dy * dy)
+
+        if (dist < 120) {
+          const force = (120 - dist) / 120
+          gsap.to(btn, {
+            x: dx * force * 0.25,
+            y: dy * force * 0.25,
+            duration: 0.4,
+            ease: 'power2.out',
+          })
+        } else {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' })
+        }
+      })
+    }
+
+    document.addEventListener('mousemove', handleMouseMove)
+    return () => document.removeEventListener('mousemove', handleMouseMove)
+  }, [])
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 0.3 })
@@ -57,16 +148,20 @@ export default function Hero() {
       { opacity: 0.5, duration: 0.6 },
       1.2
     )
+
+    // 6. Float light leaks
+    tl.fromTo(
+      '.hero-light-leak',
+      { opacity: 0, scale: 0.6 },
+      { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out', stagger: 0.2 },
+      0.4
+    )
   }, [])
 
-  const wordsLine1 = 'Where Stories'.split(' ')
-  const wordsLine2 = 'Become Influence.'.split(' ')
-
-  const stats = [
-    { number: '100+', label: 'Projects Delivered' },
-    { number: '50+', label: 'Happy Clients' },
-    { number: '10M+', label: 'Views Generated' },
-    { number: '5+', label: 'Years Experience' },
+  const headlineLines = [
+    { words: ['Crafting'], className: 'hero-line-sm' },
+    { words: ['Visual', 'Stories'], className: 'hero-line-lg' },
+    { words: ['That', 'Move', 'People.'], className: 'hero-line-accent' },
   ]
 
   return (
@@ -79,7 +174,7 @@ export default function Hero() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="hero-bg-video"
         />
         <div className="hero-bg-overlay" />
@@ -89,6 +184,13 @@ export default function Hero() {
         <div className="hero-orb hero-orb-3" />
       </div>
 
+      {/* Floating light leaks behind headline */}
+      <div className="hero-light-leaks">
+        <div className="hero-light-leak hero-light-leak-1" />
+        <div className="hero-light-leak hero-light-leak-2" />
+        <div className="hero-light-leak hero-light-leak-3" />
+      </div>
+
       {/* Letterbox bars */}
       <div className="hero-letterbox hero-letterbox-top" />
       <div className="hero-letterbox hero-letterbox-bottom" />
@@ -96,52 +198,31 @@ export default function Hero() {
       <div className="container hero-content">
         <div className="hero-headline">
           <h1>
-            <span className="hero-line">
-              {wordsLine1.map((word, idx) => (
-                <span
-                  key={idx}
-                  className="hero-word-mask"
-                  style={{
-                    display: 'inline-block',
-                    overflow: 'hidden',
-                    marginRight: '0.25em',
-                  }}
-                >
+            {headlineLines.map((line, lineIdx) => (
+              <span key={lineIdx} className={`hero-line ${line.className}`}>
+                {line.words.map((word, idx) => (
                   <span
-                    className="hero-word-inner"
+                    key={idx}
+                    className="hero-word-mask"
                     style={{
                       display: 'inline-block',
-                      transform: 'translateY(100%)',
+                      overflow: 'hidden',
+                      marginRight: '0.25em',
                     }}
                   >
-                    {word}
+                    <span
+                      className={`hero-word-inner ${lineIdx === 2 ? 'headline-accent' : ''}`}
+                      style={{
+                        display: 'inline-block',
+                        transform: 'translateY(100%)',
+                      }}
+                    >
+                      {word}
+                    </span>
                   </span>
-                </span>
-              ))}
-            </span>
-            <span className="hero-line">
-              {wordsLine2.map((word, idx) => (
-                <span
-                  key={idx}
-                  className="hero-word-mask"
-                  style={{
-                    display: 'inline-block',
-                    overflow: 'hidden',
-                    marginRight: '0.25em',
-                  }}
-                >
-                  <span
-                    className="hero-word-inner headline-accent"
-                    style={{
-                      display: 'inline-block',
-                      transform: 'translateY(100%)',
-                    }}
-                  >
-                    {word}
-                  </span>
-                </span>
-              ))}
-            </span>
+                ))}
+              </span>
+            ))}
           </h1>
         </div>
 
@@ -153,7 +234,8 @@ export default function Hero() {
         <div className="hero-actions" style={{ opacity: 0 }}>
           <a
             href="#work"
-            className="btn btn-primary"
+            className="btn btn-primary hero-cta-magnetic"
+            ref={ctaRef1}
             onClick={(e) => {
               e.preventDefault()
               document
@@ -161,11 +243,13 @@ export default function Hero() {
                 ?.scrollIntoView({ behavior: 'smooth' })
             }}
           >
-            View Our Work
+            <span className="btn-text">View Our Work</span>
+            <span className="btn-arrow">→</span>
           </a>
           <a
             href="#contact"
-            className="btn btn-glass hero-btn-glass"
+            className="btn btn-glass hero-btn-glass hero-cta-magnetic"
+            ref={ctaRef2}
             onClick={(e) => {
               e.preventDefault()
               document
@@ -173,14 +257,15 @@ export default function Hero() {
                 ?.scrollIntoView({ behavior: 'smooth' })
             }}
           >
-            Start Your Project
+            <span className="btn-text">Start Your Project</span>
+            <span className="btn-arrow">→</span>
           </a>
         </div>
 
         <div className="hero-stats">
           {stats.map((stat) => (
             <div key={stat.label} className="hero-stat" style={{ opacity: 0 }}>
-              <div className="hero-stat-number">{stat.number}</div>
+              <div className="hero-stat-number" ref={stat.ref}>{stat.display}</div>
               <div className="hero-stat-label">{stat.label}</div>
             </div>
           ))}
@@ -200,3 +285,4 @@ export default function Hero() {
     </section>
   )
 }
+

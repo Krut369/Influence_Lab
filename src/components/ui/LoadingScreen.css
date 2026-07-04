@@ -1,0 +1,99 @@
+/* ==========================================================================
+   CINEMATIC LOADING SCREEN STYLES
+   ========================================================================== */
+
+.loading-screen-container {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+/* Curtain panels that slide left/right on complete */
+.loading-curtain {
+  position: absolute;
+  top: 0;
+  width: 52%; /* overlapping slightly to cover seam */
+  height: 100%;
+  background-color: #1a1512; /* Rich dark warm espresso background */
+  z-index: 1;
+}
+
+.loading-curtain-left {
+  left: 0;
+}
+
+.loading-curtain-right {
+  right: 0;
+}
+
+/* Loading content wrapper card overlay */
+.loading-content-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.loading-logo-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.loading-logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--light-purple);
+  animation: pulse-glow 2s infinite;
+}
+
+.loading-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #FAF9F6;
+}
+
+/* Progress bar styles */
+.loading-bar-outer {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(250, 249, 246, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+}
+
+.loading-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--light-purple), var(--primary-purple));
+  border-radius: var(--radius-full);
+  transition: width 0.1s ease;
+  box-shadow: 0 0 8px rgba(176, 137, 104, 0.4);
+}
+
+.loading-stats-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(250, 249, 246, 0.45);
+}
+
+.loading-percentage {
+  color: var(--light-purple);
+}

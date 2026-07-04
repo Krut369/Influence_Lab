@@ -64,32 +64,33 @@ function AnimatedCounter({
   active: boolean;
 }) {
   const [count, setCount] = useState(0);
+  const elementRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!active) return;
-    const duration = 2000; // 2 seconds
-    const startTime = performance.now();
-
-    const update = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Smooth ease-out quad
-      const easeProgress = progress * (2 - progress);
-
-      setCount(Math.floor(easeProgress * target));
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
+    const obj = { val: 0 };
+    gsap.to(obj, {
+      val: target,
+      duration: 2.2,
+      ease: "power2.out",
+      onUpdate: () => {
+        setCount(Math.floor(obj.val));
+      },
+      onComplete: () => {
         setCount(target);
-      }
-    };
-
-    requestAnimationFrame(update);
+        if (elementRef.current) {
+          gsap.fromTo(
+            elementRef.current,
+            { scale: 1 },
+            { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }
+          );
+        }
+      },
+    });
   }, [active, target]);
 
   return (
-    <span>
+    <span ref={elementRef} style={{ display: "inline-block" }}>
       {prefix}
       {count}
       {suffix}
