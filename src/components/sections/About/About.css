@@ -1,0 +1,260 @@
+/* ==========================================================================
+   ABOUT ACT SECTION (PREMIUM MODERN DESIGN)
+   ========================================================================== */
+
+.act-about {
+  position: relative;
+  padding: 8rem 0;
+  background-color: var(--bg-start);
+  overflow: hidden;
+}
+
+.act-about .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* About Grid Layout */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+/* Video Card (Left Side) */
+.about-image-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.015);
+  background-color: #ffffff;
+  aspect-ratio: 1.2 / 1;
+  opacity: 0; /* Animated by GSAP */
+  transform: scale(0.95);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+}
+
+.about-image-wrap:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 18px 45px rgba(176, 137, 104, 0.08);
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 50%,
+    rgba(43, 29, 22, 0.15) 100%
+  );
+  pointer-events: none;
+}
+
+/* Floating Stats Badge on Video Card */
+.about-image-float {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 2.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.25rem 1.75rem;
+  box-shadow: 0 10px 30px rgba(176, 137, 104, 0.06);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: floatBadge 6s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.about-image-float .hero-stat-number {
+  font-family: var(--font-body), sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--light-purple); /* Camel Color */
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.about-image-float .hero-stat-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  letter-spacing: 0.02em;
+}
+
+/* Content (Right Side) */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-content h2 {
+  font-family: var(--font-body), sans-serif;
+  font-size: 3.25rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  line-height: 1.15;
+  margin: 0;
+  opacity: 0; /* Animated by GSAP */
+  transform: translateY(30px);
+}
+
+.about-content h2 .headline-accent {
+  color: var(--light-purple);
+}
+
+/* Divider Line */
+.about-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0 2rem 0;
+  width: 100%;
+  opacity: 0; /* Animated by GSAP */
+}
+
+.about-divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(176, 137, 104, 0.12);
+}
+
+.about-divider-diamond {
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--light-purple);
+  background-color: var(--bg-start);
+  transform: rotate(45deg);
+  margin: 0 1rem;
+}
+
+/* Description Text */
+.about-text {
+  margin-bottom: 2.5rem;
+}
+
+.about-text p {
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--body-text-color);
+  margin: 0 0 1.25rem 0;
+  opacity: 0; /* Animated by GSAP */
+  transform: translateY(35px);
+}
+
+.about-text p:last-child {
+  margin: 0;
+}
+
+/* 3-Column Feature Icons Grid */
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  border-top: 1px solid rgba(176, 137, 104, 0.1);
+  padding-top: 2.5rem;
+  margin-top: 1rem;
+}
+
+.about-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0; /* Animated by GSAP */
+  transform: translateY(35px);
+}
+
+.about-feature-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  color: var(--light-purple); /* Camel color */
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-feature:hover .about-feature-icon {
+  transform: scale(1.12);
+}
+
+.about-feature-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  
+  .about-image-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+    aspect-ratio: 1.3 / 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .act-about {
+    padding: 6rem 0;
+  }
+  
+  .about-content h2 {
+    font-size: 2.3rem;
+  }
+  
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  
+  .about-features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+  
+  .about-image-wrap {
+    border-radius: 24px;
+  }
+  
+  .about-image-float {
+    left: 1.5rem;
+    bottom: 1.5rem;
+    padding: 0.9rem 1.2rem;
+  }
+  
+  .about-image-float .hero-stat-number {
+    font-size: 1.8rem;
+  }
+}

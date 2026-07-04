@@ -1,0 +1,74 @@
+{
+  "name": "Discover",
+  "viewBox": "0 0 120 120",
+  "elements": [
+    {
+      "type": "circle",
+      "id": "outer-ring",
+      "cx": 60,
+      "cy": 60,
+      "r": 45,
+      "stroke": "var(--secondary)",
+      "strokeWidth": 1,
+      "strokeDasharray": "5, 5",
+      "fill": "none",
+      "opacity": 0.4,
+      "className": "animate-spin-slow"
+    },
+    {
+      "type": "circle",
+      "id": "inner-pulse-1",
+      "cx": 60,
+      "cy": 60,
+      "r": 30,
+      "stroke": "var(--accent)",
+      "strokeWidth": 1.5,
+      "fill": "none",
+      "className": "animate-ping-slow"
+    },
+    {
+      "type": "circle",
+      "id": "inner-pulse-2",
+      "cx": 60,
+      "cy": 60,
+      "r": 20,
+      "stroke": "var(--secondary)",
+      "strokeWidth": 1,
+      "fill": "none",
+      "opacity": 0.7,
+      "className": "animate-pulse-slow"
+    },
+    {
+      "type": "path",
+      "id": "lens-handle",
+      "d": "M 70 70 L 90 90",
+      "stroke": "var(--secondary)",
+      "strokeWidth": 3.5,
+      "strokeLinecap": "round",
+      "className": "animate-float-radar"
+    },
+    {
+      "type": "circle",
+      "id": "lens-glass",
+      "cx": 58,
+      "cy": 58,
+      "r": 16,
+      "stroke": "var(--accent)",
+      "strokeWidth": 2.5,
+      "fill": "rgba(245, 161, 27, 0.05)",
+      "className": "animate-radar-sweep"
+    },
+    {
+      "type": "line",
+      "id": "scanner-line",
+      "x1": 20,
+      "y1": 58,
+      "x2": 100,
+      "y2": 58,
+      "stroke": "rgba(94, 53, 143, 0.3)",
+      "strokeWidth": 1,
+      "strokeDasharray": "2, 2",
+      "className": "animate-y-scan"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+/* ==========================================================================
+   THE FUTURE OF INFLUENCE SECTION (MODERN GLASS DECK REDESIGN)
+   ========================================================================== */
+
+.act-future {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-middle);
+  padding: 6rem 2rem;
+}
+
+/* Subtle glowing radial spots in background */
+.future-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.future-aurora {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 20% 30%,
+    rgba(176, 137, 104, 0.06) 0%,
+    transparent 50%
+  );
+}
+
+.future-aurora-2 {
+  background: radial-gradient(
+    circle at 80% 70%,
+    rgba(214, 198, 167, 0.08) 0%,
+    transparent 50%
+  );
+}
+
+/* Floating HUD Shapes positioned in background */
+.future-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.future-shape {
+  position: absolute;
+  opacity: 0.35;
+  transition: transform 0.1s ease-out;
+}
+
+.future-shape-1 {
+  width: 180px;
+  height: 180px;
+  top: 10%;
+  left: 5%;
+}
+
+.future-shape-2 {
+  width: 130px;
+  height: 130px;
+  bottom: 8%;
+  right: 5%;
+}
+
+.future-shape-3 {
+  width: 100px;
+  height: 100px;
+  top: 12%;
+  right: 8%;
+}
+
+.future-shape-4 {
+  width: 140px;
+  height: 140px;
+  bottom: 10%;
+  left: 6%;
+}
+
+/* Main Visual Glassmorphic Deck */
+.future-glass-deck {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.88); /* Translucent white card base */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(176, 137, 104, 0.1);
+  border-radius: 36px;
+  padding: 4.5rem 3.5rem;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 15px 45px rgba(122, 92, 62, 0.02);
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease;
+}
+
+.future-headline {
+  font-family: var(--font-body), sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  line-height: 1.15;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.01em;
+}
+
+.future-headline .headline-accent {
+  color: var(--light-purple);
+}
+
+.future-sub {
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.15rem;
+  color: var(--body-text-color);
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto 1.5rem;
+  font-weight: 500;
+}
+
+.future-narrative {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  color: var(--muted-text-color);
+  line-height: 1.7;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* 3-Column Innovation Pillars */
+.future-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid rgba(176, 137, 104, 0.1);
+  padding-top: 3rem;
+  text-align: center;
+}
+
+.future-pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Sleek Icon Wrap matching pipeline/timeline themes */
+.future-pillar-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 12px;
+  background-color: rgba(238, 230, 214, 0.4);
+  color: var(--heading-color);
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(176, 137, 104, 0.08);
+  transition: all 0.3s ease;
+}
+
+.future-pillar:hover .future-pillar-icon-wrap {
+  background-color: var(--light-purple);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.future-pillar h5 {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.02em;
+}
+
+.future-pillar p {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.8rem;
+  color: var(--body-text-color);
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .future-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+  }
+  
+  .future-glass-deck {
+    padding: 3rem 2rem;
+    border-radius: 28px;
+  }
+  
+  .future-headline {
+    font-size: 2.3rem;
+  }
+  
+  .future-sub {
+    font-size: 1rem;
+  }
+}

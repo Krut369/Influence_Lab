@@ -1,0 +1,72 @@
+{
+  "name": "Production",
+  "viewBox": "0 0 120 120",
+  "elements": [
+    {
+      "type": "rect",
+      "id": "cam-body",
+      "x": 35,
+      "y": 45,
+      "width": 50,
+      "height": 34,
+      "rx": 4,
+      "stroke": "var(--secondary)",
+      "strokeWidth": 2,
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "id": "cam-handle",
+      "d": "M 42 45 L 42 38 L 78 38 L 78 45",
+      "stroke": "var(--secondary)",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "type": "circle",
+      "id": "cam-lens-outer",
+      "cx": 60,
+      "cy": 62,
+      "r": 12,
+      "stroke": "var(--accent)",
+      "strokeWidth": 1.5,
+      "fill": "rgba(94, 53, 143, 0.05)"
+    },
+    {
+      "type": "circle",
+      "id": "cam-lens-inner",
+      "cx": 60,
+      "cy": 62,
+      "r": 6,
+      "fill": "var(--secondary)",
+      "className": "animate-pulse"
+    },
+    {
+      "type": "circle",
+      "id": "rec-dot",
+      "cx": 45,
+      "cy": 53,
+      "r": 3,
+      "fill": "#EF4444",
+      "className": "animate-blink"
+    },
+    {
+      "type": "path",
+      "id": "shutter-aperture-1",
+      "d": "M 53 55 L 67 55 M 60 55 L 60 69",
+      "stroke": "var(--accent)",
+      "strokeWidth": 1,
+      "className": "animate-spin-slow"
+    },
+    {
+      "type": "polygon",
+      "id": "viewfinder-cone",
+      "points": "85,62 105,45 105,79",
+      "fill": "rgba(245, 161, 27, 0.08)",
+      "stroke": "var(--accent)",
+      "strokeWidth": 1,
+      "strokeDasharray": "3, 3",
+      "className": "animate-opacity-fade"
+    }
+  ]
+}

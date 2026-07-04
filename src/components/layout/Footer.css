@@ -1,0 +1,233 @@
+/* ==========================================================================
+   FOOTER (PREMIUM WARM IVORY DESIGN WITH REVEAL)
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  background-color: var(--bg-middle); /* Reverted to warm ivory/cream */
+  color: var(--body-text-color); /* Dark slate body text */
+  padding: 7rem 0 3rem 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(176, 137, 104, 0.1);
+}
+
+/* Subtle amber-gold glow spot */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 350px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(176, 137, 104, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Top Signature Header */
+.footer-credits-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  opacity: 0; /* Animated by GSAP */
+}
+
+.footer-credits-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted-text-color);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.footer-logo {
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.footer-logo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--light-purple); /* Camel dot */
+  display: inline-block;
+}
+
+/* 4-Column Grid Layout */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3.5rem;
+  margin-bottom: 5rem;
+  border-bottom: 1px solid rgba(176, 137, 104, 0.1);
+  padding-bottom: 5rem;
+}
+
+/* Brand Bio Column */
+.footer-brand {
+  max-width: 380px;
+  opacity: 0; /* Animated by GSAP */
+}
+
+.footer-brand p {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--body-text-color);
+  margin: 0;
+}
+
+/* Modern Circle Social Icons */
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.footer-social {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(238, 230, 214, 0.4);
+  border: 1px solid rgba(176, 137, 104, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--heading-color);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.footer-social:hover {
+  transform: translateY(-4px);
+  background-color: var(--light-purple); /* Camel background on hover */
+  border-color: var(--light-purple);
+  color: #ffffff; /* White icon on hover */
+  box-shadow: 0 10px 20px rgba(176, 137, 104, 0.22);
+}
+
+/* Link Columns */
+.footer-col {
+  opacity: 0; /* Animated by GSAP */
+}
+
+.footer-col h4 {
+  font-family: var(--font-body), sans-serif;
+  color: var(--heading-color);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 1.5rem 0;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.85rem;
+}
+
+.footer-col ul li a {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted-text-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-col ul li a:hover {
+  color: var(--light-purple); /* Highlight color on hover */
+  transform: translateX(4px);
+}
+
+/* Contact Column specifics */
+.footer-col ul li.contact-city {
+  margin-top: 1.5rem;
+  color: var(--muted-text-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  opacity: 0; /* Animated by GSAP */
+}
+
+.footer-bottom p {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted-text-color);
+  margin: 0;
+}
+
+/* Responsive Grid adaptation */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+  
+  .footer-brand {
+    grid-column: span 2;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  
+  .footer-brand {
+    grid-column: span 1;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .footer-logo {
+    font-size: 1.4rem;
+  }
+  
+  .footer-credits-header {
+    margin-bottom: 3.5rem;
+  }
+}
