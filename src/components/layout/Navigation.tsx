@@ -1,14 +1,17 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ArrowRight } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'ABOUT', href: '#about' },
+  { label: 'SERVICES', href: '#services' },
+  { label: 'WORK', href: '#work' },
+  { label: 'PROCESS', href: '#about' },
+  { label: 'TESTIMONIALS', href: '#testimonials' },
+  { label: 'CONTACT', href: '#contact' },
 ]
 
 export default function Navigation({ startAnimation = true }: { startAnimation?: boolean }) {
@@ -111,7 +114,9 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
           >
-            <span className="nav-logo-dot" />
+            <span className="nav-logo-square-icon">
+              <span className="square-dot" />
+            </span>
             INFLUENCE LAB
           </a>
 
@@ -149,7 +154,7 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
                   ?.scrollIntoView({ behavior: 'smooth' })
               }}
             >
-              Contact Us
+              LET'S TALK <ArrowRight className="cta-arrow-icon" />
             </a>
           </div>
         </div>
