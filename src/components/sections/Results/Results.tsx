@@ -7,48 +7,49 @@ gsap.registerPlugin(ScrollTrigger);
 
 const results = [
   {
-    number: 250,
+    number: 249,
     prefix: "+",
     suffix: "%",
     label: "Engagement Increase",
     context: "Brand Campaign",
     circular: true,
-    percentage: 82,
+    percentage: 75,
     color: "#B08968", // Camel
-    glowColor: "rgba(176, 137, 104, 0.15)",
+    glowColor: "rgba(176, 137, 104, 0.12)",
   },
   {
-    number: 10,
+    number: 9,
     prefix: "",
     suffix: "M+",
     label: "Views Generated",
     context: "Product Launch",
     circular: false,
-    color: "#7A5C3E", // Espresso
-    glowColor: "rgba(122, 92, 62, 0.15)",
+    highlighted: true,
+    color: "#B08968", // Camel
+    glowColor: "rgba(176, 137, 104, 0.18)",
     visual: "bars",
   },
   {
-    number: 100,
+    number: 99,
     prefix: "",
     suffix: "+",
     label: "Projects Delivered",
     context: "Event Coverage",
     circular: false,
-    color: "#D6C6A7", // Champagne
-    glowColor: "rgba(214, 198, 167, 0.15)",
+    color: "#B08968", // Camel
+    glowColor: "rgba(176, 137, 104, 0.12)",
     visual: "wave",
   },
   {
-    number: 150,
+    number: 149,
     prefix: "+",
     suffix: "%",
     label: "Growth Rate",
     context: "Social Campaign",
     circular: true,
-    percentage: 69,
+    percentage: 65,
     color: "#B08968", // Camel
-    glowColor: "rgba(176, 137, 104, 0.15)",
+    glowColor: "rgba(176, 137, 104, 0.12)",
   },
 ];
 
@@ -172,12 +173,13 @@ export default function Results() {
     const ctx = gsap.context(() => {
       // Header reveal
       gsap.fromTo(
-        ".results-header h2",
+        [".results-eyebrow", ".results-header h2", ".results-divider"],
         { opacity: 0, y: 30 },
         {
           opacity: 1,
           y: 0,
           duration: 0.8,
+          stagger: 0.12,
           ease: "power2.out",
           scrollTrigger: {
             trigger: ".results-header",
@@ -216,16 +218,50 @@ export default function Results() {
       id="results"
       ref={sectionRef}
     >
+      {/* Background decoration rings on left, grid on right */}
+      <div className="results-decorations">
+        <div className="results-deco-left">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <circle cx="20" cy="50" r="30" stroke="var(--primary-purple)" strokeWidth="0.5" fill="none" opacity="0.12" />
+            <circle cx="20" cy="50" r="42" stroke="var(--primary-purple)" strokeWidth="0.5" fill="none" opacity="0.08" />
+            <circle cx="20" cy="50" r="54" stroke="var(--primary-purple)" strokeWidth="0.5" strokeDasharray="3,3" fill="none" opacity="0.06" />
+          </svg>
+        </div>
+        <div className="results-deco-right">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <defs>
+              <pattern id="results-dot-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.75" fill="var(--primary-purple)" opacity="0.12" />
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#results-dot-grid)" />
+          </svg>
+        </div>
+      </div>
+
       <div className="results-container">
         <div className="results-header">
-          <h2>Results That Matter.</h2>
+          <span className="results-eyebrow">
+            <span className="eyebrow-line" />
+            OUR IMPACT
+            <span className="eyebrow-line" />
+          </span>
+          <h2>
+            Results <span className="headline-accent">That Matter.</span>
+          </h2>
+          {/* Section visual divider line with diamond */}
+          <div className="results-divider">
+            <span className="divider-line" />
+            <span className="divider-dot" />
+            <span className="divider-line" />
+          </div>
         </div>
 
         <div className="results-grid">
           {results.map((r) => (
             <div
               key={r.label}
-              className="result-card"
+              className={`result-card ${r.highlighted ? "highlighted" : ""}`}
               style={
                 {
                   "--card-accent": r.color,
@@ -233,6 +269,8 @@ export default function Results() {
                 } as React.CSSProperties
               }
             >
+              {r.highlighted && <span className="highlight-tag" />}
+
               {r.circular ? (
                 <div className="circular-progress-container">
                   <CircularProgress
@@ -255,14 +293,14 @@ export default function Results() {
                     <div
                       className="growth-bars-visual"
                       style={
-                        { "--accent-rgb": "122, 92, 62" } as React.CSSProperties
+                        { "--accent-rgb": "176, 137, 104" } as React.CSSProperties
                       }
                     >
                       <div
                         className="growth-bar"
                         style={
                           {
-                            "--bar-height": "40%",
+                            "--bar-height": "35%",
                             "--bar-delay": "0.1s",
                           } as React.CSSProperties
                         }
@@ -271,7 +309,7 @@ export default function Results() {
                         className="growth-bar"
                         style={
                           {
-                            "--bar-height": "65%",
+                            "--bar-height": "55%",
                             "--bar-delay": "0.2s",
                           } as React.CSSProperties
                         }
@@ -280,7 +318,7 @@ export default function Results() {
                         className="growth-bar"
                         style={
                           {
-                            "--bar-height": "50%",
+                            "--bar-height": "75%",
                             "--bar-delay": "0.3s",
                           } as React.CSSProperties
                         }
@@ -289,17 +327,8 @@ export default function Results() {
                         className="growth-bar"
                         style={
                           {
-                            "--bar-height": "85%",
-                            "--bar-delay": "0.4s",
-                          } as React.CSSProperties
-                        }
-                      />
-                      <div
-                        className="growth-bar"
-                        style={
-                          {
                             "--bar-height": "100%",
-                            "--bar-delay": "0.5s",
+                            "--bar-delay": "0.4s",
                           } as React.CSSProperties
                         }
                       />
@@ -336,6 +365,10 @@ export default function Results() {
                   </div>
                 </>
               )}
+
+              {/* Short horizontal divider line above label */}
+              <div className="result-card-divider" />
+
               <div className="result-label">{r.label}</div>
               <div className="result-context">{r.context}</div>
             </div>

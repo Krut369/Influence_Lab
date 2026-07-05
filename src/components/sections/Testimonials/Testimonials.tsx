@@ -11,42 +11,42 @@ const clientTestimonials = [
     company: "Vanguard Media",
     stars: 5,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&fit=crop&q=80",
-    text: "I knew I was going to get great service, but this went above and beyond my expectations."
+    text: "I believe I was going to get a great service, but they went above and beyond my expectations."
   },
   {
-    name: "Asa Walter",
-    company: "TechFlow Inc.",
+    name: "Ava Walter",
+    company: "TaskFlow Inc.",
     stars: 5,
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&fit=crop&q=80",
-    text: "This is the best thing that happened to my small business. They re-branded, re-organized and re-vamped my company in no time."
+    text: "This is the best place I've been around for my small business. They're beyond the expectations of a normal company in no time."
   },
   {
     name: "Zahid Miles",
-    company: "Apex Innovations",
+    company: "Alpha Innovations",
     stars: 5,
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&fit=crop&q=80",
-    text: "They are great. They did exactly what I needed. The friendly chaps are a real problem solvers. Loved working with them."
+    text: "They are great. They did exactly what I needed. The final result was exceptional in every aspect. Loved working with them."
   },
   {
-    name: "Casper Leigh",
-    company: "Pinnacle Creative",
+    name: "Casper Lurigh",
+    company: "Pinnacle Creations",
     stars: 5,
     avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&fit=crop&q=80",
-    text: "Awesome services. I am really happy to be here because of their services. I will continue to use their services in the future."
+    text: "Awesome service. I am really happy to be here because of their services. I will purchase more in the future."
   },
   {
     name: "Cian R",
-    company: "Sovereign Studio",
+    company: "SevenSight Studio",
     stars: 5,
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&fit=crop&q=80",
-    text: "By far the best team I've worked with. Their efficiency and attention to detail is outstanding."
+    text: "By far the best team I've worked with. The matter is everything related to detail is outstanding."
   }
 ];
 
 export default function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const [activeIndex, setActiveIndex] = useState<number>(2); // Highlighted active card index
+  const [activeIndex, setActiveIndex] = useState<number>(2); // Zahid Miles is active by default
   const isHovered = useRef(false);
 
   const updateCarousel = () => {
@@ -61,22 +61,20 @@ export default function Testimonials() {
       while (offset > N / 2) offset -= N;
       while (offset < -N / 2) offset += N;
 
-      const cardWidth = 295; // width (270px) + gap (25px)
+      const cardWidth = 320; // card width + gap spacing
       const x = offset * cardWidth;
-      const scale = offset === 0 ? 1.0 : 0.9;
-      const opacity = Math.abs(offset) <= 2 ? (offset === 0 ? 1 : 0.75) : 0.25;
+      const scale = offset === 0 ? 1.06 : 0.94;
+      const opacity = Math.abs(offset) <= 2 ? (offset === 0 ? 1 : 0.65) : 0;
       const zIndex = offset === 0 ? 10 : 5;
 
       gsap.to(card, {
         x: x,
-        z: offset === 0 ? 0 : -80, // slightly back for 3D depth
         scale: scale,
-        rotationY: offset * -15, // slight angle curved side-by-side design
         opacity: opacity,
         pointerEvents: offset === 0 ? "auto" : "none",
         zIndex: zIndex,
         duration: 0.7,
-        ease: "power2.out",
+        ease: "power3.out",
         overwrite: "auto"
       });
     });
@@ -86,7 +84,6 @@ export default function Testimonials() {
     setActiveIndex(i);
   };
 
-  // Trigger positions update when activeIndex changes
   useEffect(() => {
     updateCarousel();
   }, [activeIndex]);
@@ -94,22 +91,23 @@ export default function Testimonials() {
   useEffect(() => {
     // Reveal container entrance animation
     gsap.fromTo(
-      ".testimonials-main-card",
-      { opacity: 0, y: 40 },
+      ".testimonials-header-block, .testimonials-cards-slider",
+      { opacity: 0, y: 35 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.8,
-        ease: "power2.out",
+        duration: 1.0,
+        stagger: 0.15,
+        ease: "power3.out",
         scrollTrigger: {
-          trigger: ".testimonials-main-card",
-          start: "top 85%",
+          trigger: ".testimonials-cards-slider",
+          start: "top 80%",
           once: true
         }
       }
     );
 
-    // Initial positions setup
+    // Initial positioning setup
     updateCarousel();
 
     // Auto play interval
@@ -117,7 +115,7 @@ export default function Testimonials() {
       if (!isHovered.current) {
         setActiveIndex((prev) => (prev + 1) % clientTestimonials.length);
       }
-    }, 4500);
+    }, 5000);
 
     const track = document.querySelector(".testimonials-cards-slider");
     const onMouseEnter = () => { isHovered.current = true; };
@@ -135,15 +133,36 @@ export default function Testimonials() {
 
   return (
     <section className="testimonials-section" id="testimonials" ref={sectionRef}>
+      
+      {/* Background Concentric Circles on the left */}
+      <div className="testimonials-bg-circles">
+        <div className="testimonials-circle circle-1" />
+        <div className="testimonials-circle circle-2" />
+        <div className="testimonials-circle circle-3" />
+        <div className="testimonials-circle circle-4" />
+      </div>
+
+      {/* Dot matrix decorative asset on the right */}
+      <div className="testimonials-dot-matrix" />
+
+      {/* Giant quotation mark in header */}
+      <div className="testimonials-giant-quote-header">“</div>
+
       <div className="testimonials-container">
-        {/* White container block */}
-        <div className="testimonials-main-card">
-          <div className="testimonials-giant-quote">“</div>
-          <h2>What our Clients say!</h2>
-          <div className="testimonials-underline" />
+        
+        {/* Header Block directly on background */}
+        <div className="testimonials-header-block">
+          <div className="testimonials-header-eyebrow-wrap">
+            <span className="eyebrow-line" />
+            <h3 className="testimonials-header-eyebrow">CLIENT TESTIMONIALS</h3>
+            <span className="eyebrow-line" />
+          </div>
+          <h2 className="testimonials-main-heading">
+            What our <span className="title-accent-wrapper">Clients<span className="accent-underline"></span></span> say!
+          </h2>
         </div>
 
-        {/* Testimonial Cards Overlay Track */}
+        {/* Testimonial Cards Slider */}
         <div className="testimonials-cards-slider">
           {clientTestimonials.map((t, idx) => {
             const isActive = idx === activeIndex;
@@ -154,18 +173,21 @@ export default function Testimonials() {
                 className={`testimonial-card ${isActive ? "is-active" : ""}`}
                 onClick={() => centerCard(idx)}
               >
+                {/* Star rating */}
                 <div className="testimonial-card-rating">
                   {Array.from({ length: t.stars }).map((_, i) => (
                     <span key={i} className="star-icon">★</span>
                   ))}
                 </div>
                 
+                {/* Quote wrap with inline marks */}
                 <div className="testimonial-card-quote-wrap">
                   <span className="testimonial-card-quote-mark open">“</span>
                   <p className="testimonial-card-text">{t.text}</p>
                   <span className="testimonial-card-quote-mark close">”</span>
                 </div>
 
+                {/* Author block */}
                 <div className="testimonial-card-author">
                   <img
                     className="testimonial-card-avatar"
@@ -183,22 +205,33 @@ export default function Testimonials() {
           })}
         </div>
 
-        {/* Centered CTA line */}
-        <div className="testimonials-footer-cta reveal" style={{ textAlign: 'center', marginTop: '6rem' }}>
+        {/* Carousel Pagination Dots */}
+        <div className="testimonials-dots-nav">
+          {clientTestimonials.map((_, idx) => (
+            <button
+              key={idx}
+              className={`testimonials-dot ${idx === activeIndex ? "is-active" : ""}`}
+              onClick={() => centerCard(idx)}
+              aria-label={`Go to testimonial ${idx + 1}`}
+            />
+          ))}
+        </div>
+
+        {/* Join our clients CTA */}
+        <div className="testimonials-footer-cta reveal">
           <a
             href="#contact"
             className="btn btn-outline hero-cta-magnetic"
             onClick={(e) => {
-              e.preventDefault()
-              document
-                .querySelector('#contact')
-                ?.scrollIntoView({ behavior: 'smooth' })
+              e.preventDefault();
+              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
             }}
           >
             <span className="btn-text">Join our clients</span>
             <span className="btn-arrow">→</span>
           </a>
         </div>
+
       </div>
     </section>
   );

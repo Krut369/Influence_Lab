@@ -126,46 +126,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 const milestones = [
   { 
-    year: "2010", 
-    title: "Founded", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#7A5C3E" 
-  },
-  { 
-    year: "2026", 
-    title: "Expansion", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#B08968" 
-  },
-  { 
-    year: "2019", 
-    title: "Milestone Year", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#D6C6A7" 
-  },
-  { 
-    year: "2027", 
-    title: "Strategic Shift", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#5E4730" 
-  },
-  { 
-    year: "2021", 
-    title: "Global Scale", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#9E866D" 
-  },
-  { 
-    year: "2031", 
-    title: "Future Vision", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#C5B392" 
+    year: "", 
+    title: "OUR VISION", 
+    desc: "We began with a vision to tell stories that inspire and create lasting impact.", 
+    color: "#7A5C3E",
+    icon: "lightbulb"
   },
   { 
     year: "2024", 
-    title: "Modern Era", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#8C6D53" 
+    title: "MODERN ERA", 
+    desc: "Launched new ideas, new capabilities, and a new standard of impact.", 
+    color: "#8C6D53",
+    icon: "chart"
+  },
+  { 
+    year: "2010", 
+    title: "FOUNDED", 
+    desc: "Launched our creative journey with a passion for visual storytelling.", 
+    color: "#B08968",
+    icon: "flag"
+  },
+  { 
+    year: "2026", 
+    title: "EXPANSION", 
+    desc: "Expanding our reach and elevating brands on a global scale.", 
+    color: "#D6C6A7",
+    icon: "rocket"
   }
 ];
 

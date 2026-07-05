@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RESULTS THAT MATTER SECTION (MODERN STATS DESIGN)
+   RESULTS THAT MATTER SECTION (MODERN STATS DESIGN - Redesigned)
    ========================================================================== */
 
 .results-section {
@@ -9,17 +9,69 @@
   overflow: hidden;
 }
 
+/* Background decorations absolute alignment */
+.results-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.results-deco-left {
+  position: absolute;
+  left: -20px;
+  top: 15%;
+  width: 250px;
+  height: 250px;
+  opacity: 0.45;
+}
+
+.results-deco-right {
+  position: absolute;
+  right: 20px;
+  bottom: 10%;
+  width: 140px;
+  height: 180px;
+  opacity: 0.45;
+}
+
 .results-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
+  position: relative;
+  z-index: 1;
 }
 
-/* Header */
+/* Header styling */
 .results-header {
   text-align: center;
   max-width: 600px;
   margin: 0 auto 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.results-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--light-purple);
+  margin-bottom: 0.5rem;
+}
+
+.results-eyebrow .eyebrow-line {
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--light-purple);
+  opacity: 0.35;
 }
 
 .results-header h2 {
@@ -29,6 +81,39 @@
   color: var(--heading-color);
   line-height: 1.15;
   margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Serif italic text highlight */
+.results-header h2 .headline-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--light-purple);
+}
+
+.results-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 140px;
+  margin: 1.5rem auto 0;
+}
+
+.results-divider .divider-line {
+  height: 1px;
+  flex-grow: 1;
+  background-color: var(--light-purple);
+  opacity: 0.2;
+}
+
+.results-divider .divider-dot {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background-color: var(--light-purple);
+  opacity: 0.85;
 }
 
 /* Modern 4-Column Grid */
@@ -42,10 +127,10 @@
 /* Premium Card Design matching timeline white cards */
 .result-card {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(176, 137, 104, 0.12);
   border-radius: 28px;
   padding: 3.5rem 2rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.015);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.008);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -53,17 +138,22 @@
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   position: relative;
-  overflow: hidden;
+}
+
+/* Highlighted state styling (Card 2) */
+.result-card.highlighted {
+  border-color: rgba(176, 137, 104, 0.42);
+  box-shadow: 0 12px 32px rgba(176, 137, 104, 0.04);
 }
 
 .result-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 16px 40px rgba(122, 92, 62, 0.05);
+  box-shadow: 0 16px 40px rgba(176, 137, 104, 0.08);
   border-color: var(--card-accent, var(--light-purple));
 }
 
-/* Accent top highlight glow bar on hover */
-.result-card::before {
+/* Accent top highlight glow bar on hover (only for non-highlighted cards) */
+.result-card:not(.highlighted)::before {
   content: "";
   position: absolute;
   top: 0;
@@ -76,8 +166,20 @@
   transition: transform 0.4s ease;
 }
 
-.result-card:hover::before {
+.result-card:not(.highlighted):hover::before {
   transform: scaleX(1);
+}
+
+/* Gold/camel top tab capsule overlapping the border for highlighted card */
+.highlight-tag {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 6px;
+  background-color: var(--card-accent, var(--light-purple));
+  border-radius: var(--radius-full);
 }
 
 /* Circular Progress Container */
@@ -85,7 +187,7 @@
   position: relative;
   width: 140px;
   height: 140px;
-  margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,10 +216,19 @@
   font-weight: 800;
   color: var(--heading-color);
   line-height: 1;
-  margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Short horizontal divider line above label */
+.result-card-divider {
+  width: 32px;
+  height: 1px;
+  background-color: var(--card-accent, var(--light-purple));
+  opacity: 0.22;
+  margin: 1.5rem 0 1.25rem 0;
 }
 
 /* Label & Context */
@@ -125,15 +236,15 @@
   font-family: var(--font-body), sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #1e293b; /* Dark slate */
-  margin-top: auto; /* Push metadata to bottom of flex flow */
+  color: #1e293b;
+  margin-top: auto;
   margin-bottom: 0.5rem;
 }
 
 .result-context {
   font-family: var(--font-body), sans-serif;
   font-size: 0.85rem;
-  color: #64748b; /* Muted slate */
+  color: #64748b;
   font-weight: 500;
 }
 
@@ -148,7 +259,7 @@
   justify-content: center;
   gap: 6px;
   height: 60px;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   width: 100%;
 }
 
@@ -170,7 +281,7 @@
 .wave-graph-visual {
   width: 100%;
   height: 60px;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;

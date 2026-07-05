@@ -1,32 +1,84 @@
 /* ==========================================================================
-   FOOTER (PREMIUM WARM IVORY DESIGN WITH REVEAL)
+   FOOTER (PREMIUM WARM IVORY DESIGN WITH REVEAL - Redesigned)
    ========================================================================== */
 
 .footer {
   position: relative;
-  background-color: var(--bg-middle); /* Reverted to warm ivory/cream */
-  color: var(--body-text-color); /* Dark slate body text */
-  padding: 7rem 0 3rem 0;
+  background-color: var(--bg-middle);
+  color: var(--body-text-color);
+  padding: 6rem 0 3rem 0;
   overflow: hidden;
   border-top: 1px solid rgba(176, 137, 104, 0.1);
 }
 
-/* Subtle amber-gold glow spot */
-.footer::before {
-  content: "";
+/* Faint background glow lights */
+.footer-bg-lights {
   position: absolute;
-  top: -150px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 500px;
-  height: 350px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(176, 137, 104, 0.05) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
+  inset: 0;
   z-index: 0;
+  pointer-events: none;
+}
+
+.footer-aurora {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 15% 25%,
+    rgba(176, 137, 104, 0.05) 0%,
+    transparent 50%
+  );
+}
+
+.footer-aurora-2 {
+  background: radial-gradient(
+    circle at 85% 75%,
+    rgba(214, 198, 167, 0.06) 0%,
+    transparent 50%
+  );
+}
+
+/* Floating background HUD shapes matching 'The Future' section */
+.footer-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.footer-shape {
+  position: absolute;
+  opacity: 0.15;
+  transition: transform 0.1s ease-out;
+  color: var(--light-purple);
+}
+
+.footer-shape-1 {
+  width: 160px;
+  height: 160px;
+  top: 12%;
+  left: 3%;
+}
+
+.footer-shape-2 {
+  width: 130px;
+  height: 130px;
+  bottom: 12%;
+  right: 3%;
+}
+
+.footer-shape-3 {
+  width: 110px;
+  height: 110px;
+  top: 10%;
+  right: 5%;
+}
+
+.footer-shape-4 {
+  width: 130px;
+  height: 130px;
+  bottom: 15%;
+  left: 4%;
 }
 
 .footer .container {
@@ -34,14 +86,14 @@
   margin: 0 auto;
   padding: 0 2rem;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
-/* Giant Cinematic Text */
+/* Giant Cinematic Text Block */
 .footer-cinematic-header {
   text-align: center;
-  margin-top: 2rem;
-  margin-bottom: 7rem;
+  margin-top: 1.5rem;
+  margin-bottom: 5.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,89 +102,124 @@
 
 .footer-cinematic-line {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-size: clamp(3.2rem, 8.2vw, 7.8rem);
   font-weight: 800;
   line-height: 1.05;
   color: var(--heading-color);
   letter-spacing: -0.02em;
   margin: 0;
   text-align: center;
-  opacity: 0; /* Animated by GSAP */
-}
-
-/* Top Signature Header */
-.footer-credits-header {
-  text-align: center;
-  margin-bottom: 5rem;
-  opacity: 0; /* Animated by GSAP */
-}
-
-.footer-credits-label {
-  font-family: var(--font-body), sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--muted-text-color);
-  display: block;
-  margin-bottom: 0.75rem;
 }
 
-.footer-logo {
-  font-family: var(--font-body), sans-serif;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--heading-color);
+.footer-cinematic-line.headline-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--light-purple);
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+
+/* Visual divider line with diamond dot */
+.footer-header-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  letter-spacing: 0.1em;
+  gap: 12px;
+  width: 180px;
+  margin: 1.75rem auto 1.5rem;
 }
 
-.footer-logo-dot {
+.footer-header-divider .divider-line {
+  height: 1px;
+  flex-grow: 1;
+  background-color: var(--light-purple);
+  opacity: 0.25;
+}
+
+.footer-header-divider .divider-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background-color: var(--light-purple); /* Camel dot */
-  display: inline-block;
+  transform: rotate(45deg);
+  background-color: var(--light-purple);
+  opacity: 0.85;
 }
 
-/* 4-Column Grid Layout */
+/* Header description */
+.footer-header-sub {
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 450;
+  color: var(--body-text-color);
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* Sub signature credits */
+.footer-credits-brand-wrap {
+  text-align: center;
+}
+
+.credits-brand-eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  color: var(--muted-text-color);
+  display: block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.credits-brand-name {
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--heading-color);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* 4-Column Footer Grid Layout */
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 3.5rem;
-  margin-bottom: 5rem;
+  margin-bottom: 4.5rem;
   border-bottom: 1px solid rgba(176, 137, 104, 0.1);
-  padding-bottom: 5rem;
+  padding-bottom: 4.5rem;
 }
 
-/* Brand Bio Column */
+/* Brand column */
 .footer-brand {
   max-width: 380px;
-  opacity: 0; /* Animated by GSAP */
 }
 
-.footer-brand p {
+.footer-brand-text {
   font-family: var(--font-body), sans-serif;
   font-size: 0.9rem;
-  line-height: 1.75;
+  line-height: 1.7;
   color: var(--body-text-color);
   margin: 0;
 }
 
-/* Modern Circle Social Icons */
+/* Circular social icons wrapper */
 .footer-socials {
   display: flex;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.75rem;
 }
 
 .footer-social {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background-color: rgba(238, 230, 214, 0.4);
+  background-color: rgba(238, 230, 214, 0.35);
   border: 1px solid rgba(176, 137, 104, 0.08);
   display: flex;
   align-items: center;
@@ -143,18 +230,14 @@
 }
 
 .footer-social:hover {
-  transform: translateY(-4px);
-  background-color: var(--light-purple); /* Camel background on hover */
+  transform: translateY(-3px);
+  background-color: var(--light-purple);
   border-color: var(--light-purple);
-  color: #ffffff; /* White icon on hover */
-  box-shadow: 0 10px 20px rgba(176, 137, 104, 0.22);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(176, 137, 104, 0.2);
 }
 
-/* Link Columns */
-.footer-col {
-  opacity: 0; /* Animated by GSAP */
-}
-
+/* Standard columns formatting */
 .footer-col h4 {
   font-family: var(--font-body), sans-serif;
   color: var(--heading-color);
@@ -169,10 +252,9 @@
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.footer-col ul li {
-  margin-bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }
 
 .footer-col ul li a {
@@ -185,27 +267,38 @@
 }
 
 .footer-col ul li a:hover {
-  color: var(--light-purple); /* Highlight color on hover */
+  color: var(--light-purple);
   transform: translateX(4px);
 }
 
-/* Contact Column specifics */
-.footer-col ul li.contact-city {
-  margin-top: 1.5rem;
-  color: var(--muted-text-color);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+/* Contact Column list alignment with icons */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Footer Bottom Bar */
+.contact-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--light-purple);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.contact-city {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted-text-color);
+}
+
+/* Footer Bottom credits bar */
 .footer-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
-  opacity: 0; /* Animated by GSAP */
 }
 
 .footer-bottom p {
@@ -215,7 +308,20 @@
   margin: 0;
 }
 
-/* Responsive Grid adaptation */
+.crafted-credits {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-heart-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--light-purple);
+  fill: var(--light-purple);
+}
+
+/* Responsive configurations */
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -232,8 +338,8 @@
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-    margin-bottom: 3.5rem;
-    padding-bottom: 3.5rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
   }
   
   .footer-brand {
@@ -246,11 +352,7 @@
     align-items: center;
   }
   
-  .footer-logo {
-    font-size: 1.4rem;
-  }
-  
-  .footer-credits-header {
-    margin-bottom: 3.5rem;
+  .footer-cinematic-header {
+    margin-bottom: 4rem;
   }
 }

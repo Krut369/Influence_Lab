@@ -169,9 +169,8 @@ export default function TheFuture() {
         </h2>
 
         <p className="future-sub">
-          We're building the next generation of visual storytelling — where
-          technology meets artistry, and every frame tells a story worth
-          remembering.
+          We're building the next generation of visual storytelling – where
+          technology meets artistry, and every frame they stay worth remembering.
         </p>
 
         <p className="future-narrative">
@@ -179,6 +178,13 @@ export default function TheFuture() {
           Lab is at the frontier of creative innovation. The brands that will
           define the next decade are the ones investing in visual influence today.
         </p>
+
+        {/* Central visual divider line with diamond dot */}
+        <div className="future-divider">
+          <span className="future-divider-line" />
+          <span className="future-divider-dot" />
+          <span className="future-divider-line" />
+        </div>
 
         {/* 3-Column Innovation Pillars */}
         <div className="future-pillars-grid">
@@ -199,20 +205,28 @@ export default function TheFuture() {
           <div className="future-pillar">
             <div className="future-pillar-icon-wrap">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m0-12.728.707.707m11.314 11.314-.707-.707" />
-                <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+                <circle cx="12" cy="12" r="3.5" />
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+                <circle cx="12" cy="2" r="1" fill="currentColor" />
+                <circle cx="12" cy="22" r="1" fill="currentColor" />
+                <circle cx="2" cy="12" r="1" fill="currentColor" />
+                <circle cx="22" cy="12" r="1" fill="currentColor" />
               </svg>
             </div>
             <h5>Cognitive Post-Production</h5>
-            <p>AI-assisted color correction, voice mastering, and auto assemblies.</p>
+            <p>Al-assisted color correction, voice mastering, and auto-assemblies.</p>
           </div>
 
           {/* Pillar 3: Real-Time Sets */}
           <div className="future-pillar">
             <div className="future-pillar-icon-wrap">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="3" />
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 6v6l3.5 2" />
+                <circle cx="12" cy="6" r="0.75" fill="currentColor" />
+                <circle cx="18" cy="12" r="0.75" fill="currentColor" />
+                <circle cx="12" cy="18" r="0.75" fill="currentColor" />
+                <circle cx="6" cy="12" r="0.75" fill="currentColor" />
               </svg>
             </div>
             <h5>Real-Time Workflows</h5>
