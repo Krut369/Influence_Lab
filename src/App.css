@@ -90,7 +90,7 @@
   align-items: center;
   text-decoration: none;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex: 1 0 0px;
   transition: color var(--duration-fast);
 }
 
@@ -197,8 +197,9 @@
 .nav-right {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-lg);
-  flex-shrink: 0;
+  flex: 1 0 0px;
 }
 
 .nav-cta-btn {
@@ -519,42 +520,269 @@
   justify-content: center;
   align-items: center;
   width: 100%;
+  position: relative;
+  min-height: 480px;
 }
 
-.hero-logo-container {
+/* ---- Camera Zoom Widget ---- */
+.camera-widget {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 3 / 2; /* Matches aspect ratio of camera.png */
+  border-radius: var(--radius-lg);
+  background: transparent;
+  overflow: hidden; /* Crucial for clipping the zoomed UI */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.5s var(--ease-cinematic);
+}
+
+.camera-widget:hover, .camera-widget.is-zoomed {
+  background: #000;
+}
+
+/* The Zooming Wrapper */
+.camera-zoom-wrapper {
+  position: absolute;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  transform-origin: 50.8% 15.15%; /* Origin centered on the monitor screen */
+  transform: translate(0, 0) scale(1);
+  transition: transform 0.9s cubic-bezier(0.25, 1, 0.2, 1);
+  will-change: transform;
+}
+
+.camera-widget:hover .camera-zoom-wrapper, .camera-widget.is-zoomed .camera-zoom-wrapper {
+  /* Scale by 4.16 to make the 24% wide viewfinder fill 100% width,
+     and shift coordinate center (50.8%, 15.15%) to viewport center (50%, 50%) */
+  transform: translate(-0.8%, 34.85%) scale(4.16);
+}
+
+/* The Camera Body Hardware (camera.png mockup) */
+.camera-hardware-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/camera.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 1;
+}
+
+/* The Viewfinder Screen (Positioned exactly over camera.png monitor screen) */
+.camera-viewfinder {
+  position: absolute;
+  left: 50.8%;
+  top: 15.15%;
+  width: 24%;
+  height: 18.5%;
+  transform: translate(-50%, -50%);
+  background: #000;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-cinematic);
+}
+
+.camera-widget:hover .camera-viewfinder, .camera-widget.is-zoomed .camera-viewfinder {
+  opacity: 1;
+}
+
+.camera-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.hero-logo-right {
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.2)) drop-shadow(0 0 25px rgba(176, 137, 104, 0.3));
-  animation: floatSlow 6s ease-in-out infinite;
-  transition: transform 0.4s var(--ease-cinematic);
+/* Camera States (Off, Booting) */
+.viewfinder-off {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 3;
 }
 
-.hero-logo-right:hover {
-  transform: scale(1.03) rotate(1deg);
+.viewfinder-booting {
+  position: absolute;
+  inset: 0;
+  background: #080808;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+/* Boot glitch noise overlay */
+.screen-static {
+  position: absolute;
+  inset: -20%;
+  background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  opacity: 0.18;
+  z-index: 4;
+  pointer-events: none;
+  animation: noiseMove 0.15s infinite steps(2);
 }
 
+@keyframes noiseMove {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-1%, -1%); }
+  20% { transform: translate(-2%, 1%); }
+  30% { transform: translate(1%, -2%); }
+  40% { transform: translate(-1%, 3%); }
+  50% { transform: translate(-2%, 1%); }
+  60% { transform: translate(1%, 2%); }
+  70% { transform: translate(3%, -1%); }
+  80% { transform: translate(-1%, 1%); }
+  90% { transform: translate(2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+.screen-scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.4) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Scaled down terminal text */
+.boot-terminal-text {
+  position: relative;
+  z-index: 6;
+  color: #00ff66;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 3px rgba(0, 255, 102, 0.5);
+  animation: terminalPulse 0.6s infinite alternate;
+}
+
+@keyframes terminalPulse {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* Digital HUD (Scaled down to fit small viewfinder, scales up with zoom) */
+.camera-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  font-family: monospace;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: opacity 0.4s ease;
+}
+
+.camera-widget:hover .camera-hud, .camera-widget.is-zoomed .camera-hud {
+  opacity: 0;
+}
+
+/* HUD Grid (Rule of Thirds) */
+.hud-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, transparent 33.33%, rgba(255,255,255,0.15) 33.33%, rgba(255,255,255,0.15) 33.5%, transparent 33.5%, transparent 66.66%, rgba(255,255,255,0.15) 66.66%, rgba(255,255,255,0.15) 66.8%, transparent 66.8%),
+    linear-gradient(to bottom, transparent 33.33%, rgba(255,255,255,0.15) 33.33%, rgba(255,255,255,0.15) 33.5%, transparent 33.5%, transparent 66.66%, rgba(255,255,255,0.15) 66.66%, rgba(255,255,255,0.15) 66.8%, transparent 66.8%);
+}
+
+/* HUD Crosshair */
+.hud-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+}
+.hud-crosshair::before, .hud-crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.5);
+}
+.hud-crosshair::before { top: 50%; left: 0; width: 100%; height: 1px; }
+.hud-crosshair::after { left: 50%; top: 0; height: 100%; width: 1px; }
+
+/* HUD Corners */
+.hud-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+.hud-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.hud-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.hud-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.hud-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+/* HUD Text Bars */
+.hud-top, .hud-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hud-top { top: 0; }
+.hud-bottom { bottom: 0; }
+
+.hud-rec {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ff3333;
+  font-weight: bold;
+}
+
+.hud-red-dot {
+  width: 6px;
+  height: 6px;
+  background: #ff3333;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.hud-red-dot.is-blinking {
+  animation: recBlink 1s infinite alternate;
+}
+
+@keyframes recBlink {
+  0% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* Digital HUD (Oversized because it is visually scaled down by 0.35) */
 @media (max-width: 1023px) {
-  .hero-logo-right {
-    max-width: 200px;
-    margin-top: var(--space-xl);
+  .hero-right {
+    min-height: auto;
+    margin-top: var(--space-2xl);
+  }
+
+  .camera-widget {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .cam-btn, .cam-dial, .cam-record-btn {
+    display: none; /* Hide tactile buttons on very small screens */
   }
 }
 

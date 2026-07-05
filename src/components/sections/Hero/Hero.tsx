@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -48,6 +48,36 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
   const sectionRef = useRef<HTMLElement>(null)
   const ctaRef1 = useRef<HTMLAnchorElement>(null)
   const ctaRef2 = useRef<HTMLAnchorElement>(null)
+  const widgetRef = useRef<HTMLDivElement>(null)
+
+  const [timecode, setTimecode] = useState('00:00:35:09')
+  const [isZoomed, setIsZoomed] = useState(false)
+  const [isBooted, setIsBooted] = useState(false)
+  const [isBooting, setIsBooting] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  const triggerBoot = useCallback(() => {
+    if (isBooted || isBooting) return
+    setIsBooting(true)
+    setTimeout(() => {
+      setIsBooted(true)
+      setIsBooting(false)
+    }, 1200) // 1.2s boot sequence
+  }, [isBooted, isBooting])
+
+  // Play/pause video based on boot & zoom state
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    if (isBooted && isZoomed) {
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+      video.currentTime = 0 // Reset to the shutter frame when zoomed out
+      setTimecode('00:00:35:09') // Reset timecode to static value
+    }
+  }, [isBooted, isZoomed])
 
   const stat1 = useCountUp(100, '+')
   const stat2 = useCountUp(50, '+')
@@ -60,6 +90,34 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
     { ...stat3, label: 'Views Generated' },
     { ...stat4, label: 'Years Experience' },
   ]
+
+  // Viewfinder ticking timecode effect (24 FPS)
+  useEffect(() => {
+    if (!isBooted || !isZoomed) return // Only tick if booted and zoomed in
+
+    let [hours, minutes, seconds, frames] = timecode.split(':').map(Number)
+
+    const interval = setInterval(() => {
+      frames++
+      if (frames >= 24) {
+        frames = 0
+        seconds++
+        if (seconds >= 60) {
+          seconds = 0
+          minutes++
+          if (minutes >= 60) {
+            minutes = 0
+            hours++
+          }
+        }
+      }
+
+      const pad = (n: number) => String(n).padStart(2, '0')
+      setTimecode(`${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`)
+    }, 41.67)
+
+    return () => clearInterval(interval)
+  }, [isBooted, isZoomed])
 
   // Magnetic CTA effect
   useEffect(() => {
@@ -116,11 +174,11 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
       0.6
     )
 
-    // 2.5 Fade in logo on the right
+    // 2.5 Fade in Camera widget
     tl.fromTo(
-      '.hero-logo-container',
-      { opacity: 0, scale: 0.8 },
-      { opacity: 1, scale: 1, duration: 1.0, ease: 'power3.out' },
+      '.camera-widget',
+      { opacity: 0, scale: 0.9, y: 30 },
+      { opacity: 1, scale: 1, y: 0, duration: 1.2, ease: 'power3.out' },
       0.5
     )
 
@@ -266,8 +324,68 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
         </div>
 
         <div className="hero-right">
-          <div className="hero-logo-container" style={{ opacity: 0 }}>
-            <img src="/logo.png" className="hero-logo-right" alt="Influence Lab Logo" />
+          {/* Camera Zoom Widget */}
+          <div 
+            className={`camera-widget ${isZoomed ? 'is-zoomed' : ''}`} 
+            style={{ opacity: 0 }} 
+            ref={widgetRef}
+            onMouseEnter={() => {
+              triggerBoot()
+              setIsZoomed(true)
+            }}
+            onMouseLeave={() => setIsZoomed(false)}
+          >
+              {/* The wrapper that scales mathematically */}
+            <div className="camera-zoom-wrapper">
+              
+              {/* Camera Body Hardware (Using camera.png background image) */}
+              <div className="camera-hardware-bg" />
+
+              {/* The Viewfinder Screen */}
+              <div className="camera-viewfinder">
+                <video 
+                  ref={videoRef}
+                  className="camera-video" 
+                  src="/primary_purple_D_C_A_.mp4" 
+                  loop 
+                  muted 
+                  playsInline 
+                />
+                
+                {/* Digital Viewfinder HUD */}
+                <div className="camera-hud">
+                  <div className="hud-grid" />
+                  <div className="hud-crosshair" />
+                  
+                  <div className="hud-corner hud-tl" />
+                  <div className="hud-corner hud-tr" />
+                  <div className="hud-corner hud-bl" />
+                  <div className="hud-corner hud-br" />
+
+                  <div className="hud-top">
+                    <div className="hud-rec">
+                      <span className={`hud-red-dot ${isBooted ? 'is-blinking' : ''}`} /> REC
+                    </div>
+                    <div className="hud-tech">HD 1080p • 24fps</div>
+                  </div>
+                  
+                  <div className="hud-bottom">
+                    <div className="hud-tech">ISO 800 • f/1.4 • 1/48</div>
+                    <div style={{ fontWeight: 'bold', letterSpacing: '2px' }}>{timecode}</div>
+                  </div>
+                </div>
+
+                {/* Glitch / Static boot sequence overlay */}
+                {isBooting && (
+                  <div className="viewfinder-booting">
+                    <div className="screen-static" />
+                    <div className="screen-scanlines" />
+                    <div className="boot-terminal-text">SYSTEM BOOTING...</div>
+                  </div>
+                )}
+              </div>
+            </div>
+
           </div>
         </div>
 
