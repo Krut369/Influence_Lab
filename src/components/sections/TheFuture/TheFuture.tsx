@@ -182,41 +182,49 @@ export default function TheFuture() {
 
         {/* 3-Column Innovation Pillars */}
         <div className="future-pillars-grid">
-          {/* Pillar 1: Immersive VR/AR */}
+          {/* Pillar 1: Spatial Storytelling */}
           <div className="future-pillar">
             <div className="future-pillar-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                 <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
                 <line x1="12" y1="22.08" x2="12" y2="12" />
               </svg>
             </div>
             <h5>Spatial Storytelling</h5>
-            <p>Immersive AR/VR environments and mixed reality media systems.</p>
+            <p>Next-gen AR/VR environments, 3D spatial computing, and interactive brand experiences.</p>
           </div>
 
-          {/* Pillar 2: AI Post-Production */}
+          {/* Pillar 2: Cognitive Post-Production */}
           <div className="future-pillar">
             <div className="future-pillar-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m0-12.728.707.707m11.314 11.314-.707-.707" />
-                <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                <path d="M5 3v4" />
+                <path d="M19 17v4" />
+                <path d="M3 5h4" />
+                <path d="M17 19h4" />
               </svg>
             </div>
             <h5>Cognitive Post-Production</h5>
-            <p>AI-assisted color correction, voice mastering, and auto assemblies.</p>
+            <p>AI-driven color grading, neural audio mastering, and automated story assemblies.</p>
           </div>
 
-          {/* Pillar 3: Real-Time Sets */}
+          {/* Pillar 3: Virtual Production */}
           <div className="future-pillar">
             <div className="future-pillar-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="3" />
+                <path d="m14.31 8 5.74 9.94" />
+                <path d="M9.69 8h11.48" />
+                <path d="m7.38 12 5.74-9.94" />
+                <path d="M9.69 16 3.95 6.06" />
+                <path d="M14.31 16H2.83" />
+                <path d="m16.62 12-5.74 9.94" />
               </svg>
             </div>
-            <h5>Real-Time Workflows</h5>
-            <p>Real-time rendering, virtual production sets, and dynamic previews.</p>
+            <h5>Virtual Production</h5>
+            <p>Real-time LED volume rendering, instant pre-visualization, and dynamic pipelines.</p>
           </div>
         </div>
       </div>

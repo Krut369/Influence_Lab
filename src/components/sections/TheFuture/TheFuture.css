@@ -136,9 +136,9 @@
 .future-pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  gap: 1.75rem;
   margin-top: 3.5rem;
-  border-top: 1px solid rgba(176, 137, 104, 0.1);
+  border-top: 1px solid rgba(176, 137, 104, 0.12);
   padding-top: 3rem;
   text-align: center;
 }
@@ -147,6 +147,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 1.75rem 1.25rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(176, 137, 104, 0.08);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.future-pillar:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(176, 137, 104, 0.25);
+  box-shadow: 0 12px 30px rgba(176, 137, 104, 0.08);
 }
 
 /* Sleek Icon Wrap matching pipeline/timeline themes */
@@ -154,38 +166,41 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: 12px;
-  background-color: rgba(238, 230, 214, 0.4);
-  color: var(--heading-color);
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(238, 230, 214, 0.6) 0%, rgba(214, 198, 167, 0.3) 100%);
+  color: var(--light-purple);
   margin-bottom: 1.25rem;
-  border: 1px solid rgba(176, 137, 104, 0.08);
-  transition: all 0.3s ease;
+  border: 1px solid rgba(176, 137, 104, 0.15);
+  box-shadow: 0 4px 15px rgba(176, 137, 104, 0.06);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .future-pillar:hover .future-pillar-icon-wrap {
-  background-color: var(--light-purple);
+  background: var(--light-purple);
   color: #ffffff;
-  transform: scale(1.05);
+  border-color: var(--light-purple);
+  transform: scale(1.08) rotate(3deg);
+  box-shadow: 0 8px 20px rgba(176, 137, 104, 0.25);
 }
 
 .future-pillar h5 {
   font-family: var(--font-body), sans-serif;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--heading-color);
   margin: 0 0 0.5rem 0;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .future-pillar p {
   font-family: var(--font-body), sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--body-text-color);
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /* ==========================================================================

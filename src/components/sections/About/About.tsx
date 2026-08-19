@@ -63,7 +63,7 @@ function FeatureAnimation({ name }: { name: string }) {
       viewBox={animData.viewBox}
       className="feature-anim-svg"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ width: "100%", height: "100%", overflow: "visible" }}
+      style={{ width: "100%", height: "100%" }}
     >
       {animData.elements.map((el, index) => {
         const commonProps = {
@@ -125,47 +125,47 @@ function FeatureAnimation({ name }: { name: string }) {
 gsap.registerPlugin(ScrollTrigger);
 
 const milestones = [
-  { 
-    year: "2010", 
-    title: "Founded", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#7A5C3E" 
+  {
+    year: "2010",
+    title: "Founded",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    color: "#7A5C3E"
   },
-  { 
-    year: "2026", 
-    title: "Expansion", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#B08968" 
+  {
+    year: "2026",
+    title: "Expansion",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    color: "#B08968"
   },
-  { 
-    year: "2019", 
-    title: "Milestone Year", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#D6C6A7" 
+  {
+    year: "2019",
+    title: "Milestone Year",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    color: "#D6C6A7"
   },
-  { 
-    year: "2027", 
-    title: "Strategic Shift", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#5E4730" 
+  {
+    year: "2027",
+    title: "Strategic Shift",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    color: "#5E4730"
   },
-  { 
-    year: "2021", 
-    title: "Global Scale", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#9E866D" 
+  {
+    year: "2021",
+    title: "Global Scale",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    color: "#9E866D"
   },
-  { 
-    year: "2031", 
-    title: "Future Vision", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#C5B392" 
+  {
+    year: "2031",
+    title: "Future Vision",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    color: "#C5B392"
   },
-  { 
-    year: "2024", 
-    title: "Modern Era", 
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", 
-    color: "#8C6D53" 
+  {
+    year: "2024",
+    title: "Modern Era",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    color: "#8C6D53"
   }
 ];
 
@@ -270,7 +270,7 @@ export default function About() {
                 behind campaigns that move people.
               </p>
             </div>
-            
+
             {/* 3-Column Features Grid */}
             <div className="about-features">
               {features.map((f) => (
@@ -286,7 +286,7 @@ export default function About() {
         </div>
 
         {/* Infographic Timeline Component */}
-        <Timeline milestones={milestones} />
+        {/* <Timeline milestones={milestones} /> */}
       </div>
     </section>
   );

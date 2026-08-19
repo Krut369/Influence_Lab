@@ -49,18 +49,17 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
   const ctaRef1 = useRef<HTMLAnchorElement>(null)
   const ctaRef2 = useRef<HTMLAnchorElement>(null)
 
-  const stat1 = useCountUp(100, '+')
-  const stat2 = useCountUp(50, '+')
-  const stat3 = useCountUp(10, 'M+')
-  const stat4 = useCountUp(5, '+', 1.5)
+  const stat1 = useCountUp(15, '+')
+  const stat2 = useCountUp(10, '+')
+  const stat3 = useCountUp(5, '+')
+  // const stat4 = useCountUp(5, '+', 1.5)
 
   const stats = [
-    { ...stat1, label: 'Projects Delivered' },
+    { ...stat1, label: 'Projected Delivered' },
     { ...stat2, label: 'Happy Clients' },
-    { ...stat3, label: 'Views Generated' },
-    { ...stat4, label: 'Years Experience' },
+    // { ...stat3, label: 'Views Generated' },
+    { ...stat3, label: 'Years experience' },
   ]
-
   // Magnetic CTA effect
   useEffect(() => {
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0

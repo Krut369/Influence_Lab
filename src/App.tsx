@@ -159,7 +159,7 @@ export default function App() {
           <Testimonials />
 
           {/* Act VIII — Impact */}
-          <Results />
+          {/* <Results /> */}
 
           {/* Act XI — The Future */}
           <TheFuture />
