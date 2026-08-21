@@ -97,15 +97,15 @@ export default function VideoLaunchScreen({ onComplete, onStartExit }: VideoLaun
   }, []);
 
   return (
-    <div 
-      className="video-launch-container" 
+    <div
+      className="video-launch-container"
       ref={containerRef}
       style={{ clipPath: "circle(150% at 50% 50%)" }}
     >
       <video
         ref={videoRef}
         className="launch-video"
-        src="/add_this_in_the_video_last_and - Trim.mp4"
+        src="/in_this_video_when_exit_from_g_removed_final.mp4"
         playsInline
         onEnded={handleExit}
       />

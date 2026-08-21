@@ -50,7 +50,7 @@
 
 .footer-cinematic-line {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-size: clamp(2.2rem, 7.5vw, 6.5rem);
   font-weight: 800;
   line-height: 1.05;
   color: var(--heading-color);

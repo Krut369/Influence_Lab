@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import nodemailer from 'nodemailer'
+import path from 'path'
 
 function parseJsonBody(req: any): Promise<any> {
   return new Promise((resolve, reject) => {
@@ -22,6 +23,11 @@ function parseJsonBody(req: any): Promise<any> {
 }
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
   plugins: [
     react(),
     {
@@ -93,6 +99,7 @@ export default defineConfig({
     },
   ],
   server: {
+    host: true,
     allowedHosts: true,
     watch: {
       ignored: ['**/*.mp4', '**/*.webm'],

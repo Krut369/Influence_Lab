@@ -175,8 +175,9 @@ export default function FeaturedWork() {
 
     if (offset === 0) {
       return {
-        transform:
-          "translateX(-50%) translateY(0) translateZ(120px) scale(1.12)",
+        transform: isMobile
+          ? "translateX(-50%) translateY(0) translateZ(0) scale(1)"
+          : "translateX(-50%) translateY(0) translateZ(120px) scale(1.12)",
         opacity: 1,
         zIndex: 10,
         pointerEvents: "auto" as const,
@@ -184,18 +185,18 @@ export default function FeaturedWork() {
     } else if (offset === -1) {
       return {
         transform: isMobile
-          ? "translateX(-120%) translateY(5%) translateZ(-100px) scale(0.75) rotateY(20deg)"
+          ? "translateX(-115%) translateY(5%) translateZ(-80px) scale(0.68) rotateY(15deg)"
           : "translateX(-145%) translateY(5%) translateZ(-100px) scale(0.85) rotateY(25deg)",
-        opacity: 0.35,
+        opacity: isMobile ? 0.2 : 0.35,
         zIndex: 5,
         pointerEvents: "auto" as const,
       };
     } else if (offset === 1) {
       return {
         transform: isMobile
-          ? "translateX(20%) translateY(5%) translateZ(-100px) scale(0.75) rotateY(-20deg)"
+          ? "translateX(15%) translateY(5%) translateZ(-80px) scale(0.68) rotateY(-15deg)"
           : "translateX(45%) translateY(5%) translateZ(-100px) scale(0.85) rotateY(-25deg)",
-        opacity: 0.35,
+        opacity: isMobile ? 0.2 : 0.35,
         zIndex: 5,
         pointerEvents: "auto" as const,
       };
@@ -204,10 +205,10 @@ export default function FeaturedWork() {
         transform:
           offset < 0
             ? isMobile
-              ? "translateX(-160%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(30deg)"
+              ? "translateX(-160%) translateY(5%) translateZ(-200px) scale(0.5) rotateY(30deg)"
               : "translateX(-190%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(35deg)"
             : isMobile
-              ? "translateX(60%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(-30deg)"
+              ? "translateX(60%) translateY(5%) translateZ(-200px) scale(0.5) rotateY(-30deg)"
               : "translateX(90%) translateY(5%) translateZ(-200px) scale(0.6) rotateY(-35deg)",
         opacity: 0,
         zIndex: 1,

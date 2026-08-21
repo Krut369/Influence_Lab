@@ -66,8 +66,8 @@ function FeatureAnimation({ name }: { name: string }) {
       style={{ width: "100%", height: "100%" }}
     >
       {animData.elements.map((el, index) => {
+        const elementKey = el.id || index;
         const commonProps = {
-          key: el.id || index,
           id: el.id,
           stroke: "currentColor",
           strokeWidth: el.strokeWidth ? el.strokeWidth * 1.5 : 2.5,
@@ -80,10 +80,11 @@ function FeatureAnimation({ name }: { name: string }) {
 
         switch (el.type) {
           case "circle":
-            return <circle cx={el.cx} cy={el.cy} r={el.r} {...commonProps} />;
+            return <circle key={elementKey} cx={el.cx} cy={el.cy} r={el.r} {...commonProps} />;
           case "rect":
             return (
               <rect
+                key={elementKey}
                 x={el.x}
                 y={el.y}
                 width={el.width}
@@ -96,6 +97,7 @@ function FeatureAnimation({ name }: { name: string }) {
           case "path":
             return (
               <path
+                key={elementKey}
                 d={el.d}
                 strokeLinecap={el.strokeLinecap}
                 strokeLinejoin={el.strokeLinejoin}
@@ -105,6 +107,7 @@ function FeatureAnimation({ name }: { name: string }) {
           case "line":
             return (
               <line
+                key={elementKey}
                 x1={el.x1}
                 y1={el.y1}
                 x2={el.x2}
@@ -113,7 +116,7 @@ function FeatureAnimation({ name }: { name: string }) {
               />
             );
           case "polygon":
-            return <polygon points={el.points} {...commonProps} />;
+            return <polygon key={elementKey} points={el.points} {...commonProps} />;
           default:
             return null;
         }
@@ -225,6 +228,10 @@ export default function About() {
 
   return (
     <section className="section act-about" id="about" ref={sectionRef}>
+      <div className="about-bg">
+        <div className="about-gradient-1" />
+        <div className="about-gradient-2" />
+      </div>
       <div className="container">
         <div className="about-grid">
           {/* Left Column Video Player */}

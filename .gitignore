@@ -75,3 +75,4 @@ cypress/videos/
 # Playwright reports
 playwright-report/
 test-results/
+.originkit/

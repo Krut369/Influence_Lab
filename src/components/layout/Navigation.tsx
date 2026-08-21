@@ -16,6 +16,7 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
   const [hidden, setHidden] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const lastScrollY = useRef(0)
   const navRef = useRef<HTMLElement>(null)
   
@@ -43,7 +44,7 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
 
     setScrolled(currentY > 50)
 
-    if (currentY > 200) {
+    if (currentY > 200 && !mobileMenuOpen) {
       if (delta > 8) {
         setHidden(true) // scrolling down
       } else if (delta < -5) {
@@ -58,12 +59,35 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
     setScrollProgress(docHeight > 0 ? (currentY / docHeight) * 100 : 0)
 
     lastScrollY.current = currentY
-  }, [])
+  }, [mobileMenuOpen])
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [handleScroll])
+
+  // Close mobile menu on window resize if larger than 768px
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [mobileMenuOpen])
 
   // IntersectionObserver for active section tracking
   useEffect(() => {
@@ -91,15 +115,12 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
 
   return (
     <>
-      {/* Top mask to hide scrolling text above floating navbar capsule */}
-      <div className="nav-top-mask" />
-
       {/* Scroll progress bar */}
       <div className="nav-progress-bar" style={{ width: `${scrollProgress}%` }} />
 
       <nav
         ref={navRef}
-        className={`nav ${scrolled ? 'scrolled' : ''} ${hidden ? 'nav--hidden' : ''}`}
+        className={`nav ${scrolled ? 'scrolled' : ''} ${hidden ? 'nav--hidden' : ''} ${mobileMenuOpen ? 'nav--open' : ''}`}
         id="nav"
       >
         <div className="container-wide nav-inner">
@@ -108,6 +129,7 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
             className="nav-logo"
             onClick={(e) => {
               e.preventDefault()
+              setMobileMenuOpen(false)
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
           >
@@ -151,9 +173,66 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
             >
               Contact Us
             </a>
+
+            {/* Mobile Hamburger Menu Toggle */}
+            <button
+              type="button"
+              className={`nav-toggle ${mobileMenuOpen ? 'active' : ''}`}
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              <span className="nav-toggle-bar" />
+              <span className="nav-toggle-bar" />
+              <span className="nav-toggle-bar" />
+            </button>
           </div>
         </div>
       </nav>
+
+      {/* Mobile Navigation Drawer / Overlay */}
+      <div className={`nav-mobile-drawer ${mobileMenuOpen ? 'active' : ''}`}>
+        <div className="nav-mobile-backdrop" onClick={() => setMobileMenuOpen(false)} />
+        <div className="nav-mobile-content">
+          <div className="nav-mobile-links">
+            {navLinks.map((link) => {
+              const sectionId = link.href.replace('#', '')
+              const isActive = activeSection === sectionId
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className={`nav-mobile-link ${isActive ? 'active' : ''}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    setMobileMenuOpen(false)
+                    document
+                      .querySelector(link.href)
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }}
+                >
+                  {link.label}
+                </a>
+              )
+            })}
+          </div>
+          <div className="nav-mobile-actions">
+            <a
+              href="#contact"
+              className="btn btn-cta nav-mobile-cta"
+              onClick={(e) => {
+                e.preventDefault()
+                setMobileMenuOpen(false)
+                document
+                  .querySelector('#contact')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }}
+            >
+              Start Project
+            </a>
+          </div>
+        </div>
+      </div>
     </>
   )
 }

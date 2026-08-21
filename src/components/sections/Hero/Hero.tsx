@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { PerspectiveBackground } from '@/components/originkit/ui/hero-03/perspective-background'
+import '@/components/originkit/hero-03.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -46,8 +48,6 @@ function useCountUp(target: number, suffix: string, duration = 2.0) {
 
 export default function Hero({ startAnimation = true }: { startAnimation?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
-  const ctaRef1 = useRef<HTMLAnchorElement>(null)
-  const ctaRef2 = useRef<HTMLAnchorElement>(null)
 
   const stat1 = useCountUp(15, '+')
   const stat2 = useCountUp(10, '+')
@@ -60,39 +60,6 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
     // { ...stat3, label: 'Views Generated' },
     { ...stat3, label: 'Years experience' },
   ]
-  // Magnetic CTA effect
-  useEffect(() => {
-    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
-    if (isTouchDevice) return
-
-    const btns = [ctaRef1.current, ctaRef2.current].filter(Boolean) as HTMLElement[]
-
-    const handleMouseMove = (e: MouseEvent) => {
-      btns.forEach((btn) => {
-        const rect = btn.getBoundingClientRect()
-        const cx = rect.left + rect.width / 2
-        const cy = rect.top + rect.height / 2
-        const dx = e.clientX - cx
-        const dy = e.clientY - cy
-        const dist = Math.sqrt(dx * dx + dy * dy)
-
-        if (dist < 120) {
-          const force = (120 - dist) / 120
-          gsap.to(btn, {
-            x: dx * force * 0.25,
-            y: dy * force * 0.25,
-            duration: 0.4,
-            ease: 'power2.out',
-          })
-        } else {
-          gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' })
-        }
-      })
-    }
-
-    document.addEventListener('mousemove', handleMouseMove)
-    return () => document.removeEventListener('mousemove', handleMouseMove)
-  }, [])
 
   useEffect(() => {
     if (!startAnimation) return
@@ -100,12 +67,16 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
     const tl = gsap.timeline({ delay: 0.3 })
 
     // 1. Reveal words of heading staggeredly
-    tl.to('.hero-word-inner', {
-      y: 0,
-      duration: 1.0,
-      ease: 'power4.out',
-      stagger: 0.06,
-    })
+    tl.fromTo(
+      '.hero-word-inner',
+      { yPercent: 100 },
+      {
+        yPercent: 0,
+        duration: 1.0,
+        ease: 'power4.out',
+        stagger: 0.06,
+      }
+    )
 
     // 2. Fade in sub-text
     tl.fromTo(
@@ -177,11 +148,7 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
     <section className="hero" ref={sectionRef} id="hero">
       {/* Background layers */}
       <div className="hero-bg">
-        <div className="hero-bg-overlay" />
-        <div className="hero-bg-gradient" />
-        <div className="hero-orb hero-orb-1" />
-        <div className="hero-orb hero-orb-2" />
-        <div className="hero-orb hero-orb-3" />
+        <PerspectiveBackground />
       </div>
 
       {/* Floating light leaks behind headline */}
@@ -215,7 +182,6 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
                         className={`hero-word-inner ${lineIdx === 2 ? 'headline-accent' : ''}`}
                         style={{
                           display: 'inline-block',
-                          transform: 'translateY(100%)',
                         }}
                       >
                         {word}
@@ -227,16 +193,15 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
             </h1>
           </div>
 
-          <p className="hero-sub" style={{ opacity: 0 }}>
+          <p className="hero-sub">
             We create cinematic content, branding, and digital experiences that
             transform ideas into unforgettable influence.
           </p>
 
-          <div className="hero-actions" style={{ opacity: 0 }}>
+          <div className="hero-actions">
             <a
               href="#work"
-              className="btn btn-primary hero-cta-magnetic"
-              ref={ctaRef1}
+              className="btn btn-primary"
               onClick={(e) => {
                 e.preventDefault()
                 document
@@ -249,8 +214,7 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
             </a>
             <a
               href="#contact"
-              className="btn btn-glass hero-btn-glass hero-cta-magnetic"
-              ref={ctaRef2}
+              className="btn btn-glass hero-btn-glass"
               onClick={(e) => {
                 e.preventDefault()
                 document
@@ -265,14 +229,14 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
         </div>
 
         <div className="hero-right">
-          <div className="hero-logo-container" style={{ opacity: 0 }}>
+          <div className="hero-logo-container">
             <img src="/logo.png" className="hero-logo-right" alt="Influence Lab Logo" />
           </div>
         </div>
 
         <div className="hero-stats">
           {stats.map((stat) => (
-            <div key={stat.label} className="hero-stat" style={{ opacity: 0 }}>
+            <div key={stat.label} className="hero-stat">
               <div className="hero-stat-number" ref={stat.ref}>{stat.display}</div>
               <div className="hero-stat-label">{stat.label}</div>
             </div>
@@ -280,7 +244,7 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
         </div>
       </div>
 
-      <div className="hero-scroll-indicator" style={{ opacity: 0 }}>
+      <div className="hero-scroll-indicator">
         <div className="hero-scroll-camera">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
