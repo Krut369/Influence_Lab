@@ -173,15 +173,16 @@ export default function Services() {
           cardInner.style.transformOrigin = "top center";
         }
 
-        // Each card scales down slightly as the NEXT card scrolls over it
+        // Each card scales down smoothly as the next card scrolls over it
         if (i < cards.length - 1) {
           gsap.to(cardInner, {
             scale: 0.96,
+            opacity: 1,
             scrollTrigger: {
               trigger: cards[i + 1],
-              start: "top bottom",
-              end: "top 15%",
-              scrub: true,
+              start: "top 95%",
+              end: "top 30%",
+              scrub: 0.5,
             },
           });
         }
@@ -267,7 +268,7 @@ export default function Services() {
           <div className="services-eyebrow-line" />
         </div>
         <h2 className="reveal">
-          Everything Your Brand Needs
+          Everything Your Brand Needs{" "}
           <span className="headline-accent">To Be Seen.</span>
         </h2>
         <div className="services-divider-container reveal">

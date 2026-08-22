@@ -67,16 +67,18 @@ export default function App() {
 
     // ---- Lenis Smooth Scroll ----
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
+      touchMultiplier: 1.5,
+      syncTouch: true,
     });
     lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => {
+    const updateRaf = (time: number) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(updateRaf);
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
@@ -86,8 +88,8 @@ export default function App() {
       ) as HTMLVideoElement;
       if (heroVideo) {
         gsap.to(heroVideo, {
-          scale: 1.15,
-          yPercent: 8,
+          scale: 1.12,
+          yPercent: 6,
           ease: "none",
           scrollTrigger: {
             trigger: "#hero",
@@ -98,29 +100,42 @@ export default function App() {
         });
       }
 
-      // Staggered letters/text fades in container
-      const headlines = document.querySelectorAll(".reveal");
-      headlines.forEach((headline) => {
-        gsap.fromTo(
-          headline,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: headline,
-              start: "top 85%",
-              once: true,
+      // Unified high-performance ScrollTrigger batch reveal
+      ScrollTrigger.batch(".reveal", {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.fromTo(
+            batch,
+            { opacity: 0, y: 35 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              stagger: 0.12,
+              ease: "power3.out",
+              overwrite: "auto",
             },
-          },
-        );
+          );
+        },
       });
     });
 
+    // Refresh ScrollTrigger after lazy components render and on window resize
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 600);
+
+    const handleResize = () => {
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("resize", handleResize);
+
     // Cleanup
     return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", handleResize);
+      gsap.ticker.remove(updateRaf);
       lenis.destroy();
       ctx.revert();
     };

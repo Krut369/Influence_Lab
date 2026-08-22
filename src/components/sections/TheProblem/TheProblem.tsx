@@ -17,69 +17,66 @@ export default function TheProblem() {
     const section = sectionRef.current
     if (!section) return
 
-    const ctx = gsap.context(() => {
-      const lines = section.querySelectorAll('.problem-line')
+    const mm = gsap.matchMedia()
 
-      // Pin the section and reveal lines sequentially
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=200%',
-          pin: true,
-          scrub: 1,
-        },
-      })
+    mm.add(
+      {
+        isDesktop: '(min-width: 768px)',
+        isMobile: '(max-width: 767px)',
+      },
+      (context) => {
+        const { isDesktop } = context.conditions as { isDesktop: boolean; isMobile: boolean }
+        const lines = section.querySelectorAll('.problem-line')
 
-      lines.forEach((line, i) => {
-        const words = line.querySelectorAll('.problem-word')
-
-        tl.fromTo(
-          words,
-          {
-            opacity: 0,
-            y: 40,
-            filter: 'blur(8px)',
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: isDesktop ? 'top top' : 'top 70%',
+            end: isDesktop ? '+=75%' : 'bottom 30%',
+            pin: isDesktop,
+            scrub: 0.5,
           },
-          {
-            opacity: 1,
-            y: 0,
-            filter: 'blur(0px)',
-            duration: 0.5,
-            stagger: 0.08,
-            ease: 'power3.out',
-          },
-          i * 0.8
-        )
+        })
 
-        // Fade out previous lines slightly
-        if (i > 0) {
-          tl.to(
-            lines[i - 1],
+        lines.forEach((line, i) => {
+          const words = line.querySelectorAll('.problem-word')
+
+          tl.fromTo(
+            words,
             {
-              opacity: 0.2,
-              y: -20,
-              duration: 0.4,
-              ease: 'power2.inOut',
+              opacity: 0,
+              y: 35,
+              filter: 'blur(6px)',
             },
-            i * 0.8
+            {
+              opacity: 1,
+              y: 0,
+              filter: 'blur(0px)',
+              duration: 0.5,
+              stagger: 0.06,
+              ease: 'power3.out',
+            },
+            i * 0.7
           )
-        }
-      })
 
-      // Final emphasis on last line
-      tl.to(
-        lines[lines.length - 1],
-        {
-          scale: 1.02,
-          duration: 0.3,
-        },
-        '+=0.2'
-      )
-    }, section)
+          if (i > 0) {
+            tl.to(
+              lines[i - 1],
+              {
+                opacity: 0.25,
+                y: -12,
+                duration: 0.35,
+                ease: 'power2.inOut',
+              },
+              i * 0.7
+            )
+          }
+        })
+      }
+    )
 
     return () => {
-      ctx.revert()
+      mm.revert()
     }
   }, [])
 

@@ -228,7 +228,7 @@ export default function Navigation({ startAnimation = true }: { startAnimation?:
                   ?.scrollIntoView({ behavior: 'smooth' })
               }}
             >
-              Start Project
+              Contact Us
             </a>
           </div>
         </div>

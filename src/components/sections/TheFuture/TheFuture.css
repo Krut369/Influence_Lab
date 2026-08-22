@@ -9,7 +9,7 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background-color: var(--bg-middle);
+  background-color: var(--bg-start);
   padding: 6rem 2rem;
 }
 
@@ -26,7 +26,7 @@
   height: 100%;
   background: radial-gradient(
     circle at 20% 30%,
-    rgba(176, 137, 104, 0.06) 0%,
+    rgba(176, 137, 104, 0.03) 0%,
     transparent 50%
   );
 }
@@ -34,7 +34,7 @@
 .future-aurora-2 {
   background: radial-gradient(
     circle at 80% 70%,
-    rgba(214, 198, 167, 0.08) 0%,
+    rgba(176, 137, 104, 0.03) 0%,
     transparent 50%
   );
 }
@@ -101,16 +101,19 @@
 
 .future-headline {
   font-family: var(--font-body), sans-serif;
-  font-size: 3rem;
+  font-size: clamp(1.85rem, 2.8vw, 2.75rem);
   font-weight: 800;
   color: var(--heading-color);
-  line-height: 1.15;
+  line-height: 1.16;
   margin: 0 0 1.5rem 0;
   letter-spacing: -0.01em;
 }
 
 .future-headline .headline-accent {
   color: var(--light-purple);
+  font-style: italic;
+  background: none;
+  -webkit-text-fill-color: initial;
 }
 
 .future-sub {
@@ -221,7 +224,7 @@
   }
   
   .future-headline {
-    font-size: 2.3rem;
+    font-size: 1.85rem;
   }
   
   .future-sub {

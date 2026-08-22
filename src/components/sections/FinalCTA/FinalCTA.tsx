@@ -4,24 +4,7 @@ import "./FinalCTA.css";
 export default function FinalCTA() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const reveals = entry.target.querySelectorAll(".reveal");
-            reveals.forEach((el, i) => {
-              setTimeout(() => el.classList.add("revealed"), i * 100);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 },
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  // Global ScrollTrigger in App.tsx handles .reveal elements smoothly
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const section = e.currentTarget;

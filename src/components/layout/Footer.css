@@ -4,7 +4,7 @@
 
 .footer {
   position: relative;
-  background-color: var(--bg-middle); /* Reverted to warm ivory/cream */
+  background-color: var(--bg-start);
   color: var(--body-text-color); /* Dark slate body text */
   padding: 7rem 0 3rem 0;
   overflow: hidden;

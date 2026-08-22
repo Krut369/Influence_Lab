@@ -4,7 +4,7 @@
 
 .testimonials-section {
   padding: 4rem 0 6rem 0;
-  background-color: var(--bg-middle); /* Aligned with Soft Cream theme background */
+  background-color: var(--bg-start);
   position: relative;
   overflow: visible; /* Allow overlapping slider cards to display on bottom border */
 }
@@ -43,12 +43,20 @@
 
 .testimonials-main-card h2 {
   font-family: var(--font-body), sans-serif;
-  font-size: 2.5rem;
+  font-size: clamp(1.85rem, 2.8vw, 2.75rem);
   font-weight: 800;
-  color: #1e293b; /* Dark Slate Title */
+  color: var(--heading-color);
+  line-height: 1.16;
   margin: 0;
   position: relative;
   z-index: 2;
+}
+
+.testimonials-main-card h2 .headline-accent {
+  color: var(--light-purple);
+  font-style: italic;
+  background: none;
+  -webkit-text-fill-color: initial;
 }
 
 /* Soft theme-matching underline highlight bar */
@@ -245,7 +253,7 @@
   }
   
   .testimonials-main-card h2 {
-    font-size: clamp(1.6rem, 5.5vw, 2.2rem);
+    font-size: 1.85rem;
   }
   
   .testimonials-giant-quote {

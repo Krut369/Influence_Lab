@@ -139,7 +139,9 @@ export default function Testimonials() {
         {/* White container block */}
         <div className="testimonials-main-card">
           <div className="testimonials-giant-quote">“</div>
-          <h2>What our Clients say!</h2>
+          <h2>
+            What our Clients <span className="headline-accent">say!</span>
+          </h2>
           <div className="testimonials-underline" />
         </div>
 

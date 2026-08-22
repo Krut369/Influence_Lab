@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-color: var(--bg-middle);
+  background-color: var(--bg-start);
   text-align: center;
 }
 
@@ -60,16 +60,18 @@
 
 .final-cta-content h2 {
   font-family: var(--font-body), sans-serif;
-  font-size: 3.25rem;
+  font-size: clamp(1.85rem, 2.8vw, 2.75rem);
   font-weight: 800;
   color: var(--heading-color);
-  line-height: 1.15;
+  line-height: 1.16;
   margin: 0 0 1.5rem 0;
   letter-spacing: -0.01em;
 }
 
+.final-cta-content h2 .headline-accent,
 .final-cta-content h2 .shine-word {
   color: var(--light-purple);
+  font-style: italic;
   background: none;
   -webkit-text-fill-color: initial;
   background-clip: initial;
@@ -158,7 +160,7 @@
   }
   
   .final-cta-content h2 {
-    font-size: 2.3rem;
+    font-size: 1.85rem;
   }
   
   .final-cta-content p {

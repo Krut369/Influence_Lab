@@ -8,13 +8,18 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Counter hook for animated stat counting
 function useCountUp(target: number, suffix: string, duration = 2.0) {
-  const [display, setDisplay] = useState(`0${suffix}`)
+  const [display, setDisplay] = useState(`${target}${suffix}`)
   const ref = useRef<HTMLDivElement>(null)
   const hasAnimated = useRef(false)
 
   useEffect(() => {
     const el = ref.current
-    if (!el || hasAnimated.current) return
+    if (!el) return
+
+    // Immediately show target digits on load so they are never blank
+    setDisplay(`${target}${suffix}`)
+
+    if (hasAnimated.current) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -37,7 +42,7 @@ function useCountUp(target: number, suffix: string, duration = 2.0) {
           observer.disconnect()
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.1 }
     )
     observer.observe(el)
     return () => observer.disconnect()
@@ -52,13 +57,11 @@ export default function Hero({ startAnimation = true }: { startAnimation?: boole
   const stat1 = useCountUp(15, '+')
   const stat2 = useCountUp(10, '+')
   const stat3 = useCountUp(5, '+')
-  // const stat4 = useCountUp(5, '+', 1.5)
 
   const stats = [
-    { ...stat1, label: 'Projected Delivered' },
+    { ...stat1, label: 'Projects Delivered' },
     { ...stat2, label: 'Happy Clients' },
-    // { ...stat3, label: 'Views Generated' },
-    { ...stat3, label: 'Years experience' },
+    { ...stat3, label: 'Years Experience' },
   ]
 
   useEffect(() => {

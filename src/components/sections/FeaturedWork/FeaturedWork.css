@@ -17,11 +17,18 @@
 
 .featured-work-header h2 {
   font-family: var(--font-body), sans-serif;
-  font-size: 3.5rem;
+  font-size: clamp(1.85rem, 2.8vw, 2.75rem);
   font-weight: 800;
   color: var(--heading-color);
-  line-height: 1.15;
+  line-height: 1.16;
   margin: 0;
+}
+
+.featured-work-header h2 .headline-accent {
+  color: var(--light-purple);
+  font-style: italic;
+  background: none;
+  -webkit-text-fill-color: initial;
 }
 
 /* 3D Coverflow Container */
@@ -196,7 +203,7 @@
   }
 
   .featured-work-header h2 {
-    font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+    font-size: 1.85rem;
   }
 
   .portfolio-slider-outer {

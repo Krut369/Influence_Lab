@@ -9,6 +9,7 @@ const portfolioItems = [
   {
     title: 'Samsung Galaxy Launch',
     category: 'Brand Campaigns',
+    youtubeId: 'ig0Eiyc9WtA',
     accent: '#B08968',
     iconBg: 'rgba(176, 137, 104, 0.12)',
     desc: 'Cinematic product unveiling that captured global attention through dynamic camera work and custom soundscapes.',
@@ -19,6 +20,7 @@ const portfolioItems = [
   {
     title: 'Nike Air Max Campaign',
     category: 'Commercials',
+    youtubeId: 'PTNE-i98CDI',
     accent: '#D6C6A7',
     iconBg: 'rgba(214, 198, 167, 0.12)',
     desc: 'High-energy editorial spots combining streetwear aesthetics with fluid motion design overlays.',
@@ -29,6 +31,7 @@ const portfolioItems = [
   {
     title: 'Red Bull Extreme Series',
     category: 'Events',
+    youtubeId: 'jO9HE_40DTw',
     accent: '#7A5C3E',
     iconBg: 'rgba(122, 92, 62, 0.12)',
     desc: 'Multi-cam broadcast and editorial capture of extreme sporting activities in remote areas.',
@@ -39,6 +42,7 @@ const portfolioItems = [
   {
     title: 'Adobe Creative Summit',
     category: 'Corporate',
+    youtubeId: 'ig0Eiyc9WtA',
     accent: '#D6C6A7',
     iconBg: 'rgba(214, 198, 167, 0.12)',
     desc: 'Cinematic opener and highlight reels highlighting creative agency design system futures.',
@@ -49,6 +53,7 @@ const portfolioItems = [
   {
     title: 'Spotify Wrapped BTS',
     category: 'Social',
+    youtubeId: 'PTNE-i98CDI',
     accent: '#B08968',
     iconBg: 'rgba(176, 137, 104, 0.12)',
     desc: 'Intimate behind-the-scenes documentary format featuring leading music producers.',
@@ -59,6 +64,7 @@ const portfolioItems = [
   {
     title: 'BMW i Series Editorial',
     category: 'Photography',
+    youtubeId: 'jO9HE_40DTw',
     accent: '#7A5C3E',
     iconBg: 'rgba(122, 92, 62, 0.12)',
     desc: 'High-contrast landscape and lifestyle photography showcasing electric automotive models.',
@@ -69,6 +75,7 @@ const portfolioItems = [
   {
     title: 'Google I/O Broadcast',
     category: 'Events',
+    youtubeId: 'ig0Eiyc9WtA',
     accent: '#D6C6A7',
     iconBg: 'rgba(214, 198, 167, 0.12)',
     desc: 'Real-time graphic elements overlay and multi-cam broadcast of developer keynote events.',
@@ -88,24 +95,24 @@ export default function FeaturedWork() {
   const touchStartX = useRef(0);
 
   useEffect(() => {
-    // Header reveal scroll animation
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const reveals = entry.target.querySelectorAll(".reveal");
-            reveals.forEach((el, i) => {
-              setTimeout(() => el.classList.add("revealed"), i * 100);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 },
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".portfolio-slider-stage",
+        { opacity: 0, scale: 0.94, y: 40 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 1.0,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".featured-work-container",
+            start: "top 78%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
 
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
@@ -113,7 +120,7 @@ export default function FeaturedWork() {
     window.addEventListener("resize", handleResize);
 
     return () => {
-      observer.disconnect();
+      ctx.revert();
       window.removeEventListener("resize", handleResize);
     };
   }, []);
@@ -240,6 +247,7 @@ export default function FeaturedWork() {
             const isHovered = hoveredIndex === i;
             const cardStyle = getCardStyles(i);
             const showVideo = isPlaying || (isActive && isHovered);
+            const ytId = item.youtubeId || 'ig0Eiyc9WtA';
 
             return (
               <div
@@ -263,8 +271,8 @@ export default function FeaturedWork() {
                       className="portfolio-video-iframe"
                       src={
                         isPlaying
-                          ? "https://www.youtube.com/embed/qWbSN7shtM4?autoplay=1&mute=0&rel=0"
-                          : "https://www.youtube.com/embed/qWbSN7shtM4?autoplay=1&mute=1&controls=0&loop=1&playlist=qWbSN7shtM4"
+                          ? `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&rel=0`
+                          : `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ytId}`
                       }
                       title={item.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -274,7 +282,7 @@ export default function FeaturedWork() {
                     <>
                       <img
                         className="portfolio-video-thumbnail"
-                        src="https://img.youtube.com/vi/qWbSN7shtM4/maxresdefault.jpg"
+                        src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`}
                         alt={item.title}
                         loading="lazy"
                       />
@@ -337,7 +345,7 @@ export default function FeaturedWork() {
               <div className="portfolio-modal-video">
                 <iframe
                   className="portfolio-modal-iframe"
-                  src="https://www.youtube.com/embed/qWbSN7shtM4?autoplay=1&mute=0&rel=0"
+                  src={`https://www.youtube.com/embed/${portfolioItems[expandedIndex].youtubeId || 'ig0Eiyc9WtA'}?autoplay=1&mute=0&rel=0`}
                   title={portfolioItems[expandedIndex].title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen

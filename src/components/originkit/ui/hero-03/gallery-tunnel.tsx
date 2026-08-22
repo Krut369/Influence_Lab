@@ -335,7 +335,16 @@ export default function ImageBox(props: Partial<ImageBoxProps>) {
         const resize = () => {
             const w = Math.max(1, frame.clientWidth);
             const h = Math.max(1, frame.clientHeight);
-            camera.aspect = w / h;
+            const aspect = w / h;
+            camera.aspect = aspect;
+
+            if (aspect < 1) {
+                // Moderate FOV bump for portrait containers so tunnel fills the width
+                camera.fov = Math.min(70, 45 / Math.pow(aspect, 0.45));
+            } else {
+                camera.fov = 45;
+            }
+
             camera.updateProjectionMatrix();
             renderer.setSize(w, h, true);
         };

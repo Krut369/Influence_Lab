@@ -32,12 +32,12 @@ export const PerspectiveBackground = () => {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 overflow-hidden"
+      className="absolute inset-0 overflow-hidden pointer-events-none"
     >
       <GalleryTunnel
-        background="#FFFBE1"
-        lineColor="#D7CFA4"
-        lineOpacity={50}
+        background="#F8F6F2"
+        lineColor="#E2D9C8"
+        lineOpacity={55}
         grid={4}
         tunnelSize={tunnelSize}
         speed={reduceMotion ? 0 : 9}
@@ -47,9 +47,6 @@ export const PerspectiveBackground = () => {
         images={TUNNEL_IMAGES}
         style={{ width: "100%", height: "100%" }}
       />
-
-      {/* Subtle edge vignette overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(255,251,225,0.35)_100%)]" />
     </div>
   );
 };
